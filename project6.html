@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="project1Styles.css" />
+    <title>Strain Gauge PCB</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://viewer.altium.com/client/static/js/embed.js?ver=639314505685619168"></script>
+  </head>
+
+  <body>
+    <a href="index.html#projects" class="back-button"> ← Back to Projects </a>
+
+    <main class="project-detail-container">
+      <div class="project-detail-card">
+        <h1>Strain Gauge PCB</h1>
+        <div
+          class="altium-ecad-viewer"
+          data-project-token="%2FYuUqazWA0i1J39%2FEKNa%2FnUSAQ%3D%3D"
+          data-enabled-views="3D,PCB"
+          data-active-view="3D"
+          data-theme="dark"
+          style="
+            border-radius: 0px 0px 4px 4px;
+            height: 500px;
+            border-style: solid;
+            border-width: 1px;
+            border-color: rgb(241, 241, 241);
+            overflow: hidden;
+            max-width: 1280px;
+            max-height: 700px;
+            box-sizing: border-box;
+          "
+        ></div>
+
+        <p class="viewer-caption">
+          Drag to rotate · Scroll to zoom · Right-click to pan
+        </p>
+
+        <div class="skills">
+          <span class="skill-pill subject">Analog Electronics</span>
+          <span class="skill-pill subject">Embedded Systems</span>
+          <span class="skill-pill subject">Signal Integrity</span>
+          <span class="skill-pill hardware">PCB Design</span>
+          <span class="skill-pill hardware">SPI</span>
+          <span class="skill-pill hardware">Data Acquisition</span>
+          <span class="skill-pill tool">Altium Designer</span>
+        </div>
+
+        <section class="project-description">
+          <h2>Description</h2>
+
+          <p>
+            As part of the electrical team at Columbia Formula Racing, I
+            designed a custom PCB for measuring strain in the suspension
+            components of our electric race car. The goal of this project is to
+            estimate the dynamic vertical force (Fz) acting on each tire while
+            the car is driving. Having access to this data would allow the
+            vehicle dynamics team to better understand weight transfer, evaluate
+            suspension performance, and make more informed design decisions for
+            future iterations of the car.
+          </p>
+
+          <p>
+            To measure the deformation of the suspension components, four
+            350-ohm resistive strain gauges are configured in a full Wheatstone
+            bridge. As forces act on the suspension, the resulting mechanical
+            strain changes the resistance of the gauges, producing a small
+            differential voltage across the bridge. Because these changes in
+            resistance are extremely small, the system requires high-resolution
+            analog-to-digital conversion and amplification to obtain meaningful
+            measurements.
+          </p>
+
+          <p>
+            I designed a compact data acquisition PCB around the ADS1220, a
+            24-bit analog-to-digital converter with an integrated programmable
+            gain amplifier. The integrated amplifier allows the small
+            differential voltage produced by the Wheatstone bridge to be
+            amplified before conversion without requiring an external
+            instrumentation amplifier. The bridge excitation voltage is also
+            used as the ADC reference voltage to enable ratiometric
+            measurements, reducing the effect of supply voltage fluctuations on
+            the measured strain.
+          </p>
+
+          <p>
+            One of the primary considerations in designing this system was
+            signal integrity. The low-amplitude analog signals produced by the
+            strain gauges are particularly susceptible to electrical noise from
+            the surrounding systems of an electric race car. To minimize this
+            interference, the PCB is designed to be positioned close to the
+            strain gauges, allowing the analog signals to be digitized locally
+            and transmitted to an STM32-based sensor hub over SPI. This reduces
+            the distance that sensitive analog signals must travel through the
+            vehicle. The sensor hub can then transmit the measurements over the
+            car's CAN bus for data collection and analysis.
+          </p>
+
+          <p>
+            Throughout the PCB design process, I focused on minimizing the
+            board's footprint while maintaining measurement accuracy through
+            careful component placement, analog signal routing, input filtering,
+            and power supply decoupling. This project also served as an
+            opportunity to develop an in-house PCB milling workflow for Columbia
+            Formula Racing, paving the way for faster and more accessible PCB
+            prototyping for future electrical projects.
+          </p>
+
+          <p>
+            Future work includes validating the accuracy and noise performance
+            of the data acquisition system, calibrating the strain measurements
+            against known mechanical loads, and developing a relationship
+            between suspension strain and the vertical forces acting on each
+            tire.
+          </p>
+        </section>
+
+        <!--
+        <section class="project-links">
+          <a
+            href="project_files/Strain Gauge Documentation.pdf"
+            download
+            class="project-link"
+          >
+            📄 Download Documentation
+          </a>
+        </section>
+
+        <section class="pdf-viewer">
+          <h2>Project Documentation</h2>
+          <iframe
+            src="project_files/Strain Gauge Documentation.pdf"
+            width="100%"
+            height="600px"
+            style="border: none"
+          >
+          </iframe>
+        </section>
+        -->
+      </div>
+    </main>
+
+    <footer>&copy; 2026 Wes Scarpa</footer>
+  </body>
+</html>

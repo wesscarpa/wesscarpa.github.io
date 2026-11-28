@@ -1,0 +1,19 @@
+.pcb-viewer {
+  width: 100%;
+  margin: 20px 0;
+}
+
+.pcb-viewer model-viewer {
+  width: 100%;
+  height: 450px;
+  background-color: #f4f4f4;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+}
+
+.viewer-caption {
+  text-align: center;
+  font-size: 13px;
+  color: #777;
+  margin-top: 10px;
+}

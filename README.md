@@ -76,5 +76,12 @@ Animations utilize:
 
 1. Clone the repository:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/wesscarpa/wesscarpa.github.io.git
+   cd wesscarpa.github.io
+   git switch main
    ```
+
+
+## Website workflow
+
+`main` is the authoritative version of the website. Open `index.html` with VS Code Live Server from the repository root. Minor tested fixes can be committed directly to `main` using an agent name prefix (e.g. `[Nova]`). Larger design or behavioral changes need explicit approval and browser review before publication. Keep experimental branches separate; do not treat them as newer production versions. `scarpa-original-refinement-20261218` is the original-preserving design review branch; the other December 18 preview branches are historical experiments, not production. Dependabot security updates are reviewed separately. Run `python -m unittest discover -s tests -v` for static preview regression checks.

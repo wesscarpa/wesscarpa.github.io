@@ -27,6 +27,18 @@ pcbButton.addEventListener("click",()=>{
  pcbButton.replaceWith(viewer);
  loadScript("https://viewer.altium.com/client/static/js/embed.js?ver=639314505685619168").catch(()=>{const a=document.createElement("a");a.href="project6.html";a.className="pcb-load";a.textContent="Open project and PCB viewer ↗";viewer.replaceWith(a);});
 });
+// Status is public-safe, curated Git data; no AI or private API needed.
+let lastStatusCheck=0;
+async function refreshNow(){
+ if(Date.now()-lastStatusCheck<15000)return;lastStatusCheck=Date.now();
+ try{const response=await fetch("now.json",{cache:"no-store"});if(!response.ok)return;
+ const data=await response.json();if(!data.updated||!Array.isArray(data.projects)||!Array.isArray(data.interests)||!Array.isArray(data.agents))return;
+ function fill(id,items){const list=document.getElementById(id);const frag=document.createDocumentFragment();for(const item of items.slice(0,9)){const li=document.createElement("li");if(typeof item==="string")li.textContent=item;else if(item&&typeof item.title==="string"){const strong=document.createElement("strong");strong.textContent=item.title;li.append(strong);if(typeof item.summary==="string"){const span=document.createElement("span");span.textContent=item.summary;li.append(span);}}else continue;frag.append(li);}list.replaceChildren(frag);}
+ fill("now-projects",data.projects);fill("now-interests",data.interests);fill("now-agents",data.agents);
+ document.getElementById("now-updated").textContent="Last updated "+data.updated;
+ }catch{/* Static fallback stays visible. */}
+}
+refreshNow();document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshNow();});
 const form=document.querySelector("#contact-form");
 form.addEventListener("submit",e=>{e.preventDefault();const {name,email,message}=Object.fromEntries(new FormData(form));const subject=encodeURIComponent("Portfolio inquiry from "+name);const body=encodeURIComponent(message+"\n\nFrom: "+name+" ("+email+")");document.querySelector("#form-status").textContent="Opening your email client with a draft. Nothing has been sent.";window.location.href="mailto:scarpa@oxy.edu?subject="+subject+"&body="+body;});
 })();

@@ -1,0 +1,20 @@
+{
+  "updated": "December 18, 2026",
+  "projects": [
+    {
+      "title": "Portfolio refinement",
+      "summary": "Performance and usability improvements; in review."
+    }
+  ],
+  "interests": [
+    "Embedded systems",
+    "Controls and robotics",
+    "Engineering simulations"
+  ],
+  "agents": [
+    {
+      "title": "Portfolio assistant",
+      "summary": "Improving the interactive site; changes await visual review."
+    }
+  ]
+}

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Wes Scarpa</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"> <!-- Link to the CSS file -->
+</head>
+
+<div class="mobile-warning">
+  Sorry, this website is only viewable on a computer.
+</div>
+
+<body>
+  
+  <!-- Navigation Icon (Hamburger) -->
+  <div id="menu-icon">
+    <i class="fas fa-bars"></i>
+  </div>
+
+  
+ 
+
+  <!-- Slide-Out Navigation Menu -->
+  <div id="side-nav">
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#crawl">About Me</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#timeline">My Journey</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+
+
+  <!-- Navigation -->
+  <header>
+    <nav>
+      <h1>Wes Scarpa</h1>
+      <p>Electrical Engineering Student @ Columbia University and Physics Student @ Occidental College</p>
+
+      <ul>
+        Scroll Down to Explore My Portfolio
+      </ul>
+    </nav>
+  </header>
+
+  <div id="solar-system"></div> <!-- This is the 3D solar system container -->
+  <div id="info-text">Click and drag to rotate. Scroll to zoom in and out.</div>
+
+
+
+  <section id="crawl">
+    <div id="stage">
+      <div id="plane">
+        <div id="titlecontent">
+          <h1>About Me</h1>
+          <h2>Welcome to My Portfolio</h2>
+          <p>
+            My name is Wes Scarpa and I am an Electrical Engineering Student at Columbia University and Physics Student
+            at Occidental College. I love design and use engineering as a creative tool to improve mine and other
+            people's lives. Studying at both a Liberal Arts College and an Engineering University has influenced me to
+            approach engineering from an impact-focused perspective. I am specifically interested in embedded systems,
+            controls, simulation, and robotics. My physics background means I think about things from first principles
+            and build from the ground up. This portfolio is mostly for fun and also to showcase my projects, skills, and
+            experiences in the fields of engineering, physics, and computer science.
+          </p>
+          <p>Scroll down to explore my projects, simulations, and skills...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <script>
+    const crawl = document.getElementById('crawl');
+    const plane = document.getElementById('plane');
+    const text  = document.getElementById('titlecontent');
+    let ticking = false;
+  
+    function renderCrawl() {
+      ticking = false;
+  
+      const rect = crawl.getBoundingClientRect();
+      const scrollable = crawl.offsetHeight - window.innerHeight;
+      // 0 when the stage starts pinning, 1 when it releases. Pure function of scroll position.
+      const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+  
+      // Distance along the plane: text starts just below the plane's bottom edge,
+      // ends once its last line has passed the plane's far end.
+      const startY = plane.offsetHeight;
+      const endY   = -text.offsetHeight;
+      const y = startY + (endY - startY) * progress;
+  
+      text.style.transform = `translateY(${y}px)`;
+    }
+  
+    function onScroll() {
+      if (!ticking) { ticking = true; requestAnimationFrame(renderCrawl); }
+    }
+  
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    renderCrawl();
+  </script>
+
+  <div id="content">
+
+    <!-- Project Section -->
+    <section id="projects">
+      
+      <h2>My Projects</h2>
+      <div class="gallery">
+
+        <div class="project-card" onclick="window.location.href='project6.html'">
+          <div class="altium-ecad-viewer" data-project-token="%2FYuUqazWA0i1J39%2FEKNa%2FnYSAQ%3D%3D" data-enabled-views="PCB,3D,STACKUP,BOM" data-active-view="3D" data-theme="dark" style="border-radius: 0px 0px 4px 4px; height: 500px; border-style: solid; border-width: 1px; border-color: rgb(241, 241, 241); overflow: hidden; max-width: 1280px; max-height: 700px; box-sizing: border-box;"></div><script src="https://viewer.altium.com/client/static/js/embed.js?ver=639314505685619168"></script>         
+          <h3>Strain Gauge PCB</h3>
+          <div class="skills">
+            <span class="skill-pill subject">Analog Electronics</span>
+            <span class="skill-pill subject">Embedded Systems</span>
+            <span class="skill-pill subject">Signal Integrity</span>
+            <span class="skill-pill hardware">PCB Design</span>
+            <span class="skill-pill hardware">SPI</span>
+            <span class="skill-pill hardware">Data Acquisition</span>
+            <span class="skill-pill tool">Altium Designer</span>
+          </div>
+        </div>
+
+
+        <div class="project-card" onclick="window.location.href='project5.html'">
+          <img src="project_files\gerber.png" alt="Electronic Measurement Systems for Muon Tomography">
+          <h3>Electronic Measurement Systems for Muon Tomography</h3>
+          <div class="skills">
+            <span class="skill-pill language">Micro Python</span>
+            <span class="skill-pill subject">Electronics</span>
+            <span class="skill-pill subject">Embedded Systems</span>
+            <span class="skill-pill hardware"> PCB Design</span>
+            <span class="skill-pill hardware">ESP32</span>
+            <span class="skill-pill tool">KiCad</span>
+          </div>
+        </div>
+
+        <div class="project-card" onclick="window.location.href='project4.html'">
+          <img src="project_files/Facility Charge_page-0001.jpg" alt="Smart Battery Algorithms Research">
+          <h3>Smart Battery Algorithms Research</h3>
+          <div class="skills">
+            <span class="skill-pill language">R</span>
+            <span class="skill-pill subject">Machine Learning</span>
+            <span class="skill-pill subject">Data Analysis</span>
+          </div>
+        </div>
+
+
+        <div class="project-card" onclick="window.location.href='project2.html'">
+          <img src="project_files\proj2.jpg" alt="Project 2">
+          <h3>Star Compass</h3>
+          <div class="skills">
+            <span class="skill-pill language">Embedded C / Arduino</span>
+            <span class="skill-pill hardware">Sensors</span>
+            <span class="skill-pill hardware">Embedded Systems</span>
+            <span class="skill-pill software">
+              Signal Processing and Filtering</span
+            >
+            <span class="skill-pill subject">Electronics</span>
+          </div>
+        </div>
+        <div class="project-card" onclick="window.location.href='project3.html'">
+          <div class="mini-map-container portfolio-preview">
+            <iframe src="portfolio-preview.html" title="Static preview of Wes Scarpa's portfolio" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+          </div>
+          <h3>Portfolio Website</h3>
+          <div class="skills">
+            <span class="skill-pill language">HTML</span>
+            <span class="skill-pill language">JavaScript</span>
+            <span class="skill-pill language">CSS</span>
+          </div>
+        </div>
+        <div class="project-card" onclick="window.location.href='project1.html'">
+          <img src="project_files/windtunnelproject_photo.png" alt="Wind Tunnel Vector Field">
+          <h3>Wind Tunnel Simulation</h3>
+          <div class="skills">
+            <span class="skill-pill language">Python</span>
+            <span class="skill-pill framework">NumPy</span>
+            <span class="skill-pill framework">Matplotlib</span>
+            <span class="skill-pill subject">Simulations</span>
+            <span class="skill-pill subject">Fluid Dynamics</span>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- Project Modal (Initially Hidden) -->
+    <div id="project-modal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 id="modal-title"></h2> <!-- This is the missing title element -->
+        <img id="modal-image" src="" alt="Project Image">
+        <p id="modal-description"></p>
+        <div id="modal-downloads" class="downloads"></div> <!-- Download Links -->
+      </div>
+    </div>
+
+
+    <!--Borrowed from https://thanhvtran.com -->
+    <section id="timeline">
+
+      <h2>My Journey</h2>
+        <div class="elementor-element elementor-element-55c2fe1 elementor-widget elementor-widget-timeline-widget-addon"
+          data-id="55c2fe1" data-element_type="widget" data-widget_type="timeline-widget-addon.default">
+          <div class="elementor-widget-container">
+            <!-- ========= Timeline Widget Addon For Elementor 1.6.8 ========= -->
+            <div id="twae-wrapper-55c2fe1" class="twae-vertical twae-wrapper  twae-both-sided">
+              <div class="twae-start"></div>
+
+              <div id="twea-timeline-55c2fe1" class="twae-timeline">
+
+
+                <!-- Start of Story Repeater Content -->
+                <div id="story-dc2fcc3" class="twae-story twae-repeater-item twae-story-right twae-story-no-icon">
+                  <!-- Story Label -->
+                  <div class="twae-labels">
+                    <div class="twae-label-big">Aug 2025 - Present</div>
+                    <div class="twae-label-small">Los Angeles, CA</div>
+                  </div>
+                  <!-- Story Icon -->
+                  <div class="twae-icon" style="background-color: #f0f0f0; border-radius: 50%; padding: 0px;">
+                    <img src="timeline/Occidental_College-02-removebg-preview.png" alt="" />
+                  </div>
+                  <!-- Story Arrow -->
+                  <div class="twae-arrow"></div>
+                  <!-- Start of Story Content -->
+                  <div class="twae-content">
+                    <!-- Story Title -->
+                    <div class="twae-title">Occidental College - Physics Academic Mastery Program Tutor (AMP)</div>
+                    <!-- Story Image -->
+                    <a href="https://www.oxy.edu/academics/student-success/academic-mastery-program">
+                    <div class="twae-media large"><img loading="lazy" decoding="async" width="1024" height="577"
+                      src="timeline\physics_main_1440x800.jpg" class="attachment-large size-large" alt=""
+                      sizes="(max-width: 1024px) 100vw, 1024px">
+                    </div>
+                    </a>
+                    <!-- Story Description -->
+                    <div class="twae-description">
+                      <p>Tutored students in Intro to Mechanics and Modern Physics by creating worksheets, hosting weekly problem-solving sessions, and developing mock exams. Supported classroom learning and helped students strengthen conceptual understanding and exam preparation.</p>
+                    </div>
+                  </div>
+                </div>
+
+
+                <div id="story-88d0ffc" class="twae-story twae-repeater-item twae-story-left twae-story-no-icon">
+                  <!-- Story Label -->
+                  <div class="twae-labels">
+                    <div class="twae-label-big">May 2025 - Aug 2025</div>
+                    <div class="twae-label-small">Los Angeles, CA</div>
+                  </div>
+                  <!-- Story Icon -->
+                  <div class="twae-icon" style="background-color: #f0f0f0; border-radius: 50%; padding: 0px;">
+                    <img src="timeline/laincubator_logo-removebg-preview.png" alt="" />
+                  </div>
+                  <!-- Story Arrow -->
+                  <div class="twae-arrow"></div>
+                  <!-- Start of Story Content -->
+                  <div class="twae-content">
+                    <!-- Story Title -->
+                    <div class="twae-title">LACI - Unlocking Innovation Intern</div>
+                    <!-- Story Image -->
+                    <a href="https://laincubator.org/">
+                    <div class="twae-media large"><img loading="lazy" decoding="async" width="1024" height="577"
+                      src="timeline/La-Kretz4360ppl_p.jpg" class="attachment-large size-large" alt=""
+                      sizes="(max-width: 1024px) 100vw, 1024px">
+                    </div>
+                    </a>
+                    <!-- Story Description -->
+                    <div class="twae-description">
+                      <p>Supported cleantech startup pilots through research, data analysis, and program evaluation. Contributed to impact reviews, streamlined tracking processes, and developed tools to improve pilot workflows and outreach strategies.</p>
+                    </div>
+                  </div>
+                </div>
+
+
+                <div id="story-dc2fcc3" class="twae-story twae-repeater-item twae-story-right twae-story-no-icon">
+                  <!-- Story Label -->
+                  <div class="twae-labels">
+                    <div class="twae-label-big">Aug 2025 - Current</div>
+                    <div class="twae-label-small">Los Angeles, CA</div>
+                  </div>
+                  <!-- Story Icon -->
+                  <div class="twae-icon" style="background-color: #f0f0f0; border-radius: 50%; padding: 0px;">
+                    <img src="timeline/Occidental_College-02-removebg-preview.png" alt="" />
+                  </div>
+                  <!-- Story Arrow -->
+                  <div class="twae-arrow"></div>
+                  <!-- Start of Story Content -->
+                  <div class="twae-content">
+                    <!-- Story Title -->
+                    <div class="twae-title">Occidental College - ITS Technician</div>
+                    <!-- Story Image -->
+                    <a href="https://www.oxy.edu/offices-services/its">
+                    <div class="twae-media large"><img loading="lazy" decoding="async" width="1024" height="576"
+                        src="timeline/oxy_its_1440x800.jpg" class="attachment-large size-large" alt=""
+                        sizes="(max-width: 1024px) 100vw, 1024px">
+                    </div>
+                    </a>
+                    <!-- Story Description -->
+                    <div class="twae-description">
+                      <p>Provided technical support for students, faculty, and staff, including troubleshooting hardware/software issues, maintaining campus technology, and assisting with classroom and event IT needs.</p>
+                    </div>
+                  </div>
+                </div>
+
+
+
+              </div>
+            <div class="twae-end"></div>
+          </div>
+        </div>
+      </div>
+      
+
+    </section>
+
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <h2>My Skills</h2>
+      <div id="skills-container">
+        <canvas id="skills-canvas"></canvas>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <form id="contact-form">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+        <p id="form-status"></p>
+      </form>
+    </section>
+
+    <!-- Contact Icons Section -->
+    <section id="contact-icons">
+      <a href="mailto:scarpa@oxy.edu" target="_blank" class="contact-icon">
+        <i class="fas fa-envelope"></i>
+      </a>
+      <a href="https://linkedin.com/in/wes-scarpa" target="_blank" class="contact-icon">
+        <i class="fab fa-linkedin"></i>
+      </a>
+      <a href="https://github.com/wesscarpa" target="_blank" class="contact-icon">
+        <i class="fab fa-github"></i>
+      </a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2025 Wes Scarpa. All rights reserved.</p>
+    </footer>
+  </div>
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.124.0/build/three.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script type="module" src="app.js"></script>
+  <script src="modal.js"></script>
+  <script src="scripts.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+  <script src="skills.js"></script>
+
+</body>
+
+</html>

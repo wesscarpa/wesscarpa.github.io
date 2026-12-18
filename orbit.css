@@ -1,0 +1,45 @@
+.orbit-panel {
+  width:100%; min-width:0; position:relative; overflow:hidden;
+  color:#e0edf6; background:#0d1724;
+  border:1px solid #9dc5de30; border-radius:21px;
+  box-shadow:0 22px 65px #03070c70, inset 0 1px 0 #b1dcfb0e;
+  font-family:inherit;
+}
+.orbit-top,.orbit-info,.orbit-controls,.orbit-planets {
+  display:flex; align-items:center; flex-wrap:wrap; gap:12px;
+}
+.orbit-top {
+  font:600 10px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  letter-spacing:.12em; color:#d4e4ed; justify-content:space-between;
+  padding:16px 18px; border-bottom:1px solid #9dc5de1c;
+}
+.orbit-top>span:first-child{display:flex;align-items:center;gap:8px}
+.orbit-live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#97e5c3;box-shadow:0 0 12px #97e5c399}
+.orbit-status{color:#83a8b9}
+#orbit-canvas {display:block;width:100%;height:clamp(270px,36vw,455px);touch-action:none;cursor:grab;}
+#orbit-canvas:active {cursor:grabbing}
+.orbit-info{justify-content:space-between;padding:13px 18px;border-top:1px solid #9dc5de1c;}
+#orbit-name {font-size:1rem;font-weight:700}
+#orbit-detail {color:#a7bacb;font-size:.78rem}
+.orbit-controls{padding:0 18px 12px}
+.orbit-controls button,.orbit-planet {
+  border:1px solid #a5cbe434;background:#192a3b;color:#d6e5ee;font:inherit;
+  border-radius:8px;cursor:pointer;padding:7px 11px;white-space:nowrap;
+  min-height:31px;font-size:.74rem;font-weight:600;
+}
+.orbit-controls button:hover,.orbit-planet:hover{background:#274055;border-color:#a5cbe470}
+.orbit-controls button:focus-visible,.orbit-planet:focus-visible,.orbit-controls input:focus-visible {outline:2px solid #9cdbff;outline-offset:2px}
+.orbit-controls label {display:flex;align-items:center;gap:7px;font-size:.72rem;color:#b4c5d2;flex:1;min-width:100px}
+.orbit-controls input {min-width:30px;width:100%;accent-color:#9bd8ef}
+.orbit-planets {gap:6px;padding:0 18px 12px}
+.orbit-planet {display:flex;align-items:center;gap:5px;padding:4px 8px;background:transparent;min-height:26px;font-size:.69rem;border-color:#a5cbe428}
+.orbit-planet::before{content:'';display:inline-block;border-radius:50%;background:var(--planet,#b5d8dc);width:7px;height:7px;flex:none}
+.orbit-planet[aria-pressed="true"]{background:#b1dcfb20;border-color:#a4cfee;color:#fff}
+.orbit-hint{display:block;padding:0 18px 14px;color:#91a8b8;font-size:.68rem}
+@media (max-width:560px) {
+  .orbit-top {padding:12px 13px;font-size:9px}
+  .orbit-info,.orbit-controls,.orbit-planets,.orbit-hint{padding-left:13px;padding-right:13px}
+  #orbit-canvas{height:290px}
+  .orbit-controls {gap:7px}
+  .orbit-controls label{min-width:86px}
+}

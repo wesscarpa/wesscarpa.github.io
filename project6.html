@@ -5,11 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="project1Styles.css" />
     <title>Strain Gauge PCB</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-    <script src="https://viewer.altium.com/client/static/js/embed.js?ver=639314505685619168"></script>
+    <link rel="stylesheet" href="pcb-viewer.css" />
+    <script src="pcb-viewer.js" defer></script>
   </head>
 
   <body>
@@ -18,28 +15,29 @@
     <main class="project-detail-container">
       <div class="project-detail-card">
         <h1>Strain Gauge PCB</h1>
-        <div
-          class="altium-ecad-viewer"
-          data-project-token="%2FYuUqazWA0i1J39%2FEKNa%2FnUSAQ%3D%3D"
-          data-enabled-views="3D,PCB"
-          data-active-view="3D"
-          data-theme="dark"
-          style="
-            border-radius: 0px 0px 4px 4px;
-            height: 500px;
-            border-style: solid;
-            border-width: 1px;
-            border-color: rgb(241, 241, 241);
-            overflow: hidden;
-            max-width: 1280px;
-            max-height: 700px;
-            box-sizing: border-box;
-          "
-        ></div>
-
-        <p class="viewer-caption">
-          Drag to rotate · Scroll to zoom · Right-click to pan
-        </p>
+        <p class="project-lead">Columbia Formula Racing · Analog measurement &amp; embedded systems</p>
+        <section class="pcb-explorer" aria-labelledby="pcb-title">
+          <div class="pcb-heading">
+            <h2 id="pcb-title">Explore the circuit board</h2>
+            <span>Actual CAD geometry</span>
+          </div>
+          <div class="pcb-stage">
+            <img id="pcb-preview" src="assets/strain-gauge.webp" width="960" height="600"
+              alt="Isometric rendering of the custom strain gauge circuit board, including its mounted components and connector">
+          </div>
+          <div class="pcb-toolbar">
+            <a href="project_files/Strain%20Gauge.step" download>Download STEP ↗</a>
+          </div>
+          <p id="pcb-status" role="status" class="pcb-status">Preview rendered from the original STEP file. Colors are illustrative, not a photograph.</p>
+          <noscript><p>The preview and STEP download work without JavaScript. Enable JavaScript to request the original Altium viewer.</p></noscript>
+          <details class="pcb-altium">
+            <summary>Original Altium viewer (optional)</summary>
+            <p>The external viewer depends on Altium's service and the original project-sharing token. The CAD preview above works independently.</p>
+            <button id="pcb-altium-load" type="button">Load Altium viewer</button>
+            <p id="pcb-altium-status" role="status"></p>
+            <div id="pcb-altium-host" hidden></div>
+          </details>
+        </section>
 
         <div class="skills">
           <span class="skill-pill subject">Analog Electronics</span>

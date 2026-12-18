@@ -1,0 +1,34 @@
+html, body {font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; background:#0a111b; color:#eaf2f9;}
+.project-detail-container {max-width: 1180px; padding: 1.7rem clamp(.7rem, 3vw, 2rem);}
+.project-detail-card {max-width:1000px; background:#101b29; border:1px solid #24354a; box-shadow:0 24px 80px #0005; border-radius:20px; padding:clamp(1.1rem,4vw,2.6rem);}
+.project-detail-card h1 {font-size:clamp(2rem,5vw,3.5rem); letter-spacing:-.045em; margin:0;}
+.project-lead {color:#9aafc4; margin-top:.5rem; line-height:1.5;}
+.back-button {border:1px solid #31485c; background:#142233; color:#d6e5f3;}
+.back-button:hover {background:#d5f5ff;}
+.pcb-explorer {border:1px solid #31475a; border-radius:16px; overflow:hidden; margin:1.8rem 0; background:#0a1521;}
+.pcb-heading {display:flex; justify-content:space-between; gap:1rem; align-items:center; padding:1rem 1.25rem;}
+.pcb-heading h2 {font-size:1rem; margin:0;}
+.pcb-heading span {font: .73rem ui-monospace, monospace; color:#77e6c5;}
+.pcb-stage {position:relative; aspect-ratio: 16 / 10; width:100%; background:#101c25; overflow:hidden;}
+.project-detail-card .pcb-stage img, .pcb-stage canvas {display:block; width:100%; height:100%; max-width:none; border-radius:0; margin:0; object-fit:contain; box-shadow:none;}
+.pcb-stage canvas {touch-action:none; cursor:grab;}
+.pcb-stage canvas:active {cursor:grabbing;}
+.pcb-stage canvas:focus-visible {outline:2px solid #77e6c5; outline-offset:-3px;}
+.pcb-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.75rem; padding:1rem 1.25rem .4rem;}
+.pcb-explorer button, .pcb-explorer a {border:1px solid #3d556a; color:#e2effa; background:#182c3d; padding:.65rem .85rem; border-radius:9px; font:600 .85rem system-ui,sans-serif; cursor:pointer; text-decoration:none;}
+.pcb-explorer .pcb-primary {background:#8cebd4; color:#09251c; border-color:#8cebd4;}
+.pcb-explorer button:hover,.pcb-explorer a:hover {filter:brightness(1.16);}
+.pcb-explorer button:focus-visible,.pcb-explorer a:focus-visible,.pcb-altium summary:focus-visible {outline:2px solid #a7e9ff;outline-offset:3px;}
+.pcb-explorer button:disabled {cursor:wait; opacity:.65;}
+#pcb-controls {display:flex; flex-wrap:wrap; gap:.35rem;}
+.pcb-explorer [hidden] {display:none !important;}
+.pcb-status {margin:.6rem 1.25rem 1rem; color:#9eb3c6; font-size:.82rem; line-height:1.55;}
+.pcb-altium {padding:1rem 1.25rem; border-top:1px solid #263b4d;color:#b0c2d4; font-size:.85rem; line-height:1.5;}
+.pcb-altium summary {cursor:pointer;font-weight:600;color:#d7e6f2;}
+#pcb-altium-host {min-height:400px; margin-top:1rem;}
+.skills {gap:.5rem; margin-bottom:1rem;}
+.skill-pill,.skill-pill.subject,.skill-pill.hardware,.skill-pill.tool {background:#182d3c; color:#bdd6e7; border:1px solid #355163; box-shadow:none;font-weight:500;}
+.project-description h2 {font-size:1.5rem; color:#eaf4fd;}
+.project-description p {max-width:78ch;color:#c4d2e0; line-height:1.85;}
+footer {background:transparent; color:#93a5b4; margin-top:0;}
+@media(max-width:540px){.pcb-heading,.pcb-toolbar,.pcb-altium{padding-left:.75rem;padding-right:.75rem}.pcb-heading span{font-size:.65rem}.pcb-status{margin-left:.75rem;margin-right:.75rem}.pcb-stage{aspect-ratio:5/4}}

@@ -48,6 +48,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if ("ontouchstart" in document.documentElement) return; // Disable on touch devices
 
     const wrapper = document.querySelector(".smooth");
+    if (!wrapper) return;
     const content = document.getElementById("content");
     let scrollY = 0;
     let currentY = 0;

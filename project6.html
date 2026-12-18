@@ -9,7 +9,7 @@
       href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-    <script src="https://viewer.altium.com/client/static/js/embed.js?ver=639314505685619168"></script>
+    <script defer src="pcb-viewer.js"></script>
   </head>
 
   <body>
@@ -18,28 +18,18 @@
     <main class="project-detail-container">
       <div class="project-detail-card">
         <h1>Strain Gauge PCB</h1>
-        <div
-          class="altium-ecad-viewer"
-          data-project-token="%2FYuUqazWA0i1J39%2FEKNa%2FnUSAQ%3D%3D"
-          data-enabled-views="3D,PCB"
-          data-active-view="3D"
-          data-theme="dark"
-          style="
-            border-radius: 0px 0px 4px 4px;
-            height: 500px;
-            border-style: solid;
-            border-width: 1px;
-            border-color: rgb(241, 241, 241);
-            overflow: hidden;
-            max-width: 1280px;
-            max-height: 700px;
-            box-sizing: border-box;
-          "
-        ></div>
-
-        <p class="viewer-caption">
-          Drag to rotate · Scroll to zoom · Right-click to pan
-        </p>
+        <img src="assets/strain-gauge.webp" alt="Strain gauge PCB rendered from the original STEP model" width="960" height="600" style="width:100%;height:auto;object-fit:contain;background:#101c25">
+        <p class="viewer-caption">Rendered from the original CAD model. Colors are illustrative.</p>
+        <section class="project-links">
+          <a class="project-link" href="project_files/Strain%20Gauge.step" download>Download STEP model</a>
+        </section>
+        <details style="margin:1rem 0">
+          <summary>Open the original interactive Altium viewer</summary>
+          <p>The remote viewer depends on Altium's sharing link. The preview above remains available if it fails.</p>
+          <button id="pcb-altium-load" type="button">Load Altium viewer</button>
+          <p id="pcb-altium-status" role="status"></p>
+          <div id="pcb-altium-host" hidden></div>
+        </details>
 
         <div class="skills">
           <span class="skill-pill subject">Analog Electronics</span>
@@ -148,3 +138,4 @@
     <footer>&copy; 2026 Wes Scarpa</footer>
   </body>
 </html>
+

@@ -2530,3 +2530,15 @@ footer {
   border: none;
   pointer-events: none;
 }
+
+/* Keep the original layout and native scrolling; the scene owns its viewport. */
+body { overflow-x: hidden; overflow-y: auto; background-color: #000; }
+#solar-system { width:100%; height:100vh; overflow:hidden; }
+#solar-system canvas { display:block; width:100%; height:100%; }
+.project-card img.pcb-card-preview { object-fit: contain; background:#101c25; }
+@media (prefers-reduced-motion: reduce) {
+  #crawl { height:auto; padding:3rem 1rem; }
+  #stage { height:auto; position:relative; perspective:none; overflow:visible; }
+  #plane { position:relative; height:auto; transform:none; mask-image:none; -webkit-mask-image:none; }
+  #titlecontent { position:relative; left:auto; width:auto; margin:0; transform:none !important; }
+}

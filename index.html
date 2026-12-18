@@ -117,7 +117,7 @@
       <div class="gallery">
 
         <div class="project-card" onclick="window.location.href='project6.html'">
-          <div class="altium-ecad-viewer" data-project-token="%2FYuUqazWA0i1J39%2FEKNa%2FnYSAQ%3D%3D" data-enabled-views="PCB,3D,STACKUP,BOM" data-active-view="3D" data-theme="dark" style="border-radius: 0px 0px 4px 4px; height: 500px; border-style: solid; border-width: 1px; border-color: rgb(241, 241, 241); overflow: hidden; max-width: 1280px; max-height: 700px; box-sizing: border-box;"></div><script src="https://viewer.altium.com/client/static/js/embed.js?ver=639314505685619168"></script>         
+          <img class="pcb-card-preview" src="assets/strain-gauge.webp" alt="Strain gauge PCB rendered from the original STEP design" loading="lazy" decoding="async">
           <h3>Strain Gauge PCB</h3>
           <div class="skills">
             <span class="skill-pill subject">Analog Electronics</span>
@@ -132,7 +132,7 @@
 
 
         <div class="project-card" onclick="window.location.href='project5.html'">
-          <img src="project_files\gerber.png" alt="Electronic Measurement Systems for Muon Tomography">
+          <img loading="lazy" decoding="async" src="project_files/gerber.png" alt="Electronic Measurement Systems for Muon Tomography">
           <h3>Electronic Measurement Systems for Muon Tomography</h3>
           <div class="skills">
             <span class="skill-pill language">Micro Python</span>
@@ -145,7 +145,7 @@
         </div>
 
         <div class="project-card" onclick="window.location.href='project4.html'">
-          <img src="project_files/Facility Charge_page-0001.jpg" alt="Smart Battery Algorithms Research">
+          <img loading="lazy" decoding="async" src="project_files/Facility Charge_page-0001.jpg" alt="Smart Battery Algorithms Research">
           <h3>Smart Battery Algorithms Research</h3>
           <div class="skills">
             <span class="skill-pill language">R</span>
@@ -156,7 +156,7 @@
 
 
         <div class="project-card" onclick="window.location.href='project2.html'">
-          <img src="project_files\proj2.jpg" alt="Project 2">
+          <img loading="lazy" decoding="async" src="project_files/proj2.jpg" alt="Project 2">
           <h3>Star Compass</h3>
           <div class="skills">
             <span class="skill-pill language">Embedded C / Arduino</span>
@@ -180,7 +180,7 @@
           </div>
         </div>
         <div class="project-card" onclick="window.location.href='project1.html'">
-          <img src="project_files/windtunnelproject_photo.png" alt="Wind Tunnel Vector Field">
+          <img loading="lazy" decoding="async" src="project_files/windtunnelproject_photo.png" alt="Wind Tunnel Vector Field">
           <h3>Wind Tunnel Simulation</h3>
           <div class="skills">
             <span class="skill-pill language">Python</span>
@@ -229,7 +229,7 @@
                   </div>
                   <!-- Story Icon -->
                   <div class="twae-icon" style="background-color: #f0f0f0; border-radius: 50%; padding: 0px;">
-                    <img src="timeline/Occidental_College-02-removebg-preview.png" alt="" />
+                    <img loading="lazy" decoding="async" src="timeline/Occidental_College-02-removebg-preview.png" alt="" />
                   </div>
                   <!-- Story Arrow -->
                   <div class="twae-arrow"></div>
@@ -240,7 +240,7 @@
                     <!-- Story Image -->
                     <a href="https://www.oxy.edu/academics/student-success/academic-mastery-program">
                     <div class="twae-media large"><img loading="lazy" decoding="async" width="1024" height="577"
-                      src="timeline\physics_main_1440x800.jpg" class="attachment-large size-large" alt=""
+                      src="timeline/physics_main_1440x800.jpg" class="attachment-large size-large" alt=""
                       sizes="(max-width: 1024px) 100vw, 1024px">
                     </div>
                     </a>
@@ -260,7 +260,7 @@
                   </div>
                   <!-- Story Icon -->
                   <div class="twae-icon" style="background-color: #f0f0f0; border-radius: 50%; padding: 0px;">
-                    <img src="timeline/laincubator_logo-removebg-preview.png" alt="" />
+                    <img loading="lazy" decoding="async" src="timeline/laincubator_logo-removebg-preview.png" alt="" />
                   </div>
                   <!-- Story Arrow -->
                   <div class="twae-arrow"></div>
@@ -291,7 +291,7 @@
                   </div>
                   <!-- Story Icon -->
                   <div class="twae-icon" style="background-color: #f0f0f0; border-radius: 50%; padding: 0px;">
-                    <img src="timeline/Occidental_College-02-removebg-preview.png" alt="" />
+                    <img loading="lazy" decoding="async" src="timeline/Occidental_College-02-removebg-preview.png" alt="" />
                   </div>
                   <!-- Story Arrow -->
                   <div class="twae-arrow"></div>
@@ -368,13 +368,12 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"
     crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.124.0/build/three.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.124.0/build/three.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.124.0/examples/js/loaders/GLTFLoader.js"></script>
   <script type="module" src="app.js"></script>
   <script src="modal.js"></script>
   <script src="scripts.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
-  <script src="skills.js"></script>
+  <script defer src="lazy-skills.js"></script>
 
 </body>
 

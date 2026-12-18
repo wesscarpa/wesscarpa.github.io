@@ -14,7 +14,8 @@ const camera = new THREE.PerspectiveCamera(
   1000,
 );
 const earthAngularSpeed = (2 * Math.PI) / earthYearInSeconds; // 60 seconds for 360° (2π radians)
-const renderer = new THREE.WebGLRenderer();
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 renderer.setSize(window.innerWidth, window.innerHeight);
 document.getElementById("solar-system").appendChild(renderer.domElement);
 
@@ -25,21 +26,15 @@ const sunPointLight = new THREE.PointLight(0xffffff, 10, 100); // Strong light
 sunPointLight.position.set(0, 0, 0); // Sun's position
 scene.add(sunPointLight);
 
-// Ensure it stays fixed in the background
-let skyboxContainer = document.createElement("div");
-skyboxContainer.id = "skybox-container";
-document.body.prepend(skyboxContainer);
-skyboxContainer.appendChild(renderer.domElement);
-
-const cubeTextureLoader = new THREE.CubeTextureLoader();
-scene.background = cubeTextureLoader.load([
-  "skybox/right.png",
-  "skybox/left.png",
-  "skybox/top.png",
-  "skybox/bottom.png",
-  "skybox/front.png",
-  "skybox/back.png",
-]);
+// Keep the renderer in the observed, full-size solar-system section.
+// The existing CSS star background is visible until the original cube map loads.
+function loadSkybox() {
+  new THREE.CubeTextureLoader().load([
+    "skybox/right.png", "skybox/left.png", "skybox/top.png",
+    "skybox/bottom.png", "skybox/front.png", "skybox/back.png",
+  ], texture => { scene.background = texture; }, undefined,
+  () => { console.warn("Skybox unavailable; retaining the site background."); });
+}
 
 // Handle Window Resize
 window.addEventListener("resize", () => {
@@ -187,7 +182,8 @@ const planets = [];
 const orbits = [];
 
 // Create the orbit paths and planets
-planetData.forEach((data) => {
+function loadPlanet(data) {
+  return new Promise(resolve => {
   loader.load(data.model_path, (gltf) => {
     const planet = gltf.scene;
 
@@ -207,7 +203,7 @@ planetData.forEach((data) => {
 
     // Create orbital paths
     const orbitPoints = [];
-    const orbitResolution = 1000;
+    const orbitResolution = 256;
 
     for (let t = 0; t < 2 * Math.PI; t += (2 * Math.PI) / orbitResolution) {
       const a = data.distance;
@@ -251,8 +247,25 @@ planetData.forEach((data) => {
       angularDivisor: data.angularDivisor,
       axialtilt: data.axialtilt,
     });
+    resolve();
+  }, undefined, error => {
+    console.warn("Planet model unavailable:", data.name, error);
+    resolve();
   });
-});
+  });
+}
+
+// Prioritize the center of the original scene; at most two model loads at once.
+// The six large skybox faces start after the first two models have settled.
+async function loadScene() {
+  const order = [planetData[0], planetData[3], ...planetData.filter((_, i) => i !== 0 && i !== 3)];
+  await Promise.all(order.splice(0, 2).map(loadPlanet));
+  loadSkybox();
+  while (order.length) {
+    await Promise.all(order.splice(0, 2).map(loadPlanet));
+  }
+}
+loadScene();
 
 // Set camera position for top-down view (side and above the solar system)
 camera.position.set(0, 200, 0); // Above and to the side
@@ -291,21 +304,30 @@ function solveKepler(M, e) {
   return E;
 }
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    running = entry.isIntersecting;
-
-    if (running) animate();
+let frameId = null;
+let inView = true;
+function refreshAnimation() {
+  running = inView && !document.hidden;
+  if (running && frameId === null) frameId = requestAnimationFrame(animate);
+  if (!running && frameId !== null) {
+    cancelAnimationFrame(frameId);
+    frameId = null;
+  }
+}
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    inView = entries[0].isIntersecting;
+    refreshAnimation();
   });
-});
-
-observer.observe(document.querySelector("#solar-system"));
+  observer.observe(document.querySelector("#solar-system"));
+}
+document.addEventListener("visibilitychange", refreshAnimation);
 
 // Create orbiting motion for the planets (elliptical orbits)
 function animate() {
+  frameId = null;
   if (!running) return;
-
-  requestAnimationFrame(animate);
+  frameId = requestAnimationFrame(animate);
 
   planets.forEach((planetData) => {
     const planet = planetData.planet;
@@ -333,14 +355,7 @@ function animate() {
   renderer.render(scene, camera);
 }
 
-animate();
-
-// Adjust the canvas size when the window is resized
-window.addEventListener("resize", () => {
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-});
+refreshAnimation();
 
 // Handle the fade-out effect when scrolling
 const content = document.getElementById("content");
@@ -383,59 +398,23 @@ function isFullyInViewport(element) {
   );
 }
 
-// Mouse wheel controls for zooming in and out
-window.addEventListener(
-  "wheel",
-  (event) => {
-    event.preventDefault();
-
-    const scrollSpeed = 0.5; // Adjust this value to slow down scrolling
-    const transitionSpeed = 3; // Smooth transition factor
-
-    const atTop = window.scrollY === 0;
-    console.log("At top:", atTop);
-    if (atTop) {
-      // Only allow zooming if at the top
-      allowRotate = true;
-      let newRadius = radius + event.deltaY * 0.01 * zoomSpeed;
-
-      if (newRadius > maxRadius) {
-        radius = maxRadius;
-
-        // Gradually ease into scrolling instead of an abrupt jump
-        let smoothScroll = setInterval(() => {
-          if (window.scrollY < 20) {
-            // Small buffer to avoid abrupt movement
-            window.scrollBy(0, transitionSpeed);
-          } else {
-            clearInterval(smoothScroll);
-          }
-        }, 10);
-      } else if (newRadius < minRadius) {
-        radius = minRadius;
-      } else {
-        radius = newRadius;
-        updateCameraPosition();
-      }
-
-      // Check if the user has zoomed out (radius has decreased)
-      if (!hasZoomedOut) {
-        // Hide the info text once zoomed out
-        document.getElementById("info-text").style.opacity = "0";
-        hasZoomedOut = true; // Mark that the user has zoomed out
-      }
-    } else {
-      // Slow down scrolling when outside the simulation
-      window.scrollBy(0, event.deltaY * scrollSpeed);
-      allowRotate = false;
-    }
-  },
-  { passive: false },
-);
+// Keep the original zoom-then-scroll interaction, but let the browser
+// scroll normally after leaving the scene. No repeated scroll timers.
+window.addEventListener("wheel", event => {
+  if (event.ctrlKey || window.scrollY > 1) return;
+  if (radius >= maxRadius && event.deltaY > 0) return;
+  event.preventDefault();
+  radius = Math.max(minRadius, Math.min(maxRadius, radius + event.deltaY * 0.01 * zoomSpeed));
+  updateCameraPosition();
+  if (!hasZoomedOut) {
+    document.getElementById("info-text").style.opacity = "0";
+    hasZoomedOut = true;
+  }
+}, {passive: false});
 
 // Mouse down event: Start dragging
-window.addEventListener("mousedown", (event) => {
-  if (allowRotate) {
+solarSystemContainer.addEventListener("mousedown", (event) => {
+  if (event.button === 0) {
     isDragging = true;
     previousMouseX = event.clientX;
     previousMouseY = event.clientY;

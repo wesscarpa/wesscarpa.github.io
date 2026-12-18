@@ -27,8 +27,25 @@ const render = Render.create({
   },
 });
 
-Render.run(render);
-Runner.run(Runner.create(), engine);
+const runner = Runner.create();
+let skillsRunning = false;
+let skillsVisible = true;
+function updateSkillsAnimation() {
+  const active = skillsVisible && !document.hidden;
+  if (active === skillsRunning) return;
+  skillsRunning = active;
+  if (active) { Render.run(render); Runner.run(runner, engine); }
+  else { Render.stop(render); Runner.stop(runner); }
+}
+if ('IntersectionObserver' in window) {
+  const skillsObserver = new IntersectionObserver(entries => {
+    skillsVisible = entries[0].isIntersecting;
+    updateSkillsAnimation();
+  });
+  skillsObserver.observe(container);
+}
+document.addEventListener('visibilitychange', updateSkillsAnimation);
+updateSkillsAnimation();
 
 // Define skill labels
 
@@ -200,7 +217,7 @@ Events.on(engine, "beforeUpdate", () => {
 });
 
 // Hover detection to trigger scale animation
-document.addEventListener("mousemove", (event) => {
+canvas.addEventListener("mousemove", (event) => {
   const rect = canvas.getBoundingClientRect(); // Get canvas bounds
   const scaleX = canvas.width / rect.width;
   const scaleY = canvas.height / rect.height;
@@ -225,7 +242,9 @@ document.addEventListener("mousemove", (event) => {
     ball.targetScale = ball === hoveredBall ? 1.5 : 1;
   });
 
-  window.addEventListener("resize", () => {
+});
+canvas.addEventListener("mouseleave", () => balls.forEach(ball => { ball.targetScale = 1; }));
+window.addEventListener("resize", () => {
     const newWidth = container.clientWidth;
     const newHeight = container.clientHeight;
 
@@ -278,4 +297,4 @@ document.addEventListener("mousemove", (event) => {
       ),
     ]);
   });
-});
+

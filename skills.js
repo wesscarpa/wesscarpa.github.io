@@ -1,281 +1,53 @@
-const { Engine, Render, Runner, Bodies, Composite, Events, Body } = Matter;
-
-const container = document.getElementById("skills-container");
-const canvas = document.getElementById("skills-canvas");
-
-const width = container.clientWidth;
-const height = container.clientHeight;
-
-// Set canvas dimensions to match the container size
-canvas.width = width;
-canvas.height = height;
-
-const engine = Engine.create();
-engine.world.gravity.y = 0;
-engine.world.gravity.x = 0;
-
-// Create a Matter.js render instance inside the container
-const render = Render.create({
-  element: container, // Now inside the #skills-container
-  canvas: canvas, // Use the already defined canvas
-  engine: engine,
-  options: {
-    width,
-    height,
-    wireframes: false,
-    background: "transparent",
-  },
-});
-
-Render.run(render);
-Runner.run(Runner.create(), engine);
-
-// Define skill labels
-
-// const skills = [
-//   { name: "JavaScript", iconClass: "fab fa-js", level: 3 },
-//   { name: "C++", iconClass: "fab fa-cuttlefish", level: 2 },
-//   { name: "Java", iconClass: "fab fa-java", level: 5 },
-//   { name: "MATLAB", iconClass: "fab fa-matlab", level: 2 },
-//   { name: "Arduino", iconClass: "fab fa-arduino", level: 4 },
-//   { name: "PCB Design", iconClass: "fas fa-microchip", level: 3 },
-//   { name: "Soli-dWorks", iconClass: "fas fa-cubes", level: 3 },
-//   { name: "Computer Simulations", iconClass: "fas fa-simulation", level: 4 },
-//   { name: "GD&T", iconClass: "fas fa-ruler-combined", level: 2 },
-//   { name: "Machining", iconClass: "fas fa-tools", level: 2 },
-//   { name: "3D Printing", iconClass: "fas fa-print", level: 2 },
-//   { name: "Electronics", iconClass: "fas fa-bolt", level: 4 },
-//   { name: "Python", iconClass: "fab fa-python", level: 4 },
-//   { name: "HTML", iconClass: "fab fa-html5", level: 3 },
-//   { name: "CSS", iconClass: "fab fa-css3-alt", level: 3 },
-//   { name: "Git", iconClass: "fab fa-git-alt", level: 2 },
-//   { name: "Data Analysis", iconClass: "fas fa-chart-line", level: 4 },
-//   // Add more as needed
-// ];
-
-const skills = [
-  "JavaScript",
-  "Python",
-  "HTML",
-  "CSS",
-  "PCB Design",
-  "C++",
-  "Java",
-  "MATLAB",
-  "Arduino",
-  "Git",
-  "SolidWorks",
-  "Computer Simulations",
-  "GD&T",
-  "Machining",
-  "3D Printing",
-  "Electronics",
-  "Data Analysis",
-  "Physics",
-  "R",
-  "Machine Learning",
-  "Fluid Dynamics",
-  "Thermodynamics",
-  "Control Systems",
-  "Signal Processing",
-  "Embedded Systems",
-  "Mathematica",
-  "CFD",
-  "MatLab",
-  "Robotics",
-  "LINUX",
-  "Microprocessers",
-];
-
-function getRandomColor() {
-  const hue = Math.floor(Math.random() * 360); // Random hue (0 to 360 degrees)
-  const saturation = 100; // Full saturation for bright colors
-  const lightness = Math.floor(Math.random() * 30) + 50; // Lightness between 50% and 80%
-
-  return `hsl(${hue}, ${saturation}%, ${lightness}%)`; // Random bright color
+/* Lazy, visible-only version of the existing floating skill bubbles. */
+(() => {
+const labels=["JavaScript","Python","HTML","CSS","PCB Design","C++","Java","MATLAB","Arduino","Git","SolidWorks","Computer Simulations","GD&T","Machining","3D Printing","Electronics","Data Analysis","Physics","R","Machine Learning","Fluid Dynamics","Thermodynamics","Control Systems","Signal Processing","Embedded Systems","Mathematica","CFD","Robotics","Linux","Microprocessors"];
+const host=document.querySelector("#skills-container"),canvas=document.querySelector("#skills-canvas"),list=document.querySelector("#skills-list");
+labels.forEach(label=>{const li=document.createElement("li");li.textContent=label;list.append(li);});
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");let visible=false,initialized=false,loading=false,engine,render,runner,balls=[],walls=[],running=false,w=0,h=0;
+const canSimulate=()=>!reduced.matches&&innerWidth>750;
+function setRunning(){
+ const should=visible&&!document.hidden&&canSimulate()&&initialized;
+ if(!initialized)return;
+ if(should&&!running){window.Matter.Runner.run(runner,engine);window.Matter.Render.run(render);running=true;}
+ else if(!should&&running){window.Matter.Runner.stop(runner);window.Matter.Render.stop(render);running=false;}
+ canvas.hidden=!canSimulate();host.classList.toggle("simulating",canSimulate());
 }
-
-// Create balls with skill labels
-const balls = skills.map((skill) => {
-  const radius = 60;
-  const ball = Bodies.circle(
-    Math.random() * width,
-    Math.random() * height,
-    radius,
-    {
-      restitution: 0.9,
-      friction: 0.05,
-      label: skill,
-      render: {
-        fillStyle: getRandomColor(),
-        strokeStyle: "#000",
-        lineWidth: 1,
-      },
-    },
-  );
-
-  // Add scale properties
-  ball.currentScale = 1;
-  ball.targetScale = 1;
-  return ball;
-});
-
-Composite.add(engine.world, balls);
-
-// Draw skill text manually with newlines at each space
-Events.on(render, "afterRender", () => {
-  const ctx = render.context;
-  ctx.font = "bold 20px Times, sans-serif";
-  ctx.fillStyle = "black";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-
-  balls.forEach((ball) => {
-    const words = ball.label.split(" "); // Split the label by spaces
-    const lineHeight = 25; // Adjust line height for better spacing between words
-
-    // Draw each word on a new line
-    words.forEach((word, index) => {
-      ctx.fillText(word, ball.position.x, ball.position.y + index * lineHeight);
-    });
-  });
-});
-
-// Add boundary walls
-const wallThickness = 200;
-Composite.add(engine.world, [
-  Bodies.rectangle(width / 2, -wallThickness / 2, width, wallThickness, {
-    isStatic: true,
-  }),
-  Bodies.rectangle(
-    width / 2,
-    height + wallThickness / 2,
-    width,
-    wallThickness,
-    { isStatic: true },
-  ),
-  Bodies.rectangle(-wallThickness / 2, height / 2, wallThickness, height, {
-    isStatic: true,
-  }),
-  Bodies.rectangle(
-    width + wallThickness / 2,
-    height / 2,
-    wallThickness,
-    height,
-    { isStatic: true },
-  ),
-]);
-
-// Gravity center
-let centerX = width / 2;
-let centerY = height / 2;
-const gravityStrength = 0.007;
-
-Events.on(engine, "beforeUpdate", () => {
-  // Apply gravity toward center
-  balls.forEach((ball) => {
-    const dx = centerX - ball.position.x;
-    const dy = centerY - ball.position.y;
-    const distance = Math.max(1, Math.sqrt(dx * dx + dy * dy));
-    const force = {
-      x: (dx / distance) * gravityStrength,
-      y: (dy / distance) * gravityStrength,
-    };
-    Body.applyForce(ball, ball.position, force);
-  });
-
-  // Smoothly animate scale
-  balls.forEach((ball) => {
-    const scaleSpeed = 0.1;
-    const current = ball.currentScale;
-    const target = ball.targetScale;
-
-    if (Math.abs(target - current) > 0.001) {
-      const newScale = current + (target - current) * scaleSpeed;
-      const delta = newScale / current;
-      Body.scale(ball, delta, delta);
-      ball.currentScale = newScale;
-    }
-  });
-});
-
-// Hover detection to trigger scale animation
-document.addEventListener("mousemove", (event) => {
-  const rect = canvas.getBoundingClientRect(); // Get canvas bounds
-  const scaleX = canvas.width / rect.width;
-  const scaleY = canvas.height / rect.height;
-
-  // Translate mouse position to canvas coordinates
-  const mouseX = (event.clientX - rect.left) * scaleX;
-  const mouseY = (event.clientY - rect.top) * scaleY;
-
-  let hoveredBall = null;
-
-  balls.forEach((ball) => {
-    const dx = ball.position.x - mouseX;
-    const dy = ball.position.y - mouseY;
-    const dist = Math.sqrt(dx * dx + dy * dy);
-
-    if (dist < 60 * ball.currentScale) {
-      hoveredBall = ball;
-    }
-  });
-
-  balls.forEach((ball) => {
-    ball.targetScale = ball === hoveredBall ? 1.5 : 1;
-  });
-
-  window.addEventListener("resize", () => {
-    const newWidth = container.clientWidth;
-    const newHeight = container.clientHeight;
-
-    canvas.width = newWidth;
-    canvas.height = newHeight;
-
-    render.canvas.width = newWidth;
-    render.canvas.height = newHeight;
-    render.options.width = newWidth;
-    render.options.height = newHeight;
-
-    // Recalculate center of gravity
-    centerX = newWidth / 2;
-    centerY = newHeight / 2;
-
-    // Reposition the walls
-    Composite.remove(
-      engine.world,
-      engine.world.bodies.filter((body) => body.isStatic),
-    );
-    const wallThickness = 200;
-    Composite.add(engine.world, [
-      Bodies.rectangle(
-        newWidth / 2,
-        -wallThickness / 2,
-        newWidth,
-        wallThickness,
-        { isStatic: true },
-      ),
-      Bodies.rectangle(
-        newWidth / 2,
-        newHeight + wallThickness / 2,
-        newWidth,
-        wallThickness,
-        { isStatic: true },
-      ),
-      Bodies.rectangle(
-        -wallThickness / 2,
-        newHeight / 2,
-        wallThickness,
-        newHeight,
-        { isStatic: true },
-      ),
-      Bodies.rectangle(
-        newWidth + wallThickness / 2,
-        newHeight / 2,
-        wallThickness,
-        newHeight,
-        { isStatic: true },
-      ),
-    ]);
-  });
-});
+function rebuildWalls(){const {Bodies,Composite}=Matter;Composite.remove(engine.world,walls);const t=100;walls=[Bodies.rectangle(w/2,-t/2,w,t,{isStatic:true}),Bodies.rectangle(w/2,h+t/2,w,t,{isStatic:true}),Bodies.rectangle(-t/2,h/2,t,h,{isStatic:true}),Bodies.rectangle(w+t/2,h/2,t,h,{isStatic:true})];Composite.add(engine.world,walls);}
+function resize(){
+ if(!initialized||!canSimulate())return;
+ const nw=host.clientWidth,nh=canvas.clientHeight;if(!nw||!nh||nw===w&&nh===h)return;
+ const {Body}=Matter;const oldW=w||nw,oldH=h||nh;w=nw;h=nh;
+ render.options.width=w;render.options.height=h;canvas.width=w;canvas.height=h;rebuildWalls();
+ balls.forEach(b=>Body.setPosition(b,{x:Math.max(b.circleRadius,Math.min(w-b.circleRadius,b.position.x*w/oldW)),y:Math.max(b.circleRadius,Math.min(h-b.circleRadius,b.position.y*h/oldH))}));
+}
+function init(){
+ if(initialized||!window.Matter||!canSimulate())return;
+ const {Engine,Render,Runner,Bodies,Composite,Events,Body}=Matter;
+ canvas.hidden=false;host.classList.add("simulating");w=host.clientWidth;h=canvas.clientHeight;
+ if(!w||!h){canvas.hidden=true;host.classList.remove("simulating");return;}
+ engine=Engine.create({gravity:{x:0,y:0}});engine.world.gravity.x=0;engine.world.gravity.y=0;
+ render=Render.create({canvas,engine,options:{width:w,height:h,wireframes:false,background:"transparent",pixelRatio:1}});
+ runner=Runner.create({delta:1000/30});const radius=Math.max(25,Math.min(49,Math.sqrt(w*h/labels.length/Math.PI)*.68));
+ const palette=["#86c7de","#eab477","#c2adea","#8dcfa8","#df93a7","#d7cd84"];
+ balls=labels.map((label,i)=>{
+ const cols=Math.max(1,Math.floor(w/(radius*2.2)));const x=radius+((i%cols)+.15)*radius*2.1,y=radius+Math.floor(i/cols)*radius*2.1;
+ const b=Bodies.circle(Math.min(w-radius,x),Math.min(h-radius,y),radius,{restitution:.78,frictionAir:.04,label,render:{fillStyle:palette[i%palette.length],strokeStyle:"#121823",lineWidth:1}});Body.setVelocity(b,{x:(i%3-1)*1.2,y:(i%5-2)*.55});return b;
+ });
+ Composite.add(engine.world,balls);rebuildWalls();let hover=null;
+ Events.on(engine,"beforeUpdate",()=>{for(const b of balls){const dx=w/2-b.position.x,dy=h/2-b.position.y,d=Math.max(1,Math.hypot(dx,dy));Body.applyForce(b,b.position,{x:dx/d*.002,y:dy/d*.002});}});
+ Events.on(render,"afterRender",()=>{const ctx=render.context;ctx.save();ctx.textAlign="center";ctx.textBaseline="middle";
+ for(const b of balls){const words=b.label.split(" "),size=Math.min(14,Math.max(9,b.circleRadius*.35));ctx.font="600 "+size+"px system-ui";ctx.fillStyle="#101822";const lineHeight=size*1.15;words.forEach((word,i)=>ctx.fillText(word,b.position.x,b.position.y+(i-(words.length-1)/2)*lineHeight,b.circleRadius*1.8));
+ if(hover===b){ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.beginPath();ctx.arc(b.position.x,b.position.y,b.circleRadius-1,0,Math.PI*2);ctx.stroke();}}
+ ctx.restore();});
+ canvas.addEventListener("pointermove",e=>{const rect=canvas.getBoundingClientRect();hover=balls.find(b=>Math.hypot(b.position.x-(e.clientX-rect.left)*w/rect.width,b.position.y-(e.clientY-rect.top)*h/rect.height)<b.circleRadius)||null;});
+ canvas.addEventListener("pointerleave",()=>hover=null);
+ initialized=true;setRunning();
+}
+function maybeLoad(){
+ if(initialized){setRunning();resize();return;}
+ if(!visible||!canSimulate()||document.hidden||loading)return;
+ loading=true;const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js";s.async=true;s.onload=()=>{loading=false;init();};s.onerror=()=>{};document.head.append(s);
+}
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)maybeLoad();else setRunning();},{threshold:.05}).observe(host);
+window.addEventListener("resize",()=>{maybeLoad();setRunning();resize();},{passive:true});document.addEventListener("visibilitychange",()=>{maybeLoad();setRunning();});reduced.addEventListener?.("change",()=>{maybeLoad();setRunning();resize();});
+})();

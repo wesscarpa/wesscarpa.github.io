@@ -11,46 +11,11 @@
     />
   </head>
 
-  <a href="index.html#projects" class="back-button">← Back to Projects</a>
-
-  <body>
+  <body><a href="index.html#projects" class="back-button">← Back to Projects</a>
     <main class="project-detail-container">
       <div class="project-detail-card">
         <h1>Portfolio Website</h1>
-        <div
-          class="mini-map-container"
-          ondblclick="window.location.href = 'index.html'"
-          style="
-            position: relative;
-            margin: 0 auto 1.5rem; /* <-- Centers horizontally */
-            display: block; /* <-- Needed for margin auto to work */
-            max-width: 600px;
-            height: 600px;
-            overflow: hidden;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-          "
-        >
-          <iframe
-            src="index.html"
-            style="
-              width: 100%;
-              height: 100%;
-              transform: scale(1);
-              transform-origin: top left;
-              border: none;
-              pointer-events: none;
-            "
-          ></iframe>
-          <div
-            id="viewport-box"
-            style="
-              position: absolute;
-              border: 2px solid red;
-              box-sizing: border-box;
-            "
-          ></div>
-        </div>
+        <a class="portfolio-preview" href="index.html" aria-label="Open the live portfolio"><span class="preview-sun"></span><span class="preview-name">Wes Scarpa</span><span class="preview-link">Explore the portfolio ↗</span></a>
 
         <div class="skills">
           <span class="skill-pill language">HTML</span>
@@ -77,7 +42,6 @@
         </section>
       </div>
     </main>
-  </body>
-
   <footer>&copy; 2025 Wes Scarpa</footer>
+</body>
 </html>

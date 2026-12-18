@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: #101322 url("skybox/Site background.png") center / cover;
+      color: #e9eaf1; font-family: Georgia, serif; text-align: center;
+    }
+    main {
+      width: 100%; min-height: 100vh; display: flex; flex-direction: column;
+      justify-content: space-between; align-items: center; gap: 12px;
+      padding: clamp(14px, 5vw, 36px); background: rgba(5, 8, 20, .48);
+    }
+    h1 { font-size: clamp(22px, 7vw, 48px); margin: 0; font-weight: normal; }
+    p { font-size: clamp(11px, 3vw, 17px); margin: 7px 0; }
+    .solar { width: min(100%, 470px); min-height: 64px; display: flex; align-items: center;
+      justify-content: center; gap: clamp(5px, 2.8vw, 19px); }
+    .planet { display: block; border-radius: 50%; flex: none; aspect-ratio: 1; }
+    .sun { width: 19%; background: radial-gradient(circle at 35% 30%, #fff2ba, #f8ae41 57%, #af4817);
+      box-shadow: 0 0 22px #fbb65b77; }
+    .rock { width: 4%; background: radial-gradient(circle at 30% 25%, #e8c4ab, #74665d); }
+    .earth { width: 7%; background: radial-gradient(circle at 30% 25%, #9acbdf, #37758d 48%, #2b5162); }
+    .mars { width: 5%; background: radial-gradient(circle at 30% 25%, #eeb08a, #923e2b); }
+    .jupiter { width: 13%; background: repeating-linear-gradient(12deg, #ad8068 0 8%, #ead3b5 9% 19%, #bc997b 20% 27%); }
+    .saturn { width: 10%; background: radial-gradient(circle at 30% 25%, #ede0b7, #a38b60); }
+    .jupiter, .saturn { box-shadow: inset -9px -5px 12px #0007; }
+    .section-labels { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 12px;
+      border-top: 1px solid #ffffff35; width: 100%; padding-top: 10px;
+      font: 12px system-ui, sans-serif; color: #d0d3df; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Wes Scarpa</h1>
+      <p>Engineering · Physics · Creative coding</p>
+    </header>
+    <div class="solar" aria-hidden="true">
+      <span class="planet sun"></span><span class="planet rock"></span>
+      <span class="planet earth"></span><span class="planet mars"></span>
+      <span class="planet jupiter"></span><span class="planet saturn"></span>
+    </div>
+    <div class="section-labels"><span>About Me</span><span>Projects</span><span>My Journey</span><span>Skills</span></div>
+  </main>
+</body>
+</html>

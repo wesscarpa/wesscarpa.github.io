@@ -166,11 +166,11 @@
  .portfolio-next #flight-status{order:3;flex:1 1 110px;min-width:0;text-align:right}
 }
 
-/* An explicit flight-animation preference also permits the small, deliberately
-   activated vending animation; the default reduced-motion setting still applies. */
+/* The knob and tray are small, directly activated controls: preserve the
+   tactile animation even when large-scale flight animation is disabled. */
 @media(prefers-reduced-motion:reduce){
- .portfolio-next.flight-animation-enabled #vending-handle.turn{animation-duration:.72s!important}
- .portfolio-next.flight-animation-enabled #dispensed-ball.released{animation-duration:.36s!important}
+ .portfolio-next #vending-handle.turn{animation-duration:.72s!important}
+ .portfolio-next #dispensed-ball.released{animation-duration:.36s!important}
 }
 
 /* Pick individual skills with either the moving glass or a keyboard-friendly list. */

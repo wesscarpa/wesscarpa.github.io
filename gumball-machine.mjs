@@ -35,9 +35,8 @@ const items=[
  ['R','Statistical analysis and battery dispatch optimization.','project4.html'],
  ['Machine Learning','On-device event detection and environmental classification.','project-blockscope.html']
 ];
-let balls=[],bag=[],w=0,h=0,radius=0,paused=false,dropping=false,anim=0,t=0,shakeEnergy=0,chosen=null,accumulator=0,movingBall=null,pressedBall=null,hovered=null;
+let balls=[],bag=[],w=0,h=0,radius=0,paused=false,dropping=false,anim=0,t=0,shakeEnergy=0,chosen=null,accumulator=0,lastDropFrame=null,movingBall=null,pressedBall=null,hovered=null;
 const palette=['#ff5363','#f7b632','#59cb68','#58c5f1','#ab75ed','#fa87b5','#f88d39','#7ddfd1'];
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function reload(){bag=items.map((_,i)=>i);for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];}}
 function reset(){
   balls=[];radius=Math.min(w,h)*.068;
@@ -113,7 +112,7 @@ function showSkill(){
   ticket.textContent=label;detail.textContent=description;counter.textContent=(items.length-bag.length)+' of '+items.length+' discovered';
   example.hidden=!url;if(url)example.href=url;
   tray.textContent=label;tray.style.setProperty('--ball-color',movingBall?.color||palette[chosen%palette.length]);tray.classList.add('released');
-  balls=balls.filter(b=>b.id!==chosen);handle.disabled=dispense.disabled=false;dropping=false;anim=0;movingBall=null;
+  balls=balls.filter(b=>b.id!==chosen);handle.disabled=dispense.disabled=false;handle.classList.remove('turn');dropping=false;anim=0;lastDropFrame=null;movingBall=null;
   if(!bag.length)counter.textContent='All 30 discovered - turn again for a fresh round';
   updatePicker();
 }
@@ -131,11 +130,13 @@ function begin(id=null){
   }
   const ball=balls.find(b=>b.id===chosen);
   movingBall={id:chosen,color:ball?.color||palette[chosen%palette.length],startX:ball?ball.x/w:.5,startY:ball?ball.y/h:.5};
-  balls=balls.filter(b=>b.id!==chosen);hovered=null;dropping=true;anim=0;
+  balls=balls.filter(b=>b.id!==chosen);hovered=null;dropping=true;anim=0;lastDropFrame=null;
   tray.textContent='';tray.classList.remove('released');handle.disabled=dispense.disabled=true;
   handle.classList.remove('turn');void handle.offsetWidth;handle.classList.add('turn');
   kick(.65);ticket.textContent='Dispensing...';detail.textContent='';example.hidden=true;updatePicker();
-  if(reduced.matches&&!document.body?.classList.contains('flight-animation-enabled')){showSkill();return;}loop.invalidate();
+  // Directly activated mechanical controls always complete their short turn
+  // and release sequence. The independent space-flight preference is unchanged.
+  loop.invalidate();
 }
 function hitBall(event){
   const rect=globe.getBoundingClientRect();
@@ -145,12 +146,12 @@ function hitBall(event){
   return null;
 }
 function clearHover(){hovered=null;globe.title='Tap a gumball to dispense its skill';globe.style.cursor='pointer';loop.invalidate();}
-function frame(dt){
+function frame(dt,now){
   if(!w||!h)return false;
   if(!paused||dropping){
     accumulator+=dt;let n=0;while(accumulator>=1/90&&n<5){step(1/90);accumulator-=1/90;n++;}if(n===5)accumulator=0;
   }
-  if(dropping){anim+=dt;if(anim>=.85)showSkill();}
+  if(dropping){const elapsed=lastDropFrame===null?dt:Math.max(0,(now-lastDropFrame)/1000);lastDropFrame=now;anim+=elapsed;if(anim>=.85)showSkill();}
   ctx.clearRect(0,0,w,h);
   for(const b of balls)drawBall(b);
   if(dropping&&movingBall){
@@ -163,6 +164,7 @@ function frame(dt){
 }
 if(ctx&&handle&&dispense){
   reload();const loopInner=createFrameLoop(frame);var loop=loopInner;
+  document.addEventListener('visibilitychange',()=>{lastDropFrame=null;});
   observeVisibility(globe,loop);new ResizeObserver(resize).observe(globe);resize();
   handle.addEventListener('click',()=>begin());dispense.addEventListener('click',()=>begin());shake.addEventListener('click',()=>{if(paused){paused=false;pause.textContent='Pause';pause.setAttribute('aria-pressed','false');}kick(1.7);});for(const button of picker)button.addEventListener('click',()=>{const id=items.findIndex(item=>item[0]===button.dataset.skill);if(id!==-1)begin(id);});updatePicker();
   globe.addEventListener('pointerdown',event=>{if(dropping)return;const ball=hitBall(event);pressedBall=ball?{id:ball.id,pointer:event.pointerId,x:event.clientX,y:event.clientY}:null;});

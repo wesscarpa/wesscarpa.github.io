@@ -183,6 +183,8 @@ function init() {
     const b=bodies.find(body=>body.name===name);if(!b||!targets[name])return;
     abort();hideHint();
     if(!animateFlight){finish(targets[name][0]);return;}
+    // Re-align the flight deck if a visitor clicked a partially visible control.
+    hero.scrollIntoView({behavior:'instant',block:'start'});
     flight={b,t:0,start:camera.position.clone(),duration:4.35,lastTime:performance.now(),initialAim:new THREE.Vector3(),arrived:false,phase:''};
     flightStatus.textContent='Launching for '+name+'...';cancel.hidden=false;ship.visible=true;progress.hidden=false;progress.value=0;hero.classList.add('flight-active');
     controls.forEach(a=>{if(a.dataset.planet===name)a.setAttribute('aria-current','true');});

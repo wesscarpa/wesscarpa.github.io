@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio - Wes Scarpa</title>
+  <title>Wes Scarpa | Engineering and Physics Portfolio</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css"> <!-- Link to the CSS file -->
@@ -12,17 +12,14 @@
   <link rel="stylesheet" href="simulations.css">
   <link href="https://fonts.googleapis.com/css2?family=News+Cycle:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="cinematic-crawl.css">
+  <link rel="stylesheet" href="portfolio-next.css?v=flight-deck-6">
 </head>
 
-<body class="simulation-home">
-  <div class="mobile-warning">
-    Sorry, this website is only viewable on a computer.
-  </div>
+<body class="simulation-home portfolio-next">
+
   
   <!-- Navigation Icon (Hamburger) -->
-  <div id="menu-icon">
-    <i class="fas fa-bars"></i>
-  </div>
+  <button id="menu-icon" type="button" aria-label="Open navigation" aria-controls="side-nav" aria-expanded="false">&#9776;</button>
 
   
  
@@ -48,14 +45,28 @@
       <p>Electrical Engineering Student @ Columbia University and Physics Student @ Occidental College</p>
 
       <ul>
-        <li><a href="#crawl">Scroll Down to Explore My Portfolio</a></li>
+        <li><a href="#crawl">Choose a planet or scroll to explore</a></li>
       </ul>
     </nav>
   </header>
 
   <div id="solar-system"><p id="solar-status" role="status">Loading the solar system…</p></div>
-  <div id="info-text">Click and drag to rotate. Scroll to zoom in and out.<br>Keep zooming out to explore my portfolio.</div>
+  <div id="info-text">Drag to rotate, scroll to zoom.<br>Choose a destination to fly there.</div>
   <button type="button" id="solar-pause" class="simulation-pause" title="Pause the solar system" aria-label="Pause solar system" hidden>Ⅱ</button>
+<div id="planet-labels" aria-label="Planet destinations"></div>
+  <div id="flight-console" aria-label="Flight controls">
+    <div class="flight-heading"><button type="button" id="star-map">Star map</button><button type="button" id="flight-motion" aria-pressed="false" title="Toggle animated flight or instant travel">Animate flights</button><span id="flight-status" role="status">Select a destination</span><button type="button" id="abort-flight" hidden>Cancel flight</button></div>
+    <progress id="flight-progress" max="100" value="0" aria-label="Flight progress" hidden></progress>
+    <div class="destination-links">
+      <a href="#crawl" data-planet="Earth"><span class="planet-swatch earth"></span><span>Earth<small>About me</small></span></a>
+      <a href="#projects" data-planet="Mars"><span class="planet-swatch mars"></span><span>Mars<small>Projects</small></span></a>
+      <a href="#timeline" data-planet="Jupiter"><span class="planet-swatch jupiter"></span><span>Jupiter<small>Journey</small></span></a>
+      <a href="#skills" data-planet="Saturn"><span class="planet-swatch saturn"></span><span>Saturn<small>Skills</small></span></a>
+      <a href="#contact" data-planet="Neptune"><span class="planet-swatch neptune"></span><span>Neptune<small>Contact</small></span></a>
+    </div>
+  </div>
+  <div id="landing-flash" aria-hidden="true"><p id="arrival-planet"></p><p id="arrival-section"></p></div>
+  <a id="return-flight" href="#portfolio-hero" hidden>&#8593; Back to space</a>
   </section>
 
 
@@ -85,299 +96,54 @@
 
   <script type="module" src="cinematic-crawl.mjs"></script>
 
-  <div id="content">
-
-    <!-- Project Section -->
-    <section id="projects">
-      
-      <h2>My Projects</h2>
-      <div class="gallery">
-
-        <a class="project-card recent-project-card" href="project-blockscope.html">
-          <div class="recent-project-preview">
-            <p class="recent-project-context">AIoT final project · Fall 2026</p>
-            <ol class="recent-project-flow" aria-label="System architecture">
-              <li>Air sensors and USB microphone</li>
-              <li>Raspberry Pi 5 · parallel local inference</li>
-              <li>Alert queue and staff review dashboard</li>
-            </ol>
-          </div>
-          <h3>BlockScope — Multisensor Monitoring</h3>
-          <p class="recent-project-summary">A completed Raspberry Pi sensing prototype with local inference, recorded environmental data, and an incident dashboard.</p>
-          <div class="skills">
-            <span class="skill-pill language">Python</span>
-            <span class="skill-pill subject">Embedded Systems</span>
-            <span class="skill-pill subject">Machine Learning</span>
-            <span class="skill-pill hardware">Raspberry Pi 5</span>
-            <span class="skill-pill hardware">I²C &amp; ADC</span>
-            <span class="skill-pill software">Firestore</span>
-          </div>
-        </a>
-
-        <div class="project-card" onclick="window.location.href='project6.html'">
-          <div class="altium-ecad-viewer" data-project-token="%2FYuUqazWA0i1J39%2FEKNa%2FnYSAQ%3D%3D" data-enabled-views="PCB,3D,STACKUP,BOM" data-active-view="3D" data-theme="dark" style="border-radius: 0px 0px 4px 4px; height: 500px; border-style: solid; border-width: 1px; border-color: rgb(241, 241, 241); overflow: hidden; max-width: 1280px; max-height: 700px; box-sizing: border-box;"></div><script src="https://viewer.altium.com/client/static/js/embed.js?ver=639314505685619168"></script>         
-          <h3>Strain Gauge PCB</h3>
-          <div class="skills">
-            <span class="skill-pill subject">Analog Electronics</span>
-            <span class="skill-pill subject">Embedded Systems</span>
-            <span class="skill-pill subject">Signal Integrity</span>
-            <span class="skill-pill hardware">PCB Design</span>
-            <span class="skill-pill hardware">SPI</span>
-            <span class="skill-pill hardware">Data Acquisition</span>
-            <span class="skill-pill tool">Altium Designer</span>
-          </div>
-        </div>
-
-
-        <div class="project-card" onclick="window.location.href='project5.html'">
-          <img loading="lazy" decoding="async" src="project_files\gerber.png" alt="Electronic Measurement Systems for Muon Tomography">
-          <h3>Electronic Measurement Systems for Muon Tomography</h3>
-          <div class="skills">
-            <span class="skill-pill language">Micro Python</span>
-            <span class="skill-pill subject">Electronics</span>
-            <span class="skill-pill subject">Embedded Systems</span>
-            <span class="skill-pill hardware"> PCB Design</span>
-            <span class="skill-pill hardware">ESP32</span>
-            <span class="skill-pill tool">KiCad</span>
-          </div>
-        </div>
-
-        <div class="project-card" onclick="window.location.href='project4.html'">
-          <img loading="lazy" decoding="async" src="project_files/Facility Charge_page-0001.jpg" alt="Smart Battery Algorithms Research">
-          <h3>Smart Battery Algorithms Research</h3>
-          <div class="skills">
-            <span class="skill-pill language">R</span>
-            <span class="skill-pill subject">Machine Learning</span>
-            <span class="skill-pill subject">Data Analysis</span>
-          </div>
-        </div>
-
-
-        <div class="project-card" onclick="window.location.href='project2.html'">
-          <img loading="lazy" decoding="async" src="project_files\proj2.jpg" alt="Project 2">
-          <h3>Star Compass</h3>
-          <div class="skills">
-            <span class="skill-pill language">Embedded C / Arduino</span>
-            <span class="skill-pill hardware">Sensors</span>
-            <span class="skill-pill hardware">Embedded Systems</span>
-            <span class="skill-pill software">
-              Signal Processing and Filtering</span
-            >
-            <span class="skill-pill subject">Electronics</span>
-          </div>
-        </div>
-        <div class="project-card" onclick="window.location.href='project3.html'">
-          <div class="mini-map-container" style="position: relative; width: 100%; height: 200px; overflow: hidden; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
-            <iframe src="portfolio-preview.html" title="Static preview of Wes Scarpa’s portfolio" loading="lazy" tabindex="-1" aria-hidden="true" style="width: 100%; height: 100%; border: none; pointer-events: none;"></iframe>
-          </div>
-          <h3>Portfolio Website</h3>
-          <div class="skills">
-            <span class="skill-pill language">HTML</span>
-            <span class="skill-pill language">JavaScript</span>
-            <span class="skill-pill language">CSS</span>
-          </div>
-        </div>
-        <div class="project-card" onclick="window.location.href='project1.html'">
-          <img loading="lazy" decoding="async" src="project_files/windtunnelproject_photo.png" alt="Wind Tunnel Vector Field">
-          <h3>Wind Tunnel Simulation</h3>
-          <div class="skills">
-            <span class="skill-pill language">Python</span>
-            <span class="skill-pill framework">NumPy</span>
-            <span class="skill-pill framework">Matplotlib</span>
-            <span class="skill-pill subject">Simulations</span>
-            <span class="skill-pill subject">Fluid Dynamics</span>
-          </div>
-        </div>
-        
+<main id="content">
+    <section id="projects" class="field-section">
+      <div class="field-heading"><div><p class="field-kicker">MARS / PROJECTS</p><h2>Selected engineering work.</h2></div><p>From the physics to the hardware, software and test results.</p></div>
+      <article class="featured-project">
+        <a class="artifact architecture" href="project-blockscope.html"><img loading="lazy" src="preview-assets/blockscope-architecture.webp" alt="BlockScope team system architecture diagram"></a>
+        <div><p class="field-kicker">Embedded sensing &middot; Fall 2026</p><h3><a href="project-blockscope.html">BlockScope</a></h3><p>Raspberry Pi 5 multimodal monitoring, local inference and a dashboard for reviewing events. Built with a three-person team; I led hardware development.</p><a class="case-link" href="project-blockscope.html">Explore the completed prototype &rarr;</a><br><a class="case-link" href="project-blockscope.html#blockscope-demo">Watch the demonstration &rarr;</a></div>
+      </article>
+      <div class="field-grid">
+        <article><a class="artifact" href="project5.html"><img loading="lazy" src="project_files/gerber.png" alt="Muon measurement system PCB artwork"></a><p class="field-kicker">Instrumentation</p><h3><a href="project5.html">Muon tomography</a></h3><p>Electronic measurement systems for locating muon hits.</p><a class="case-link" href="project5.html">Research &amp; design &rarr;</a></article>
+        <article><a class="artifact paper" href="project4.html"><img loading="lazy" src="project_files/Facility%20Charge_page-0001.jpg" alt="Facility demand data and charge analysis"></a><p class="field-kicker">Energy systems</p><h3><a href="project4.html">Smart battery algorithms</a></h3><p>Simulated dispatch and optimization of campus battery peak shaving.</p><a class="case-link" href="project4.html">Data &amp; results &rarr;</a></article>
+        <article><a class="artifact" href="project2.html"><img loading="lazy" src="project_files/proj2.jpg" alt="Physical star compass prototype on a breadboard"></a><p class="field-kicker">Embedded controls</p><h3><a href="project2.html">Star compass</a></h3><p>Tilt-compensated compass using calibrated sensors.</p><a class="case-link" href="project2.html">Hardware &amp; code &rarr;</a></article>
+        <article><a class="artifact" href="project1.html"><img loading="lazy" src="project_files/windtunnelproject_photo.png" alt="Wind tunnel simulation vector flow plot"></a><p class="field-kicker">Computational physics</p><h3><a href="project1.html">Wind tunnel simulation</a></h3><p>Visualizing fluid behavior and numerical modeling.</p><a class="case-link" href="project1.html">Simulation &rarr;</a></article>
       </div>
+      <div class="field-more"><a href="project6.html"><strong>Strain Gauge PCB</strong><span>Analog electronics &amp; PCB design; validation pending &rarr;</span></a><a href="project3.html"><strong>This portfolio</strong><span>Interactive physics &amp; web development &rarr;</span></a></div>
     </section>
-
-    <!-- Project Modal (Initially Hidden) -->
-    <div id="project-modal" class="modal" style="display: none;">
-      <div class="modal-content">
-        <span class="close" onclick="closeModal()">&times;</span>
-        <h2 id="modal-title"></h2> <!-- This is the missing title element -->
-        <img id="modal-image" src="" alt="Project Image">
-        <p id="modal-description"></p>
-        <div id="modal-downloads" class="downloads"></div> <!-- Download Links -->
-      </div>
+<section id="timeline" class="field-section journey">
+  <div class="field-heading"><div><p class="field-kicker">JUPITER / EXPERIENCE</p><h2>My journey.</h2></div><p>Physics at Occidental College. Electrical Engineering at Columbia University. Both degrees expected end of 2028.</p></div>
+  <div class="experience-row"><img loading="lazy" src="timeline/physics_main_1440x800.jpg" alt="Occidental physics classroom"><div><p class="field-kicker">Aug 2025 &ndash; present</p><h3>Physics AMP Tutor</h3><p>Occidental College. Weekly problem-solving sessions, worksheets and exam preparation for introductory mechanics and modern physics.</p></div></div>
+  <div class="experience-row"><img loading="lazy" src="timeline/La-Kretz4360ppl_p.jpg" alt="LA Cleantech Incubator"><div><p class="field-kicker">May &ndash; Aug 2025</p><h3>Unlocking Innovation Intern</h3><p>LACI. Supported cleantech startup pilots through research, data analysis and program evaluation.</p></div></div>
+  <div class="experience-row"><img loading="lazy" src="timeline/oxy_its_1440x800.jpg" alt="Occidental campus technology"><div><p class="field-kicker">Aug 2025 &ndash; present</p><h3>ITS Technician</h3><p>Occidental College. Technical troubleshooting, campus technology and classroom support.</p></div></div>
+</section><section id="skills" class="field-section">
+  <div class="field-heading"><div><p class="field-kicker">SATURN / SKILLS</p><h2>Skill vending machine.</h2></div><p>Tap a gumball to pick a skill, or turn the handle for a random one.</p></div>
+  <div class="vending-layout">
+    <div class="gumball-machine" aria-label="Interactive skill gumball machine">
+      <div class="machine-cap"></div>
+      <div class="glass-globe"><canvas id="gumball-globe" aria-label="Tap a gumball to dispense its skill. An accessible skill picker is beside the machine."></canvas><span class="glass-shine"></span></div>
+      <div class="machine-collar"></div>
+      <div class="machine-base">
+        <div class="machine-badge">WES &middot; SKILLS</div>
+        <button id="vending-handle" type="button" aria-label="Turn handle to dispense a skill gumball"><span></span></button>
+        <div class="chute"><div id="dispensed-ball" aria-hidden="true"></div></div>
+      </div><div class="machine-foot"></div>
     </div>
-
-
-    <!--Borrowed from https://thanhvtran.com -->
-    <section id="timeline">
-
-      <h2>My Journey</h2>
-        <div class="elementor-element elementor-element-55c2fe1 elementor-widget elementor-widget-timeline-widget-addon"
-          data-id="55c2fe1" data-element_type="widget" data-widget_type="timeline-widget-addon.default">
-          <div class="elementor-widget-container">
-            <!-- ========= Timeline Widget Addon For Elementor 1.6.8 ========= -->
-            <div id="twae-wrapper-55c2fe1" class="twae-vertical twae-wrapper  twae-both-sided">
-              <div class="twae-start"></div>
-
-              <div id="twea-timeline-55c2fe1" class="twae-timeline">
-
-
-                <!-- Start of Story Repeater Content -->
-                <div id="story-dc2fcc3" class="twae-story twae-repeater-item twae-story-right twae-story-no-icon">
-                  <!-- Story Label -->
-                  <div class="twae-labels">
-                    <div class="twae-label-big">Aug 2025 - Present</div>
-                    <div class="twae-label-small">Los Angeles, CA</div>
-                  </div>
-                  <!-- Story Icon -->
-                  <div class="twae-icon" style="background-color: #f0f0f0; border-radius: 50%; padding: 0px;">
-                    <img src="timeline/Occidental_College-02-removebg-preview.png" alt="" />
-                  </div>
-                  <!-- Story Arrow -->
-                  <div class="twae-arrow"></div>
-                  <!-- Start of Story Content -->
-                  <div class="twae-content">
-                    <!-- Story Title -->
-                    <div class="twae-title">Occidental College - Physics Academic Mastery Program Tutor (AMP)</div>
-                    <!-- Story Image -->
-                    <a href="https://www.oxy.edu/academics/student-success/academic-mastery-program">
-                    <div class="twae-media large"><img loading="lazy" decoding="async" width="1024" height="577"
-                      src="timeline\physics_main_1440x800.jpg" class="attachment-large size-large" alt=""
-                      sizes="(max-width: 1024px) 100vw, 1024px">
-                    </div>
-                    </a>
-                    <!-- Story Description -->
-                    <div class="twae-description">
-                      <p>Tutored students in Intro to Mechanics and Modern Physics by creating worksheets, hosting weekly problem-solving sessions, and developing mock exams. Supported classroom learning and helped students strengthen conceptual understanding and exam preparation.</p>
-                    </div>
-                  </div>
-                </div>
-
-
-                <div id="story-88d0ffc" class="twae-story twae-repeater-item twae-story-left twae-story-no-icon">
-                  <!-- Story Label -->
-                  <div class="twae-labels">
-                    <div class="twae-label-big">May 2025 - Aug 2025</div>
-                    <div class="twae-label-small">Los Angeles, CA</div>
-                  </div>
-                  <!-- Story Icon -->
-                  <div class="twae-icon" style="background-color: #f0f0f0; border-radius: 50%; padding: 0px;">
-                    <img src="timeline/laincubator_logo-removebg-preview.png" alt="" />
-                  </div>
-                  <!-- Story Arrow -->
-                  <div class="twae-arrow"></div>
-                  <!-- Start of Story Content -->
-                  <div class="twae-content">
-                    <!-- Story Title -->
-                    <div class="twae-title">LACI - Unlocking Innovation Intern</div>
-                    <!-- Story Image -->
-                    <a href="https://laincubator.org/">
-                    <div class="twae-media large"><img loading="lazy" decoding="async" width="1024" height="577"
-                      src="timeline/La-Kretz4360ppl_p.jpg" class="attachment-large size-large" alt=""
-                      sizes="(max-width: 1024px) 100vw, 1024px">
-                    </div>
-                    </a>
-                    <!-- Story Description -->
-                    <div class="twae-description">
-                      <p>Supported cleantech startup pilots through research, data analysis, and program evaluation. Contributed to impact reviews, streamlined tracking processes, and developed tools to improve pilot workflows and outreach strategies.</p>
-                    </div>
-                  </div>
-                </div>
-
-
-                <div id="story-dc2fcc3" class="twae-story twae-repeater-item twae-story-right twae-story-no-icon">
-                  <!-- Story Label -->
-                  <div class="twae-labels">
-                    <div class="twae-label-big">Aug 2025 - Current</div>
-                    <div class="twae-label-small">Los Angeles, CA</div>
-                  </div>
-                  <!-- Story Icon -->
-                  <div class="twae-icon" style="background-color: #f0f0f0; border-radius: 50%; padding: 0px;">
-                    <img src="timeline/Occidental_College-02-removebg-preview.png" alt="" />
-                  </div>
-                  <!-- Story Arrow -->
-                  <div class="twae-arrow"></div>
-                  <!-- Start of Story Content -->
-                  <div class="twae-content">
-                    <!-- Story Title -->
-                    <div class="twae-title">Occidental College - ITS Technician</div>
-                    <!-- Story Image -->
-                    <a href="https://www.oxy.edu/offices-services/its">
-                    <div class="twae-media large"><img loading="lazy" decoding="async" width="1024" height="576"
-                        src="timeline/oxy_its_1440x800.jpg" class="attachment-large size-large" alt=""
-                        sizes="(max-width: 1024px) 100vw, 1024px">
-                    </div>
-                    </a>
-                    <!-- Story Description -->
-                    <div class="twae-description">
-                      <p>Provided technical support for students, faculty, and staff, including troubleshooting hardware/software issues, maintaining campus technology, and assisting with classroom and event IT needs.</p>
-                    </div>
-                  </div>
-                </div>
-
-
-
-              </div>
-            <div class="twae-end"></div>
-          </div>
-        </div>
-      </div>
-      
-
-    </section>
-
-
-    <!-- Skills Section -->
-    <section id="skills">
-      <h2>My Skills</h2>
-      <div id="skills-container">
-        <canvas id="skills-canvas" aria-label="Interactive floating skills marbles" aria-describedby="skills-list"></canvas>
-        <button type="button" id="skills-pause" class="simulation-pause" title="Pause the skill marbles" aria-label="Pause skill marbles" hidden>Ⅱ</button>
-      </div>
-      <ul id="skills-list" class="skills-list" aria-label="Skills">
-        <li>JavaScript</li><li>Python</li><li>HTML</li><li>CSS</li><li>C++</li><li>Java</li><li>Git</li><li>Linux</li>
-        <li>PCB Design</li><li>Arduino</li><li>Electronics</li><li>Embedded Systems</li><li>Microprocessors</li><li>Robotics</li>
-        <li>Physics</li><li>Fluid Dynamics</li><li>Thermodynamics</li><li>Control Systems</li><li>Signal Processing</li><li>Computer Simulations</li><li>CFD</li>
-        <li>MATLAB</li><li>Mathematica</li><li>SolidWorks</li><li>GD&amp;T</li><li>Machining</li><li>3D Printing</li><li>Data Analysis</li><li>R</li><li>Machine Learning</li>
-      </ul>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact">
-      <h2>Contact Me</h2>
-      <form id="contact-form">
-        <input type="text" placeholder="Your Name" required>
-        <input type="email" placeholder="Your Email" required>
-        <textarea placeholder="Your Message" required></textarea>
-        <button type="submit">Send Message</button>
-        <p id="form-status"></p>
-      </form>
-    </section>
-
-    <!-- Contact Icons Section -->
-    <section id="contact-icons">
-      <a href="mailto:scarpa@oxy.edu" target="_blank" class="contact-icon">
-        <i class="fas fa-envelope"></i>
-      </a>
-      <a href="https://linkedin.com/in/wes-scarpa" target="_blank" class="contact-icon">
-        <i class="fab fa-linkedin"></i>
-      </a>
-      <a href="https://github.com/wesscarpa" target="_blank" class="contact-icon">
-        <i class="fab fa-github"></i>
-      </a>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-      <p>© 2025 Wes Scarpa. All rights reserved.</p>
-    </footer>
+    <div class="vending-info">
+      <div class="skill-ticket" aria-live="polite"><p class="field-kicker" id="vending-counter">30 skills to discover</p><h3 id="vended-skill">Pick a gumball.</h3><p id="skill-detail">Tap one in the glass, choose from the full list, or try your luck with the handle.</p><a id="skill-example" class="case-link" hidden>See an example &rarr;</a></div>
+      <div class="vending-buttons"><button id="dispense-skill" type="button">Random gumball</button><button id="shake-machine" type="button">Shake</button><button id="pause-machine" type="button" aria-pressed="false">Pause</button></div>
+      <details class="all-skills"><summary>Choose a specific skill</summary>      <ul id="skills-list" class="skills-list" aria-label="Skills">
+        <li><button type="button" data-skill="JavaScript">JavaScript</button></li><li><button type="button" data-skill="Python">Python</button></li><li><button type="button" data-skill="HTML">HTML</button></li><li><button type="button" data-skill="CSS">CSS</button></li><li><button type="button" data-skill="C++">C++</button></li><li><button type="button" data-skill="Java">Java</button></li><li><button type="button" data-skill="Git">Git</button></li><li><button type="button" data-skill="Linux">Linux</button></li>
+        <li><button type="button" data-skill="PCB Design">PCB Design</button></li><li><button type="button" data-skill="Arduino">Arduino</button></li><li><button type="button" data-skill="Electronics">Electronics</button></li><li><button type="button" data-skill="Embedded Systems">Embedded Systems</button></li><li><button type="button" data-skill="Microprocessors">Microprocessors</button></li><li><button type="button" data-skill="Robotics">Robotics</button></li>
+        <li><button type="button" data-skill="Physics">Physics</button></li><li><button type="button" data-skill="Fluid Dynamics">Fluid Dynamics</button></li><li><button type="button" data-skill="Thermodynamics">Thermodynamics</button></li><li><button type="button" data-skill="Control Systems">Control Systems</button></li><li><button type="button" data-skill="Signal Processing">Signal Processing</button></li><li><button type="button" data-skill="Computer Simulations">Computer Simulations</button></li><li><button type="button" data-skill="CFD">CFD</button></li>
+        <li><button type="button" data-skill="MATLAB">MATLAB</button></li><li><button type="button" data-skill="Mathematica">Mathematica</button></li><li><button type="button" data-skill="SolidWorks">SolidWorks</button></li><li><button type="button" data-skill="GD&amp;T">GD&amp;T</button></li><li><button type="button" data-skill="Machining">Machining</button></li><li><button type="button" data-skill="3D Printing">3D Printing</button></li><li><button type="button" data-skill="Data Analysis">Data Analysis</button></li><li><button type="button" data-skill="R">R</button></li><li><button type="button" data-skill="Machine Learning">Machine Learning</button></li>
+      </ul></details>
+    </div>
   </div>
-
-  </div>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"
-    crossorigin="anonymous"></script>
-  <script type="module" src="solar-system.mjs"></script>
-  <script src="modal.js"></script>
-  <script src="scripts.js"></script>
-  <script type="module" src="skills-motion.mjs"></script>
-
-</body>
-
-</html>
+</section><section id="contact" class="field-section contact-next"><p class="field-kicker">NEPTUNE / CONTACT</p><h2>Let's build something.</h2><p>I'm interested in embedded systems, physics and engineering research.</p><div class="contact-links"><a href="mailto:scarpa@oxy.edu">Email &rarr;</a><a href="https://www.linkedin.com/in/wes-scarpa">LinkedIn &rarr;</a><a href="https://github.com/wesscarpa">GitHub &rarr;</a></div></section>
+<footer>Wes Scarpa &middot; Independent portfolio</footer>
+</main>
+<script type="module" src="solar-flight.mjs?v=flight-deck-6"></script>
+<script type="module" src="gumball-machine.mjs?v=flight-deck-6"></script>
+<script type="module" src="portfolio-next.mjs?v=flight-deck-6"></script>
+</body></html>

@@ -49,6 +49,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const wrapper = document.querySelector(".smooth");
     const content = document.getElementById("content");
+    // Progressive enhancement: pages without the optional wrapper use native scrolling.
+    if (!wrapper || !content) return;
     let scrollY = 0;
     let currentY = 0;
 

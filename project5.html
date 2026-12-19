@@ -1,78 +1,34 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="project1Styles.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electronic Measurement Systems for Muon Tomography | Wes Scarpa</title>
+<meta name="description" content="Developing timing electronics to improve the localization of muon impacts in dual-ended scintillator detector panels.">
+<link rel="stylesheet" href="project-cases.css?v=case-1">
 
-  <a href="index.html#projects" class="back-button">← Back to Projects</a>
+</head>
+<body>
+<header class="case-top"><nav class="case-header" aria-label="Portfolio navigation"><a class="case-brand" href="index.html">Wes Scarpa <span>/ Projects</span></a><a class="case-back" href="index.html#projects">← All projects</a></nav></header>
+<main class="case-main">
+<article>
+<header class="case-hero">
+<div class="case-intro"><p class="case-kicker">Physics research · Electronics instrumentation</p><h1>Muon tomography</h1><p class="case-lede">Developing timing electronics to improve the localization of muon impacts in dual-ended scintillator detector panels.</p><p class="case-meta"><span>Occidental College</span><span>ESP32 · TDC</span><span>KiCad</span></p><div class="actions"><a class="action primary" href="project_files/Muon%20Tomography%20Research%20Log%20(3).pdf">Read the research log <span aria-hidden="true">↗</span></a><a class="action" href="project_files/gerber.pdf">View PCB artwork <span aria-hidden="true">↗</span></a></div></div>
+<figure class="case-artifact"><div class="artifact-frame paper"><img src="project_files/gerber.png" alt="Actual Gerber layout artwork for the muon timing circuit PCB" fetchpriority="high"></div><figcaption>PCB layout from the electronic measurement system.</figcaption></figure>
+</header>
+<dl class="case-facts"><div><dt>Detector</dt><dd>Dual-ended<small>Scintillator panel</small></dd></div><div><dt>Timing target</dt><dd>Nanoseconds<small>For localization of muon impacts</small></dd></div><div><dt>Prototype</dt><dd>Fabricated<small>Assembly and bench testing begun</small></dd></div></dl>
+<div class="case-columns"><nav class="case-outline" aria-label="On this page"><p>On this page</p><a href="#overview">Why timing matters</a><a href="#design">Timing and embedded design</a><a href="#validation">PCB design and validation</a><a href="#evidence">Research documentation</a></nav>
+<div class="case-body">
+<section class="case-section" id="overview"><h2>Why timing matters</h2><p>Muon tomography uses naturally occurring cosmic-ray muons to learn about density along their paths through material. The Occidental College research group explores its use in surveying underground materials, including resources needed for electrification.</p><p>My role was to improve the spatial resolution of finding where a muon hits a dual-ended scintillator panel. Signals travel toward opposite ends of the panel; their arrival-time difference is related to the impact location.</p></section>
+<section class="case-section" id="design"><h2>Timing and embedded design</h2><p>For precise timing I used a time-to-digital converter (TDC), configured at register level by an ESP32 over SPI. The ESP32 reads the timing measurement and forwards data for computer analysis.</p><ol class="pathway" style="--steps:4"><li><strong>Impact</strong><span>Scintillator produces two signals</span></li><li><strong>Measure</strong><span>Time-to-digital converter</span></li><li><strong>Read</strong><span>ESP32 via SPI</span></li><li><strong>Analyze</strong><span>Estimate hit location</span></li></ol><p>The timing circuit needs nanosecond-scale measurements for the intended localization resolution; the exact position relationship depends on the signal propagation speed in the detector.</p></section>
+<section class="case-section" id="validation"><h2>PCB design and validation</h2><p>I began by using a signal generator to create pulses with a known time difference, checked with an oscilloscope, and compared the timing converter's measurements at the microsecond scale.</p><p>For higher-speed work I designed and fabricated a PCB that emphasized signal integrity, including reduced reflections and parasitic inductance. I went through schematic design, layout, fabrication and assembly, and began testing.</p><aside class="case-notice"><p><strong>Current status:</strong> fabrication and preliminary testing are documented. Nanosecond-scale system performance and integration onto muon detectors are not yet established.</p></aside></section>
+<section class="case-section" id="evidence"><h2>Research documentation</h2><ul class="evidence-list"><li><a href="project_files/Muon%20Tomography%20Research%20Log%20(3).pdf">Muon tomography research log<span>PDF ↗</span></a></li><li><a href="project_files/gerber.pdf">PCB layout artwork<span>PDF ↗</span></a></li><li><a href="project_files/Muon%20Tomography%20Research%20Log%20(3).pdf" download>Download research log<span>PDF ↗</span></a></li></ul><details class="report"><summary>Read the research log on this page</summary><p class="report-note">For mobile or if the preview is unavailable, <a href="project_files/Muon%20Tomography%20Research%20Log%20(3).pdf">open the PDF directly</a>.</p><iframe data-src="project_files/Muon%20Tomography%20Research%20Log%20(3).pdf" title="research log" loading="lazy"></iframe><noscript><p><a href="project_files/Muon%20Tomography%20Research%20Log%20(3).pdf">Open the PDF</a></p></noscript></details></section>
+</div></div>
+<nav class="case-next" aria-label="More projects"><a href="index.html#projects">← All projects</a><a class="next-link" href="project6.html"><small>Next project</small>Strain gauge PCB →</a></nav>
+</article>
+</main>
+<footer class="case-footer">© 2026 Wes Scarpa</footer>
+<script type="module" src="project-cases.mjs?v=case-1"></script>
 
-  <body>
-    <main class="project-detail-container">
-      <div class="project-detail-card">
-        <h1>Electronic Measurement Systems for Muon Tomography</h1>
-        <img
-          src="project_files/gerber.png"
-          alt="Electronic Measurement Systems for Muon Tomography Banner"
-        />
+</body></html>
 
-        <div class="skills">
-          <span class="skill-pill language">Micro Python</span>
-          <span class="skill-pill subject">Electronics</span>
-          <span class="skill-pill subject">Embedded Systems</span>
-          <span class="skill-pill hardware"> PCB Design</span>
-          <span class="skill-pill hardware">ESP32</span>
-          <span class="skill-pill tool">KiCad</span>
-        </div>
-
-        <section class="project-description">
-          <h2>Description</h2>
-          <p>
-            The goal of the Muon Tomography group at Occidental College is to develop the technology for a new innovative use case of Muon Tomography: 
-            using the high energy particles to survey the earth for rare earth metals required for electrification. The method behind Muon Tomography is
-            to use the naturally occurring muons that are created in the upper atmosphere by cosmic rays to penetrate the earth and measure the density 
-            of the material they pass through. Since muons are absorbed by dense materials, the rate of incoming muons can be used to determine the density 
-            of the material they pass through. My role in this research group was to improve the spatial resolution of locating muon impacts. The muon dectors
-            I worked with are dual ended scintillator panels that produce a signal when a muon hits the panel. The signal progates in both directions across the panel 
-            at the speed of light, so the time difference between the two signals can be used to determine to location of the muon impact. I designed a custom PCB that 
-            uses an ESP32 microcontroller to measure the time difference between the two signals and send the data to a computer for analysis. Because the signals are 
-            traveling at the speed of light the timing measurements need to be on the nanosecond scale to get a spatial resolution of about one foot. For measurements this
-            percise I used a Time to Digital Converter (TDC) to measure the time difference between the two signals, which was configured at the register level using the 
-            ESP32's SPI interface. I first began to validate the TDC's performance by using a signal generator to create two signals with a known time difference verified 
-            by an osciliscope and measuring the time difference with the TDC. This was at the microsecond scale but to test at the nanoscale a more robust platform was needed. 
-            To handle the high speed signals, I designed a PCB with lots of focus on signal integrity, reducing reflections and parasitic inductance. I was able to go through 
-            the whole process from schematic design to PCB layout to fabrication and assembly and began testing. Future work is still needed to implement the device onto the muon 
-            detectors. 
-            </p>
-        </section>
-        <section class="project-links">
-          <a
-            href="project_files\Muon Tomography Research Log (3).pdf"
-            download
-            class="project-link"
-            >📄 Download Documentation</a
-          >
-        </section>
-        <section class="pdf-viewer">
-          <h2>Project Documentation</h2>
-          <iframe
-            src="project_files\Muon Tomography Research Log (3).pdf"
-            width="100%"
-            height="600px"
-            style="border: none"
-          >
-          </iframe>
-        </section>
-          </iframe>
-        </section>
-      </div>
-    </main>
-  </body>
-
-  <footer>&copy; 2025 Wes Scarpa</footer>
-</html>

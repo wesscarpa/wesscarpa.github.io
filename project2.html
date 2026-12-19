@@ -1,83 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Project 2</title>
-    <link rel="stylesheet" href="project1Styles.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
-    />
-  </head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star compass | Wes Scarpa</title>
+<meta name="description" content="A handheld Arduino-based instrument that points toward celestial objects by combining the user's location, time and orientation.">
+<link rel="stylesheet" href="project-cases.css?v=case-1">
 
-  <a href="index.html#projects" class="back-button">← Back to Projects</a>
+</head>
+<body>
+<header class="case-top"><nav class="case-header" aria-label="Portfolio navigation"><a class="case-brand" href="index.html">Wes Scarpa <span>/ Projects</span></a><a class="case-back" href="index.html#projects">← All projects</a></nav></header>
+<main class="case-main">
+<article>
+<header class="case-hero">
+<div class="case-intro"><p class="case-kicker">Embedded controls · Astronomical navigation</p><h1>Star compass</h1><p class="case-lede">A handheld Arduino-based instrument that points toward celestial objects by combining the user's location, time and orientation.</p><p class="case-meta"><span>Arduino C++</span><span>Sensor calibration</span><span>Signal processing</span></p><div class="actions"><a class="action primary" href="project_files/star_compass_complete.zip" download>Download source <span aria-hidden="true">↗</span></a><a class="action" href="project_files/Robotics%20Final%20Project%20Report.pdf">Read the report <span aria-hidden="true">↗</span></a></div></div>
+<figure class="case-artifact"><div class="artifact-frame photo"><img src="project_files/proj2.jpg" alt="Actual Star Compass breadboard prototype with display and electronics" fetchpriority="high"></div><figcaption>The physical prototype, built for the robotics final project.</figcaption></figure>
+</header>
+<dl class="case-facts"><div><dt>Platform</dt><dd>Arduino<small>Embedded C++</small></dd></div><div><dt>Inputs</dt><dd>GPS + IMU<small>Position, orientation and time</small></dd></div><div><dt>Output</dt><dd>Azimuth / altitude<small>Live LCD directional guidance</small></dd></div></dl>
+<div class="case-columns"><nav class="case-outline" aria-label="On this page"><p>On this page</p><a href="#overview">The idea</a><a href="#hardware">Hardware and coordinate system</a><a href="#calibration">Calibration and signal processing</a><a href="#evidence">Code and documentation</a></nav>
+<div class="case-body">
+<section class="case-section" id="overview"><h2>The idea</h2><p>I wanted to build an instrument that could guide a person toward a chosen celestial body rather than simply indicate magnetic north. Users select a target on an LCD interface, and the compass updates the direction as they move it.</p></section>
+<section class="case-section" id="hardware"><h2>Hardware and coordinate system</h2><p>A GPS module, real-time clock, accelerometer and magnetometer supply the location, time and orientation of the device. The SkyMap library computes local sky coordinates for the selected object.</p><ol class="pathway" style="--steps:4"><li><strong>Locate</strong><span>GPS and real-time clock</span></li><li><strong>Orient</strong><span>Accelerometer and magnetometer</span></li><li><strong>Compare</strong><span>Target azimuth and altitude</span></li><li><strong>Guide</strong><span>LCD instructions</span></li></ol></section>
+<section class="case-section" id="calibration"><h2>Calibration and signal processing</h2><p>Sensor calibration and noise handling are central to this project. Tilt compensation uses orientation measurements to make the magnetic heading useful when the device is not level; magnetic calibration addresses systematic offsets and distortion. The computed orientation is compared to the target's local sky coordinates to update guidance.</p><p>The complete source and report document the approach and implementation.</p></section>
+<section class="case-section" id="evidence"><h2>Code and documentation</h2><ul class="evidence-list"><li><a href="project_files/star_compass_complete/star_compass_complete.ino">Arduino source file<span>INO ↗</span></a></li><li><a href="project_files/star_compass_complete.zip" download>Download complete source<span>ZIP ↗</span></a></li><li><a href="project_files/Robotics%20Final%20Project%20Report.pdf">Robotics final project report<span>PDF ↗</span></a></li></ul><details class="report"><summary>Read the robotics final project report on this page</summary><p class="report-note">For mobile or if the preview is unavailable, <a href="project_files/Robotics%20Final%20Project%20Report.pdf">open the PDF directly</a>.</p><iframe data-src="project_files/Robotics%20Final%20Project%20Report.pdf" title="robotics final project report" loading="lazy"></iframe><noscript><p><a href="project_files/Robotics%20Final%20Project%20Report.pdf">Open the PDF</a></p></noscript></details></section>
+</div></div>
+<nav class="case-next" aria-label="More projects"><a href="index.html#projects">← All projects</a><a class="next-link" href="project4.html"><small>Next project</small>Smart battery algorithms →</a></nav>
+</article>
+</main>
+<footer class="case-footer">© 2026 Wes Scarpa</footer>
+<script type="module" src="project-cases.mjs?v=case-1"></script>
 
-  <body>
-    <main class="project-detail-container">
-      <div class="project-detail-card">
-        <h1>Star Compass</h1>
-        <img src="project_files\proj2.jpg" alt="Project Image" />
+</body></html>
 
-        <div class="skills">
-          <span class="skill-pill language">Embedded C / Arduino</span>
-          <span class="skill-pill hardware">Sensors</span>
-          <span class="skill-pill hardware">Embedded Systems</span>
-          <span class="skill-pill software">
-            Signal Processing and Filtering</span
-          >
-          <span class="skill-pill subject">Electronics</span>
-        </div>
-
-        <section class="project-description">
-          <h2>Description</h2>
-          <p>
-            This project is a handheld Arduino-based astrological compass that
-            guides users toward celestial bodies using real-time sensor fusion.
-            It integrates a GPS module, accelerometer, magnetometer, and
-            real-time clock to calculate the user's position, orientation, and
-            local sky coordinates via the SkyMap library. Users can select a
-            target on an LCD interface, and the device continuously updates its
-            directional guidance by comparing sensor data to the object's
-            azimuth and altitude. The system combines sensor calibration, noise
-            handling, and embedded programming to deliver an accurate and
-            interactive astronomical navigation tool.
-          </p>
-        </section>
-
-        <section class="project-links">
-          <a
-            href="project_files\star_compass_complete.zip"
-            download=""
-            class="project-link"
-          >
-            <i class="fas fa-file-code" style="margin-right: 8px"></i>
-            Download Code</a
-          >
-          <a
-            href="project_files\Robotics Final Project Report.pdf"
-            download
-            class="project-link"
-            >📄 Download Documentation</a
-          >
-        </section>
-        <section class="pdf-viewer">
-          <h2>Project Documentation</h2>
-          <iframe
-            src="project_files\Robotics Final Project Report.pdf"
-            width="100%"
-            height="600px"
-            style="border: none"
-          >
-          </iframe>
-        </section>
-      </div>
-    </main>
-  </body>
-
-  <footer>&copy; 2025 Wes Scarpa</footer>
-</html>

@@ -1,150 +1,35 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="project1Styles.css" />
-    <title>Strain Gauge PCB</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-    <script src="https://viewer.altium.com/client/static/js/embed.js?ver=639314505685619168"></script>
-  </head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strain gauge PCB | Wes Scarpa</title>
+<meta name="description" content="A compact data-acquisition board designed to digitize the strain in an electric race car's suspension and ultimately estimate dynamic vertical tire force.">
+<link rel="stylesheet" href="project-cases.css?v=case-1">
+<script type="importmap">{"imports":{"three":"./libs/three/three.js-master/three.js-master/build/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="case-top"><nav class="case-header" aria-label="Portfolio navigation"><a class="case-brand" href="index.html">Wes Scarpa <span>/ Projects</span></a><a class="case-back" href="index.html#projects">← All projects</a></nav></header>
+<main class="case-main">
+<article>
+<header class="case-hero full">
+<div class="case-intro"><p class="case-kicker">Columbia Formula Racing · Analog instrumentation</p><h1>Strain gauge PCB</h1><p class="case-lede">A compact data-acquisition board designed to digitize the strain in an electric race car's suspension and ultimately estimate dynamic vertical tire force.</p><p class="case-meta"><span>PCB design</span><span>Altium Designer</span><span>Validation pending</span></p><div class="actions"><a class="action primary" href="#pcb-viewer">Inspect the 3D PCB <span aria-hidden="true">↗</span></a><a class="action" href="project_files/Strain%20Gauge.step" download>Download original STEP <span aria-hidden="true">↗</span></a></div></div>
+<figure class="case-artifact" id="pcb-viewer"><div id="pcb-stage" class="pcb-stage" data-state="waiting"><img src="project-assets/strain-gauge-preview.webp" alt="CAD-derived image of the original strain gauge PCB assembly"><p id="pcb-status" class="pcb-status" role="status">Loading the original CAD model…</p></div><div class="pcb-controls" aria-label="3D PCB controls"><button data-pcb-action="electronics" disabled>Electronics side</button><button data-pcb-action="connector" disabled>Connector side</button><button data-pcb-action="edge" disabled>Edge view</button><button data-pcb-action="rotate" aria-pressed="false" disabled>Auto rotate</button><button data-pcb-action="plus" aria-label="Zoom in" disabled>+</button><button data-pcb-action="minus" aria-label="Zoom out" disabled>−</button><button data-pcb-action="reset" disabled>Reset view</button><span class="pcb-help">Drag to orbit · scroll to zoom · right-drag to pan</span></div><figcaption>The actual exported STEP assembly, converted to a web-ready mesh. Mechanical geometry and CAD colors are retained; copper traces and silkscreen not included in the STEP are not simulated. <a href="project_files/Strain%20Gauge.step" download>Original STEP ↗</a></figcaption><noscript><p>Enable JavaScript for the 3D viewer, or download the STEP file.</p></noscript></figure>
+</header>
+<dl class="case-facts"><div><dt>Converter</dt><dd>ADS1220<small>24-bit ADC with integrated PGA</small></dd></div><div><dt>Bridge</dt><dd>4 × 350 Ω<small>Full Wheatstone bridge</small></dd></div><div><dt>Interface</dt><dd>SPI<small>Local digitization to STM32 sensor hub</small></dd></div></dl>
+<div class="case-columns"><nav class="case-outline" aria-label="On this page"><p>On this page</p><a href="#overview">Measuring suspension strain</a><a href="#signal">Analog signal chain</a><a href="#layout">Board layout and integration</a><a href="#validation">Validation and next steps</a><a href="#evidence">CAD files</a></nav>
+<div class="case-body">
+<section class="case-section" id="overview"><h2>Measuring suspension strain</h2><p>As part of Columbia Formula Racing's electrical team, I designed a PCB that measures deformation in suspension components. The goal is to estimate dynamic vertical force (<em>Fz</em>) at each tire to help the vehicle dynamics team evaluate weight transfer and suspension performance.</p></section>
+<section class="case-section" id="signal"><h2>Analog signal chain</h2><p>Four 350-ohm strain gauges form a full Wheatstone bridge. Applied strain changes their resistance, creating a small differential voltage. The ADS1220 provides high-resolution conversion and an integrated programmable gain amplifier, avoiding the need for a separate instrumentation amplifier.</p><ol class="pathway" style="--steps:4"><li><strong>Strain</strong><span>350 Ω Wheatstone bridge</span></li><li><strong>Condition</strong><span>Input filtering and PGA</span></li><li><strong>Convert</strong><span>24-bit ADS1220</span></li><li><strong>Transmit</strong><span>SPI to STM32 sensor hub</span></li></ol><p>The bridge excitation also serves as the ADC reference, allowing ratiometric measurement to reduce sensitivity to supply fluctuations.</p></section>
+<section class="case-section" id="layout"><h2>Board layout and integration</h2><p>Low-amplitude bridge signals are susceptible to noise from the surrounding race car electronics. I designed the acquisition board to sit close to the gauges, reducing the analog signal path before local digitization. The STM32 sensor hub can forward the resulting measurements over the car's CAN bus.</p><p>The design emphasizes a small footprint, component placement, analog routing, filtering and power-supply decoupling. It also supports exploring a more accessible in-house PCB milling workflow for the team.</p></section>
+<section class="case-section" id="validation"><h2>Validation and next steps</h2><aside class="case-notice"><p><strong>Design status:</strong> PCB design and a mechanical CAD model are available. Noise performance, accuracy and force calibration still require experimental validation.</p></aside><p>Future work includes characterizing the acquisition signal and calibrating strain measurements against known mechanical loads, then relating them to vertical tire force.</p></section>
+<section class="case-section" id="evidence"><h2>CAD files</h2><ul class="evidence-list"><li><a href="project_files/Strain%20Gauge.step" download>Original strain gauge PCB assembly<span>STEP ↗</span></a></li><li><a href="project-assets/strain-gauge.glb" download>Web-optimized mechanical mesh<span>GLB ↗</span></a></li><li><a href="project-assets/README.md">CAD conversion notes<span>Notes ↗</span></a></li></ul></section>
+</div></div>
+<nav class="case-next" aria-label="More projects"><a href="index.html#projects">← All projects</a><a class="next-link" href="project3.html"><small>Next project</small>This portfolio →</a></nav>
+</article>
+</main>
+<footer class="case-footer">© 2026 Wes Scarpa</footer>
+<script type="module" src="project-cases.mjs?v=case-1"></script>
+<script type="module" src="pcb-viewer.mjs?v=case-1"></script>
+</body></html>
 
-  <body>
-    <a href="index.html#projects" class="back-button"> ← Back to Projects </a>
-
-    <main class="project-detail-container">
-      <div class="project-detail-card">
-        <h1>Strain Gauge PCB</h1>
-        <div
-          class="altium-ecad-viewer"
-          data-project-token="%2FYuUqazWA0i1J39%2FEKNa%2FnUSAQ%3D%3D"
-          data-enabled-views="3D,PCB"
-          data-active-view="3D"
-          data-theme="dark"
-          style="
-            border-radius: 0px 0px 4px 4px;
-            height: 500px;
-            border-style: solid;
-            border-width: 1px;
-            border-color: rgb(241, 241, 241);
-            overflow: hidden;
-            max-width: 1280px;
-            max-height: 700px;
-            box-sizing: border-box;
-          "
-        ></div>
-
-        <p class="viewer-caption">
-          Drag to rotate · Scroll to zoom · Right-click to pan
-        </p>
-
-        <div class="skills">
-          <span class="skill-pill subject">Analog Electronics</span>
-          <span class="skill-pill subject">Embedded Systems</span>
-          <span class="skill-pill subject">Signal Integrity</span>
-          <span class="skill-pill hardware">PCB Design</span>
-          <span class="skill-pill hardware">SPI</span>
-          <span class="skill-pill hardware">Data Acquisition</span>
-          <span class="skill-pill tool">Altium Designer</span>
-        </div>
-
-        <section class="project-description">
-          <h2>Description</h2>
-
-          <p>
-            As part of the electrical team at Columbia Formula Racing, I
-            designed a custom PCB for measuring strain in the suspension
-            components of our electric race car. The goal of this project is to
-            estimate the dynamic vertical force (Fz) acting on each tire while
-            the car is driving. Having access to this data would allow the
-            vehicle dynamics team to better understand weight transfer, evaluate
-            suspension performance, and make more informed design decisions for
-            future iterations of the car.
-          </p>
-
-          <p>
-            To measure the deformation of the suspension components, four
-            350-ohm resistive strain gauges are configured in a full Wheatstone
-            bridge. As forces act on the suspension, the resulting mechanical
-            strain changes the resistance of the gauges, producing a small
-            differential voltage across the bridge. Because these changes in
-            resistance are extremely small, the system requires high-resolution
-            analog-to-digital conversion and amplification to obtain meaningful
-            measurements.
-          </p>
-
-          <p>
-            I designed a compact data acquisition PCB around the ADS1220, a
-            24-bit analog-to-digital converter with an integrated programmable
-            gain amplifier. The integrated amplifier allows the small
-            differential voltage produced by the Wheatstone bridge to be
-            amplified before conversion without requiring an external
-            instrumentation amplifier. The bridge excitation voltage is also
-            used as the ADC reference voltage to enable ratiometric
-            measurements, reducing the effect of supply voltage fluctuations on
-            the measured strain.
-          </p>
-
-          <p>
-            One of the primary considerations in designing this system was
-            signal integrity. The low-amplitude analog signals produced by the
-            strain gauges are particularly susceptible to electrical noise from
-            the surrounding systems of an electric race car. To minimize this
-            interference, the PCB is designed to be positioned close to the
-            strain gauges, allowing the analog signals to be digitized locally
-            and transmitted to an STM32-based sensor hub over SPI. This reduces
-            the distance that sensitive analog signals must travel through the
-            vehicle. The sensor hub can then transmit the measurements over the
-            car's CAN bus for data collection and analysis.
-          </p>
-
-          <p>
-            Throughout the PCB design process, I focused on minimizing the
-            board's footprint while maintaining measurement accuracy through
-            careful component placement, analog signal routing, input filtering,
-            and power supply decoupling. This project also served as an
-            opportunity to develop an in-house PCB milling workflow for Columbia
-            Formula Racing, paving the way for faster and more accessible PCB
-            prototyping for future electrical projects.
-          </p>
-
-          <p>
-            Future work includes validating the accuracy and noise performance
-            of the data acquisition system, calibrating the strain measurements
-            against known mechanical loads, and developing a relationship
-            between suspension strain and the vertical forces acting on each
-            tire.
-          </p>
-        </section>
-
-        <!--
-        <section class="project-links">
-          <a
-            href="project_files/Strain Gauge Documentation.pdf"
-            download
-            class="project-link"
-          >
-            📄 Download Documentation
-          </a>
-        </section>
-
-        <section class="pdf-viewer">
-          <h2>Project Documentation</h2>
-          <iframe
-            src="project_files/Strain Gauge Documentation.pdf"
-            width="100%"
-            height="600px"
-            style="border: none"
-          >
-          </iframe>
-        </section>
-        -->
-      </div>
-    </main>
-
-    <footer>&copy; 2026 Wes Scarpa</footer>
-  </body>
-</html>

@@ -1,79 +1,36 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BlockScope — Multisensor Monitoring - Wes Scarpa</title>
-    <meta name="description" content="Raspberry Pi environmental and acoustic sensing with local inference and an incident dashboard." />
-    <link rel="stylesheet" href="project1Styles.css" />
-    <link rel="stylesheet" href="recent-projects.css" />
-  </head>
-  <body>
-    <a href="index.html#projects" class="back-button">← Back to Projects</a>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlockScope — Multisensor Monitoring | Wes Scarpa</title>
+<meta name="description" content="A Raspberry Pi 5 sensing node that combines environmental measurements and acoustic classification into a dashboard for reviewing notable events.">
+<link rel="stylesheet" href="project-cases.css?v=case-1">
 
-    <main class="project-detail-container recent-project-detail">
-      <article class="project-detail-card">
-        <h1>BlockScope — Multisensor Monitoring</h1>
-        <p class="recent-project-context">AIoT final project · Fall 2026</p>
+</head>
+<body>
+<header class="case-top"><nav class="case-header" aria-label="Portfolio navigation"><a class="case-brand" href="index.html">Wes Scarpa <span>/ Projects</span></a><a class="case-back" href="index.html#projects">← All projects</a></nav></header>
+<main class="case-main">
+<article>
+<header class="case-hero">
+<div class="case-intro"><p class="case-kicker">Embedded systems · AIoT</p><h1>BlockScope</h1><p class="case-lede">A Raspberry Pi 5 sensing node that combines environmental measurements and acoustic classification into a dashboard for reviewing notable events.</p><p class="case-meta"><span>Fall 2026</span><span>Team of three</span><span>Hardware lead</span></p><div class="actions"><a class="action primary" href="#blockscope-demo">Watch the demo <span aria-hidden="true">↗</span></a><a class="action" href="https://github.com/NikhilMahalingam/BlockScope">Source code <span aria-hidden="true">↗</span></a></div></div>
+<figure class="case-artifact"><div class="artifact-frame paper diagram"><img src="preview-assets/blockscope-architecture.webp" alt="Original BlockScope system architecture diagram" fetchpriority="high"></div><figcaption>System architecture from our project presentation.</figcaption></figure>
+</header>
+<dl class="case-facts"><div><dt>Platform</dt><dd>Raspberry Pi 5<small>Local inference and data acquisition</small></dd></div><div><dt>Recording sessions</dt><dd>9<small>Labeled environmental recordings</small></dd></div><div><dt>Role</dt><dd>Hardware lead<small>Embedded code and system integration</small></dd></div></dl>
+<div class="case-columns"><nav class="case-outline" aria-label="On this page"><p>On this page</p><a href="#overview">The problem</a><a href="#blockscope-demo">Project demonstration</a><a href="#hardware">Hardware and embedded software</a><a href="#inference">Data and inference</a><a href="#dashboard">From sensors to a dashboard</a><a href="#evidence">Project files</a></nav>
+<div class="case-body">
+<section class="case-section" id="overview"><h2>The problem</h2><p>BlockScope is a completed course prototype exploring how environmental and acoustic signals can help identify notable events. I led hardware integration and contributed substantially to the embedded software and system integration.</p><p>Instead of relying on a single sensor, our system uses two independent sensing pipelines to produce evidence for human review.</p><ol class="pathway" style="--steps:3"><li><strong>Sense</strong><span>Air profiles and USB audio</span></li><li><strong>Classify</strong><span>Local SVM and YAMNet</span></li><li><strong>Review</strong><span>Alerts, Firestore and dashboard</span></li></ol></section>
+<section class="case-section" id="blockscope-demo"><h2>Project demonstration</h2><div class="media-embed"><iframe src="https://www.youtube-nocookie.com/embed/wf1eC2MKyNg" loading="lazy" title="BlockScope project demonstration" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p><a href="https://www.youtube.com/watch?v=wf1eC2MKyNg">Watch the project demonstration on YouTube</a>.</p></section>
+<section class="case-section" id="hardware"><h2>Hardware and embedded software</h2><p>The node combines a <strong>BME688</strong>, SEN0567 analog sensor, MQ-135 gas sensor, ADS1115 ADC, and USB microphone. A modular Python acquisition pipeline lets either sensing path run independently.</p><h3>Environmental sensing</h3><p>The air worker evaluates measurements across complete programmed heater cycles on the BME688, combining the responses with supporting analog channels.</p><h3>Acoustic sensing</h3><p>A separate worker processes microphone windows using Google's pretrained YAMNet model and maps model scores to configured event categories.</p></section>
+<section class="case-section" id="inference"><h2>Data and inference</h2><p>We trained a profile-based SVM using labeled sensor sessions. Testing by recording session, rather than random individual samples, is important for understanding how well the model generalizes to new conditions.</p><ul><li>3 cigarette sessions and 3 garbage sessions</li><li>2 normal-air sessions</li><li>1 coffee session — insufficient for independent session-based validation</li></ul><p>Our repository includes the recordings, training workflow and a model visualization. Background noise, sensor drift and environmental variation can affect experimental detection.</p></section>
+<section class="case-section" id="dashboard"><h2>From sensors to a dashboard</h2><p>Both workers share an alert queue that can synchronize events to Firestore. The web dashboard presents events as tickets, supports status changes and review, and can draft incident summaries.</p><aside class="case-notice"><p><strong>Validation:</strong> the architecture was integrated in a course prototype with demonstration and replay modes. Predictions are not verified incidents. More independent environmental recordings and end-to-end validation are needed before real-world safety use.</p></aside></section>
+<section class="case-section" id="evidence"><h2>Project files</h2><ul class="evidence-list"><li><a href="https://github.com/NikhilMahalingam/BlockScope">Source code and setup documentation<span>Repository ↗</span></a></li><li><a href="https://github.com/NikhilMahalingam/BlockScope/tree/main/Documentation">Hardware documentation, wiring and plots<span>Documentation ↗</span></a></li><li><a href="https://github.com/NikhilMahalingam/BlockScope/tree/main/blockscope-profile-recordings">Recorded environmental dataset<span>9 sessions ↗</span></a></li><li><a href="https://github.com/NikhilMahalingam/BlockScope/tree/main/BlockScope_retrain">Model training and replay<span>Code ↗</span></a></li><li><a href="https://github.com/NikhilMahalingam/BlockScope/blob/main/BlockScope_Model_Visualization.html">Model and dataset visualization<span>HTML ↗</span></a></li><li><a href="https://github.com/NikhilMahalingam/BlockScope/tree/main/dashboard">Incident review dashboard<span>Code ↗</span></a></li></ul></section>
+</div></div>
+<nav class="case-next" aria-label="More projects"><a href="index.html#projects">← All projects</a><a class="next-link" href="project5.html"><small>Next project</small>Muon tomography →</a></nav>
+</article>
+</main>
+<footer class="case-footer">© 2026 Wes Scarpa</footer>
+<script type="module" src="project-cases.mjs?v=case-1"></script>
 
-        <div class="recent-project-preview">
-          <ol class="recent-project-flow" aria-label="System architecture">
-            <li>Air sensors and USB microphone</li>
-            <li>Raspberry Pi 5 · parallel local inference</li>
-            <li>Alert queue and staff review dashboard</li>
-          </ol>
-        </div>
+</body></html>
 
-        <div class="skills">
-          <span class="skill-pill language">Python</span>
-          <span class="skill-pill subject">Embedded Systems</span>
-          <span class="skill-pill subject">Machine Learning</span>
-          <span class="skill-pill hardware">Raspberry Pi 5</span>
-          <span class="skill-pill hardware">I²C &amp; ADC</span>
-          <span class="skill-pill software">Firestore</span>
-        </div>
-
-        <section class="project-description" aria-labelledby="blockscope-demo">
-          <h2 id="blockscope-demo">Project demonstration</h2>
-          <div style="width:100%;aspect-ratio:16/9;background:#0a0a0a;border-radius:8px;overflow:hidden;">
-            <iframe src="https://www.youtube-nocookie.com/embed/wf1eC2MKyNg"
-              title="BlockScope project demonstration" loading="lazy"
-              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen
-              style="display:block;width:100%;height:100%;border:0;"></iframe>
-          </div>
-          <p><a href="https://www.youtube.com/watch?v=wf1eC2MKyNg" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></p>
-        </section>
-
-        <section class="project-description">
-          <h2>Overview</h2>
-          <p>BlockScope is a completed three-person AIoT course prototype exploring how environmental and acoustic signals could help identify notable events. I led the hardware integration and contributed substantially to the embedded software and system integration. The prototype combines air-quality sensing and microphone-based classification in a Raspberry Pi 5 node.</p>
-
-          <h2>Hardware and embedded software</h2>
-          <p>The sensor node combines a Bosch BME688, a SEN0567 analog sensor, an MQ-135 gas sensor, an ADS1115 ADC, and a USB microphone. The air worker evaluates measurements across complete programmed BME688 heater cycles, while a separate audio worker processes microphone windows using Google's pretrained YAMNet model. The modular Python acquisition pipeline allows either sensing path to run independently.</p>
-
-          <h2>Data and inference</h2>
-          <p>For environmental classification, we recorded labeled sensor sessions and used the heater-response patterns and supporting analog channels to train a profile-based SVM. The training workflow evaluates entire held-out recording sessions rather than randomly splitting individual samples. The public repository includes nine labeled JSONL session recordings: three cigarette, three garbage, two normal-air, and one coffee. The coffee label has only one session, which is insufficient for independent session-based validation. The acoustic pipeline uses local model scores to identify configured event categories. Detection outputs are experimental and can be affected by background noise, sensor drift, and environmental variation.</p>
-
-          <h2>From sensing to software</h2>
-          <p>The two workers share an alert queue that can synchronize events to Firestore. A web dashboard presents alerts as incident tickets, supports staff review and status changes, and can draft incident summaries for human verification. Predictions are not verified incidents: a person reviews the evidence before deciding how to respond.</p>
-
-          <h2>Validation and next steps</h2>
-          <p>The course prototype integrates the sensor and software architecture, with demo and replay modes available in the repository. The next steps are gathering more independent air-profile recordings, evaluating unseen conditions, and verifying end-to-end reliability in representative environments. The prototype is not claimed to be a validated real-world safety monitoring system.</p>
-        </section>
-
-        <section class="project-links" aria-label="Related project links">
-          <h2>Project evidence</h2>
-          <a href="https://github.com/NikhilMahalingam/BlockScope" class="project-link">Source code and setup documentation</a>
-          <a href="https://github.com/NikhilMahalingam/BlockScope/tree/main/Documentation" class="project-link">Hardware documentation, wiring diagrams, and sensor plots</a>
-          <a href="https://github.com/NikhilMahalingam/BlockScope/tree/main/blockscope-profile-recordings" class="project-link">Recorded environmental dataset (9 labeled session files)</a>
-          <a href="https://github.com/NikhilMahalingam/BlockScope/tree/main/BlockScope_retrain" class="project-link">Model training and replay code</a>
-          <a href="https://github.com/NikhilMahalingam/BlockScope/blob/main/BlockScope_Model_Visualization.html" class="project-link">Model and dataset visualization artifact (HTML)</a>
-          <a href="https://github.com/NikhilMahalingam/BlockScope/tree/main/dashboard" class="project-link">Incident review dashboard</a>
-        </section>
-      </article>
-    </main>
-
-    <footer>&copy; 2026 Wes Scarpa</footer>
-  </body>
-</html>

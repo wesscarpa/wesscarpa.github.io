@@ -1,75 +1,34 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Smart Battery Algorithms Research</title>
-    <link rel="stylesheet" href="project1Styles.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart battery algorithms | Wes Scarpa</title>
+<meta name="description" content="Predicting when to discharge a campus-scale battery to reduce demand peaks, using historical energy consumption and a lightweight statistical model.">
+<link rel="stylesheet" href="project-cases.css?v=case-1">
 
-  <a href="index.html#projects" class="back-button">← Back to Projects</a>
+</head>
+<body>
+<header class="case-top"><nav class="case-header" aria-label="Portfolio navigation"><a class="case-brand" href="index.html">Wes Scarpa <span>/ Projects</span></a><a class="case-back" href="index.html#projects">← All projects</a></nav></header>
+<main class="case-main">
+<article>
+<header class="case-hero">
+<div class="case-intro"><p class="case-kicker">Energy systems · Predictive control</p><h1>Smart battery algorithms</h1><p class="case-lede">Predicting when to discharge a campus-scale battery to reduce demand peaks, using historical energy consumption and a lightweight statistical model.</p><p class="case-meta"><span>Independent research</span><span>R</span><span>Data analysis</span></p><div class="actions"><a class="action primary" href="project_files/Direct%20Research%20Final%20Paper%20(3).pdf">Read the research paper <span aria-hidden="true">↗</span></a><a class="action" href="https://github.com/wesscarpa/Smart-Battery-Algorithm-Research">View the source <span aria-hidden="true">↗</span></a></div></div>
+<figure class="case-artifact"><div class="artifact-frame paper"><img src="project_files/Facility%20Charge_page-0001.jpg" alt="Original facility charge and demand analysis chart" fetchpriority="high"></div><figcaption>Facility charge analysis from the research project.</figcaption></figure>
+</header>
+<dl class="case-facts"><div><dt>Battery model</dt><dd>2 MWh / 1 MW<small>Simulated campus energy storage</small></dd></div><div><dt>Model fit</dt><dd>R² = 0.72<small>2019–2023 training data</small></dd></div><div><dt>2024 savings</dt><dd>$13,049<small>Simulated cost savings, not realized revenue</small></dd></div></dl>
+<div class="case-columns"><nav class="case-outline" aria-label="On this page"><p>On this page</p><a href="#overview">The problem</a><a href="#method">Predictive peak shaving</a><a href="#results">Results</a><a href="#evidence">Research paper and source</a></nav>
+<div class="case-body">
+<section class="case-section" id="overview"><h2>The problem</h2><p>Demand peaks can drive a significant portion of a campus electricity bill. A battery can discharge during those peaks, but using its stored energy too early or too late reduces the benefit. I explored an algorithm for setting a useful daily discharge threshold from prior energy usage.</p></section>
+<section class="case-section" id="method"><h2>Predictive peak shaving</h2><p>I used historical campus consumption data and evaluated correlations between dozens of candidate variables. The resulting lightweight linear model predicts daily thresholds rather than relying on a computationally heavy forecasting system.</p><ol class="pathway" style="--steps:4"><li><strong>History</strong><span>2019–2023 training data</span></li><li><strong>Predict</strong><span>Daily discharge threshold</span></li><li><strong>Dispatch</strong><span>Simulate battery demand shaving</span></li><li><strong>Evaluate</strong><span>2024 test period</span></li></ol></section>
+<section class="case-section" id="results"><h2>Results</h2><p>The linear correlation model achieved an <strong>R² of approximately 0.72</strong>. In the 2024 simulation, the algorithm reshaped demand peaks and produced <strong>$13,049 in simulated cost savings</strong> using a 2 MWh / 1 MW battery model.</p><aside class="case-notice"><p>These results are from a simulation, not a claim of realized utility-bill savings or deployment of the controller.</p></aside><p>The final paper contains the research method, analysis and supporting results.</p></section>
+<section class="case-section" id="evidence"><h2>Research paper and source</h2><ul class="evidence-list"><li><a href="https://github.com/wesscarpa/Smart-Battery-Algorithm-Research">Smart Battery Algorithm Research<span>Repository ↗</span></a></li><li><a href="project_files/Direct%20Research%20Final%20Paper%20(3).pdf">Final research paper<span>PDF ↗</span></a></li><li><a href="project_files/Direct%20Research%20Final%20Paper%20(3).pdf" download>Download research paper<span>PDF ↗</span></a></li></ul><details class="report"><summary>Read the research paper on this page</summary><p class="report-note">For mobile or if the preview is unavailable, <a href="project_files/Direct%20Research%20Final%20Paper%20(3).pdf">open the PDF directly</a>.</p><iframe data-src="project_files/Direct%20Research%20Final%20Paper%20(3).pdf" title="research paper" loading="lazy"></iframe><noscript><p><a href="project_files/Direct%20Research%20Final%20Paper%20(3).pdf">Open the PDF</a></p></noscript></details></section>
+</div></div>
+<nav class="case-next" aria-label="More projects"><a href="index.html#projects">← All projects</a><a class="next-link" href="project5.html"><small>Next project</small>Muon tomography →</a></nav>
+</article>
+</main>
+<footer class="case-footer">© 2026 Wes Scarpa</footer>
+<script type="module" src="project-cases.mjs?v=case-1"></script>
 
-  <body>
-    <main class="project-detail-container">
-      <div class="project-detail-card">
-        <h1>Smart Battery Algorithms Research</h1>
-        <img
-          src="project_files/Facility Charge_page-0001.jpg"
-          alt="Smart Battery Algorithms Research Banner"
-        />
+</body></html>
 
-        <div class="skills">
-          <span class="skill-pill language">R</span>
-          <span class="skill-pill subject">Machine Learning</span>
-          <span class="skill-pill subject">Data Analysis</span>
-        </div>
-
-        <section class="project-description">
-          <h2>Description</h2>
-          <p>
-            Developed a predictive peak-shaving control algorithm for a
-            simulated 2 MWh / 1 MW campus battery system that estimates optimal
-            daily discharge thresholds from prior-day energy usage. Using
-            2019-2023 training data and testing the correlation of dozens of
-            variables I was able to acheive a linear correlation model with an
-            R² value of 0.72. The model reshaped demand peaks and achieved
-            $13,049 in simulated 2024 cost savings, demonstrating the
-            effectiveness of lightweight predictive energy-management
-            strategies.
-          </p>
-        </section>
-
-        <section class="project-links">
-          <a
-            href="https://github.com/wesscarpa/Smart-Battery-Algorithm-Research"
-            target="_blank"
-            class="project-link"
-            >🔗 View on GitHub</a
-          >
-          <a
-            href="project_files/Direct Research Final Paper (3).pdf"
-            download
-            class="project-link"
-            >📄 Download Documentation</a
-          >
-        </section>
-        <section class="pdf-viewer">
-          <h2>Project Documentation</h2>
-          <iframe
-            src="project_files/Direct Research Final Paper (3).pdf"
-            width="100%"
-            height="600px"
-            style="border: none"
-          >
-          </iframe>
-        </section>
-      </div>
-    </main>
-  </body>
-
-  <footer>&copy; 2025 Wes Scarpa</footer>
-</html>

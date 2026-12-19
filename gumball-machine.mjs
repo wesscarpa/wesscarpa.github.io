@@ -110,7 +110,7 @@ function begin(){
   tray.textContent='';tray.classList.remove('released');handle.disabled=dispense.disabled=true;
   handle.classList.remove('turn');void handle.offsetWidth;handle.classList.add('turn');
   kick(.65);ticket.textContent='Dispensing...';detail.textContent='';example.hidden=true;
-  if(reduced.matches){showSkill();return;}loop.invalidate();
+  if(reduced.matches&&!document.body?.classList.contains('flight-animation-enabled')){showSkill();return;}loop.invalidate();
 }
 function frame(dt){
   if(!w||!h)return false;

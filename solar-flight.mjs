@@ -114,7 +114,7 @@ function init() {
   const minRadius=25;
   let maxRadius=275, radius=30, targetRadius=30;
   let theta=Math.PI/2.15, targetTheta=theta, phi=0, targetPhi=0;
-  let days=0, playing=true, width=0,height=0,quality=1,slowFrames=0,lost=false,drag=null;
+  let days=0, playing=true, width=0,height=0,quality=1,slowFrames=0,lost=false,drag=null,lastRenderTime=null;
   const targets = {Earth:['crawl','About me'],Mars:['projects','Projects'],Jupiter:['timeline','My journey'],Saturn:['skills','Skills'],Neptune:['contact','Contact']};
   const labelLayer = document.getElementById('planet-labels');
   const flightStatus = document.getElementById('flight-status');
@@ -137,20 +137,34 @@ function init() {
   let flight = null, arrivalTimer = null;
   const ship=new THREE.Group();
   const alloy = new THREE.MeshStandardMaterial({color:0xe4e7ed,metalness:.16,roughness:.35,emissive:0x6a7491,emissiveIntensity:.36});
-  const stripe = new THREE.MeshBasicMaterial({color:0xb64a32});
+  const stripe = new THREE.MeshStandardMaterial({color:0xbb542f,roughness:.35,metalness:.12,emissive:0x7c3820,emissiveIntensity:.35});
+  const dark = new THREE.MeshStandardMaterial({color:0x1d2935,roughness:.55,emissive:0x273b4e,emissiveIntensity:.35});
   const canopy = new THREE.MeshStandardMaterial({color:0x4e9acd,metalness:.15,roughness:.2,emissive:0x245c8a,emissiveIntensity:.6});
   function shipPart(geo,material,x,y,z,rx=0){const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.rotation.x=rx;ship.add(m);return m;}
-  shipPart(new THREE.CylinderGeometry(.28,.42,1.3,12),alloy,0,0,0,Math.PI/2);
-  shipPart(new THREE.ConeGeometry(.28,.65,12),alloy,0,0,.97,Math.PI/2);
-  shipPart(new THREE.SphereGeometry(.24,12,10),canopy,0,.22,.35).scale.set(1,.6,1.6);
+  // Compact original courier craft. Panelled hull, swept fins, dark engine
+  // housings and layered exhaust are all lightweight primitive geometry.
+  shipPart(new THREE.CylinderGeometry(.19,.34,1.38,20),alloy,0,0,0,Math.PI/2);
+  shipPart(new THREE.ConeGeometry(.19,.62,20),alloy,0,0,1,Math.PI/2);
+  shipPart(new THREE.SphereGeometry(.23,16,12),canopy,0,.21,.34).scale.set(.78,.6,1.65);
+  shipPart(new THREE.CylinderGeometry(.27,.31,.095,20),stripe,0,0,-.39,Math.PI/2);
+  shipPart(new THREE.CircleGeometry(.285,20),dark,0,0,-.697,Math.PI);
+  shipPart(new THREE.TorusGeometry(.24,.031,8,24),alloy,0,0,-.705);
+  for(const x of [-.09,.09])shipPart(new THREE.CircleGeometry(.058,12),stripe,x,-.04,-.709,Math.PI);
+  shipPart(new THREE.BoxGeometry(.065,.34,.41),dark,0,.25,-.48);
+  shipPart(new THREE.BoxGeometry(.065,.13,.37),stripe,0,.455,-.49);
   const exhaust=[];
   for(const side of [-1,1]){
-    const fin=shipPart(new THREE.BoxGeometry(.95,.09,.52),alloy,side*.49,-.06,-.35);fin.rotation.y=side*.28;
-    shipPart(new THREE.CylinderGeometry(.15,.2,.7,12),stripe,side*.7,-.06,-.5,Math.PI/2);
-    exhaust.push(shipPart(new THREE.ConeGeometry(.14,.55,12),new THREE.MeshBasicMaterial({color:0x9fe7ff}),side*.7,-.06,-1.1,-Math.PI/2));
-    shipPart(new THREE.CylinderGeometry(.16,.16,.065,12),new THREE.MeshBasicMaterial({color:0xe9fdff}),side*.7,-.06,-.87,Math.PI/2);
+    const wingShape=new THREE.Shape();
+    wingShape.moveTo(side*.20,.38);wingShape.lineTo(side*1.03,-.40);wingShape.lineTo(side*.91,-.67);wingShape.lineTo(side*.19,-.53);wingShape.closePath();
+    shipPart(new THREE.ExtrudeGeometry(wingShape,{depth:.055,bevelEnabled:false}),alloy,0,-.05,0,Math.PI/2);
+    shipPart(new THREE.CylinderGeometry(.115,.165,.79,18),dark,side*.73,-.075,-.38,Math.PI/2);
+    shipPart(new THREE.CylinderGeometry(.168,.168,.11,18),stripe,side*.73,-.075,-.57,Math.PI/2);
+    shipPart(new THREE.TorusGeometry(.139,.025,8,18),alloy,side*.73,-.075,-.79);
+    shipPart(new THREE.CircleGeometry(.13,18),new THREE.MeshBasicMaterial({color:0xdef9ff}),side*.73,-.075,-.80,Math.PI);
+    const jet=shipPart(new THREE.ConeGeometry(.13,.64,16),new THREE.MeshBasicMaterial({color:0xa0e8ff}),side*.73,-.075,-1.04,-Math.PI/2);exhaust.push(jet);
+    exhaust.push(shipPart(new THREE.ConeGeometry(.18,.95,16),new THREE.MeshBasicMaterial({color:0x6cbbff,transparent:true,opacity:.32,depthWrite:false}),side*.73,-.075,-1.18,-Math.PI/2));
   }
-  ship.visible=false;scene.add(ship);
+  ship.scale.setScalar(.6);ship.visible=false;scene.add(ship);
   function finish(id){
     flight=null;ship.visible=false;cancel.hidden=true;progress.hidden=true;hero.classList.remove('flight-active');controls.forEach(a=>a.removeAttribute('aria-current'));
     flash.classList.remove('landing');flightStatus.textContent='Select a destination';
@@ -169,7 +183,7 @@ function init() {
     const b=bodies.find(body=>body.name===name);if(!b||!targets[name])return;
     abort();hideHint();
     if(!animateFlight){finish(targets[name][0]);return;}
-    flight={b,t:0,start:camera.position.clone(),duration:4.35,initialAim:new THREE.Vector3(),arrived:false,phase:''};
+    flight={b,t:0,start:camera.position.clone(),duration:4.35,lastTime:performance.now(),initialAim:new THREE.Vector3(),arrived:false,phase:''};
     flightStatus.textContent='Launching for '+name+'...';cancel.hidden=false;ship.visible=true;progress.hidden=false;progress.value=0;hero.classList.add('flight-active');
     controls.forEach(a=>{if(a.dataset.planet===name)a.setAttribute('aria-current','true');});
     loop.invalidate();
@@ -183,10 +197,13 @@ function init() {
   document.getElementById('star-map').addEventListener('click',()=>{abort();targetRadius=maxRadius;targetTheta=.78;targetPhi=1.1;hideHint();loop.invalidate();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&flight)abort();});
   window.addEventListener('scroll',()=>{if(flight&&window.scrollY>height*.6)abort();},{passive:true});
-  function updateFlight(dt){
+  document.addEventListener('visibilitychange',()=>{lastRenderTime=null;if(flight)flight.lastTime=performance.now();});
+  function updateFlight(now){
     const f=flight; if(!f)return;
     f.b.position.getWorldPosition(world);
-    f.t=Math.min(f.duration,f.t+dt);
+    // Camera interpolation follows real visible elapsed time, not the capped
+    // physics time step. A slower GPU must not make navigation take longer.
+    f.t=Math.min(f.duration,f.t+Math.max(0,(now-f.lastTime)/1000));f.lastTime=now;
     const t=f.t/f.duration,e=t*t*(3-2*t);
     approach.copy(f.start).sub(world).normalize();
     if(approach.lengthSq()<.01)approach.set(0,.5,1).normalize();
@@ -201,13 +218,13 @@ function init() {
     arc.normalize();
     const altitude=Math.min(38,Math.max(9,f.start.distanceTo(world)*.16));
     camera.position.copy(f.start).lerp(destination,e).addScaledVector(arc,Math.sin(Math.PI*e)*altitude);
-    if(camera.position.length()<10.5)camera.position.setLength(10.5);
+    if(camera.position.length()<14)camera.position.setLength(14);
     aim.copy(f.initialAim).lerp(world,Math.min(1,e*2.5));camera.lookAt(aim);
     forward.copy(aim).sub(camera.position).normalize();right.crossVectors(forward,up).normalize();
     if(right.lengthSq()<.01)right.set(1,0,0);
     screenUp.crossVectors(right,forward).normalize();
     const shipDistance=Math.min(4.4,Math.max(2.2,camera.position.distanceTo(world)-f.b.radius-1.8));
-    ship.position.copy(camera.position).addScaledVector(forward,shipDistance).addScaledVector(right,.8).addScaledVector(screenUp,-.78);
+    ship.position.copy(camera.position).addScaledVector(forward,shipDistance).addScaledVector(right,.53).addScaledVector(screenUp,-.67);
     ship.lookAt(world);ship.rotateZ(Math.sin(t*Math.PI*2)*.18);
     exhaust.forEach((jet,i)=>{jet.scale.y=.78+.28*Math.sin(f.t*38+i*1.6)+.28*Math.sin(Math.PI*t);});
     const phase=t<.3?'Departing':t<.78?'En route to':'Approaching';
@@ -235,7 +252,7 @@ function init() {
   }
   function resize(){
     width=container.clientWidth;height=container.clientHeight;if(!width||!height)return;
-    const dpr=Math.min(devicePixelRatio||1,1.5,Math.sqrt(2200000/(width*height)))*quality;
+    const dpr=Math.min(devicePixelRatio||1,1.5,Math.sqrt(1800000/(width*height)))*quality;
     renderer.setPixelRatio(dpr);renderer.setSize(width,height,false);
     camera.aspect=width/height;camera.updateProjectionMatrix();
     const oldMax=maxRadius;
@@ -244,9 +261,10 @@ function init() {
     else targetRadius=clamp(targetRadius,minRadius,maxRadius);
     loop?.invalidate();
   }
-  function frame(dt){
+  function frame(dt,now){
     if(lost||!width||!height)return false;
-    if(playing)days+=dt*3.6525;
+    const rawDt=lastRenderTime===null?dt:(now-lastRenderTime)/1000;lastRenderTime=now;
+    const visibleDt=clamp(rawDt,0,.25);if(playing)days+=visibleDt*3.6525;
     for(const b of bodies){
       if(b.a){
         const [x,z]=orbitalPosition(b.a,b.eccentricity,b.phase+TAU*days/(365.25*b.period));
@@ -254,16 +272,16 @@ function init() {
       }
       b.mesh.rotation.y=(days/b.rotation%1)*TAU;
     }
-    const ease=1-Math.exp(-13*dt);
+    const ease=1-Math.exp(-13*visibleDt);
     radius+=(targetRadius-radius)*ease;
     theta+=(targetTheta-theta)*ease;
     phi+=(targetPhi-phi)*ease;
     camera.position.set(radius*Math.sin(theta)*Math.cos(phi),radius*Math.cos(theta),radius*Math.sin(theta)*Math.sin(phi));
     camera.lookAt(0,0,0);
-    if(flight)updateFlight(dt);
+    if(flight)updateFlight(now);
     renderer.render(scene,camera);updateLabels();
-    if(playing&&dt>.024)slowFrames++;else slowFrames=Math.max(0,slowFrames-2);
-    if(slowFrames>65&&quality>.65){quality=Math.max(.65,quality-.15);slowFrames=0;resize();}
+    if((playing||flight)&&rawDt>.033&&rawDt<.5)slowFrames++;else slowFrames=Math.max(0,slowFrames-2);
+    if(slowFrames>=10&&quality>.55){quality=Math.max(.55,quality-.15);slowFrames=0;resize();}
     return Boolean(flight)||playing||Math.abs(targetRadius-radius)+Math.abs(targetTheta-theta)+Math.abs(targetPhi-phi)>.002;
   }
   loop=createFrameLoop(frame);observeVisibility(container,loop);new ResizeObserver(resize).observe(container);resize();

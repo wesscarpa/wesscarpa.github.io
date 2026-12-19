@@ -165,3 +165,10 @@
  .flight-heading{flex-wrap:wrap;gap:6px}
  .portfolio-next #flight-status{order:3;flex:1 1 110px;min-width:0;text-align:right}
 }
+
+/* An explicit flight-animation preference also permits the small, deliberately
+   activated vending animation; the default reduced-motion setting still applies. */
+@media(prefers-reduced-motion:reduce){
+ .portfolio-next.flight-animation-enabled #vending-handle.turn{animation-duration:.72s!important}
+ .portfolio-next.flight-animation-enabled #dispensed-ball.released{animation-duration:.36s!important}
+}

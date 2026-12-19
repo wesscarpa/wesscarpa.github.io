@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="styles.css"> <!-- Link to the CSS file -->
   <link rel="stylesheet" href="recent-projects.css">
   <link rel="stylesheet" href="simulations.css">
+  <link href="https://fonts.googleapis.com/css2?family=News+Cycle:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cinematic-crawl.css">
 </head>
 
 <body class="simulation-home">
@@ -58,59 +60,30 @@
 
 
 
-  <section id="crawl">
+  <section id="crawl" aria-label="About me — cinematic introduction" data-soundtrack="">
     <div id="stage">
+      <p id="crawl-prelude" aria-hidden="true">From first principles.</p>
+      <div id="crawl-name" aria-hidden="true">WES<br>SCARPA</div>
       <div id="plane">
         <div id="titlecontent">
-          <h1>About Me</h1>
-          <h2>Welcome to My Portfolio</h2>
-          <p>
-            My name is Wes Scarpa and I am an Electrical Engineering Student at Columbia University and Physics Student
-            at Occidental College. I love design and use engineering as a creative tool to improve mine and other
-            people's lives. Studying at both a Liberal Arts College and an Engineering University has influenced me to
-            approach engineering from an impact-focused perspective. I am specifically interested in embedded systems,
-            controls, simulation, and robotics. My physics background means I think about things from first principles
-            and build from the ground up. This portfolio is mostly for fun and also to showcase my projects, skills, and
-            experiences in the fields of engineering, physics, and computer science.
-          </p>
-          <p>Scroll down to explore my projects, simulations, and skills...</p>
+          <h1>ABOUT ME</h1>
+          <h2>WELCOME TO MY PORTFOLIO</h2>
+          <p>My name is Wes Scarpa and I am an Electrical Engineering Student at Columbia University and Physics Student at Occidental College.</p>
+          <p>I love design and use engineering as a creative tool to improve mine and other people's lives. Studying at both a Liberal Arts College and an Engineering University has influenced me to approach engineering from an impact-focused perspective.</p>
+          <p>I am specifically interested in embedded systems, controls, simulation, and robotics. My physics background means I think about things from first principles and build from the ground up.</p>
+          <p>This portfolio is mostly for fun and also to showcase my projects, skills, and experiences in the fields of engineering, physics, and computer science.</p>
         </div>
       </div>
+      <div class="crawl-navigation">
+        <button id="crawl-sound-toggle" type="button" hidden>Enable soundtrack</button>
+        <button id="crawl-readable" type="button" aria-pressed="false">Read as text</button>
+        <a href="#projects">Skip to projects ↓</a>
+      </div>
+      <audio id="crawl-soundtrack" preload="none"></audio>
     </div>
   </section>
 
-
-  <script>
-    const crawl = document.getElementById('crawl');
-    const plane = document.getElementById('plane');
-    const text  = document.getElementById('titlecontent');
-    let ticking = false;
-  
-    function renderCrawl() {
-      ticking = false;
-  
-      const rect = crawl.getBoundingClientRect();
-      const scrollable = crawl.offsetHeight - window.innerHeight;
-      // 0 when the stage starts pinning, 1 when it releases. Pure function of scroll position.
-      const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
-  
-      // Distance along the plane: text starts just below the plane's bottom edge,
-      // ends once its last line has passed the plane's far end.
-      const startY = plane.offsetHeight;
-      const endY   = -text.offsetHeight;
-      const y = startY + (endY - startY) * progress;
-  
-      text.style.transform = `translateY(${y}px)`;
-    }
-  
-    function onScroll() {
-      if (!ticking) { ticking = true; requestAnimationFrame(renderCrawl); }
-    }
-  
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    renderCrawl();
-  </script>
+  <script type="module" src="cinematic-crawl.mjs"></script>
 
   <div id="content">
 

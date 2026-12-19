@@ -17,6 +17,13 @@ export function orbitalPosition(a, eccentricity, mean) {
   return [a * (Math.cos(e) - eccentricity), a * Math.sqrt(1 - eccentricity ** 2) * Math.sin(e)];
 }
 
+// The first portion of ordinary wheel scrolling belongs to the solar camera.
+// Once the camera has reached its outer boundary, the browser resumes page scrolling.
+export function shouldZoomWheel(pageY, delta, target, current, maximum, modified = false) {
+  if (pageY > 3 || !delta || modified) return false;
+  return !(delta > 0 && target >= maximum - .1 && current >= maximum - 4);
+}
+
 // A single outstanding animation frame. Inactive/offscreen simulations do no work.
 export function createFrameLoop(frame, raf = cb => requestAnimationFrame(cb), caf = id => cancelAnimationFrame(id)) {
   let visible = false, pending = null, last = null;
@@ -61,7 +68,7 @@ export function bubbleLayout(width, height, count) {
   let best = { radius: 0, cols: 1, rows: count };
   for (let cols = 1; cols <= count; cols++) {
     const rows = Math.ceil(count / cols);
-    const radius = Math.min(47, (width - 24) / (2.34 * cols + .85), (height - 24) / (2.25 * rows));
+    const radius = Math.min(60, (width - 24) / (2.34 * cols + .85), (height - 24) / (2.25 * rows));
     if (radius > best.radius) best = { radius, cols, rows };
   }
   const { radius, cols, rows } = best;

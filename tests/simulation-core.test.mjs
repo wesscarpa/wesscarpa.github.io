@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { TAU, solveKepler, orbitalPosition, createFrameLoop, bubbleLayout, stepBubbles } from '../simulation-core.mjs';
+import { TAU, solveKepler, orbitalPosition, createFrameLoop, bubbleLayout, stepBubbles, shouldZoomWheel } from '../simulation-core.mjs';
 
 test('Kepler solver residual for the complete orbital eccentricity range', () => {
   for (const e of [0,.0068,.0167,.0489,.0934,.2056]) for (let k=-30;k<30;k++) {
@@ -31,6 +31,14 @@ test('paused frame draws only on demand', () => {
   const loop=createFrameLoop(()=>{calls++;return false;},fn=>{queue.set(++next,fn);return next;},id=>queue.delete(id));
   loop.setVisible(true); const [[id,fn]]=queue;queue.delete(id);fn(100);
   assert.equal(queue.size,0);assert.equal(calls,1);loop.invalidate();assert.equal(queue.size,1);
+});
+test('wheel zooms outward first, then hands scrolling back to the page',()=>{
+  assert.equal(shouldZoomWheel(0,100,30,30,275),true);
+  assert.equal(shouldZoomWheel(0,100,275,250,275),true);
+  assert.equal(shouldZoomWheel(0,100,275,273,275),false);
+  assert.equal(shouldZoomWheel(0,-100,275,275,275),true);
+  assert.equal(shouldZoomWheel(20,100,100,100,275),false);
+  assert.equal(shouldZoomWheel(0,100,100,100,275,true),false);
 });
 test('responsive grid fits and does not overlap at representative sizes',()=>{
   for(const [w,h] of [[1200,600],[768,480],[900,500],[360,480]]) {

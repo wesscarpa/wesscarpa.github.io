@@ -38,50 +38,25 @@
   </div>
 
 
-  <section id="portfolio-hero" aria-label="Portfolio introduction and interactive solar system">
-    <div id="solar-system">
-      <div id="solar-labels" aria-hidden="true"></div>
-      <p id="solar-status" role="status">Loading the solar system. You can scroll to the portfolio at any time.</p>
-    </div>
-    <header>
-      <nav aria-label="Portfolio introduction">
-        <h1>Wes Scarpa</h1>
-        <p>Electrical Engineering Student @ Columbia University<br>Physics Student @ Occidental College</p>
-      </nav>
-    </header>
-    <div class="solar-bottom">
-      <div id="solar-controls" class="solar-controls" hidden>
-        <div class="solar-controls-main">
-          <div class="solar-focus-wrap">
-            <label for="solar-focus">Explore</label>
-            <select id="solar-focus">
-              <option value="-1">Solar system</option><option value="0">Sun</option>
-              <option value="1">Mercury</option><option value="2">Venus</option>
-              <option value="3">Earth</option><option value="4">Mars</option>
-              <option value="5">Jupiter</option><option value="6">Saturn</option>
-              <option value="7">Uranus</option><option value="8">Neptune</option>
-            </select>
-          </div>
-          <div class="solar-rate-wrap">
-            <label for="solar-rate">Simulation speed <output for="solar-rate" id="solar-rate-value">2 days/s</output></label>
-            <input type="range" id="solar-rate" min="0.25" max="8" step="0.25" value="2">
-          </div>
-          <div class="solar-buttons">
-            <button type="button" id="solar-play" aria-pressed="false">Pause</button>
-            <button type="button" id="solar-zoom-out" aria-label="Zoom out">−</button>
-            <button type="button" id="solar-zoom-in" aria-label="Zoom in">+</button>
-            <button type="button" id="solar-reset">Reset</button>
-          </div>
-          <label class="solar-label-toggle"><input id="solar-show-labels" type="checkbox" checked> Labels</label>
-        </div>
-        <div class="solar-controls-notes">
-          <span id="solar-focus-detail">All eight planets · sizes and distances not to scale</span>
-          <span>Drag to orbit · Shift + scroll to zoom</span>
-        </div>
-      </div>
-      <a class="solar-explore" href="#crawl">Explore my portfolio <span aria-hidden="true">↓</span></a>
-    </div>
+  <section id="portfolio-hero" aria-label="Interactive solar system">
+  <!-- Navigation -->
+  <header>
+    <nav>
+      <h1>Wes Scarpa</h1>
+      <p>Electrical Engineering Student @ Columbia University and Physics Student @ Occidental College</p>
+
+      <ul>
+        <li><a href="#crawl">Scroll Down to Explore My Portfolio</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div id="solar-system"><p id="solar-status" role="status">Loading the solar system…</p></div>
+  <div id="info-text">Click and drag to rotate. Scroll to zoom in and out.<br>Keep zooming out to explore my portfolio.</div>
+  <button type="button" id="solar-pause" class="simulation-pause" title="Pause the solar system" aria-label="Pause solar system" hidden>Ⅱ</button>
   </section>
+
+
 
   <section id="crawl">
     <div id="stage">
@@ -378,28 +353,16 @@
     <!-- Skills Section -->
     <section id="skills">
       <h2>My Skills</h2>
-      <div class="skills-simulation">
-        <div class="skills-simulation-top">
-          <div class="skills-legend" aria-label="Skill categories">
-            <span><i class="legend-software"></i>Software</span><span><i class="legend-hardware"></i>Hardware</span>
-            <span><i class="legend-physics"></i>Physics &amp; systems</span><span><i class="legend-tools"></i>Tools &amp; analysis</span>
-          </div>
-          <div id="skills-controls" class="skills-controls" hidden>
-            <span>Drag a skill to move it</span>
-            <button type="button" id="skills-pause" aria-pressed="false">Pause</button>
-            <button type="button" id="skills-reset">Reset</button>
-          </div>
-        </div>
-        <div id="skills-container">
-          <canvas id="skills-canvas" aria-label="Skill marbles moving and colliding" aria-describedby="skills-list"></canvas>
-        </div>
-        <ul id="skills-list" class="skills-list" aria-label="Skills">
-          <li>JavaScript</li><li>Python</li><li>HTML</li><li>CSS</li><li>C++</li><li>Java</li><li>Git</li><li>Linux</li>
-          <li>PCB Design</li><li>Arduino</li><li>Electronics</li><li>Embedded Systems</li><li>Microprocessors</li><li>Robotics</li>
-          <li>Physics</li><li>Fluid Dynamics</li><li>Thermodynamics</li><li>Control Systems</li><li>Signal Processing</li><li>Computer Simulations</li><li>CFD</li>
-          <li>MATLAB</li><li>Mathematica</li><li>SolidWorks</li><li>GD&amp;T</li><li>Machining</li><li>3D Printing</li><li>Data Analysis</li><li>R</li><li>Machine Learning</li>
-        </ul>
+      <div id="skills-container">
+        <canvas id="skills-canvas" aria-label="Interactive floating skills marbles" aria-describedby="skills-list"></canvas>
+        <button type="button" id="skills-pause" class="simulation-pause" title="Pause the skill marbles" aria-label="Pause skill marbles" hidden>Ⅱ</button>
       </div>
+      <ul id="skills-list" class="skills-list" aria-label="Skills">
+        <li>JavaScript</li><li>Python</li><li>HTML</li><li>CSS</li><li>C++</li><li>Java</li><li>Git</li><li>Linux</li>
+        <li>PCB Design</li><li>Arduino</li><li>Electronics</li><li>Embedded Systems</li><li>Microprocessors</li><li>Robotics</li>
+        <li>Physics</li><li>Fluid Dynamics</li><li>Thermodynamics</li><li>Control Systems</li><li>Signal Processing</li><li>Computer Simulations</li><li>CFD</li>
+        <li>MATLAB</li><li>Mathematica</li><li>SolidWorks</li><li>GD&amp;T</li><li>Machining</li><li>3D Printing</li><li>Data Analysis</li><li>R</li><li>Machine Learning</li>
+      </ul>
     </section>
 
     <!-- Contact Section -->

@@ -21,10 +21,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  window.addEventListener("wheel", handleWheel, { passive: false });
-
   function setScrollDisabled(state) {
+    if (state === disableScroll) return;
     disableScroll = state;
+    if (state) window.addEventListener("wheel", handleWheel, { passive: false });
+    else window.removeEventListener("wheel", handleWheel);
   }
 
   window.openModal = function (projectId) {

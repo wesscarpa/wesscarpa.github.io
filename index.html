@@ -9,13 +9,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css"> <!-- Link to the CSS file -->
   <link rel="stylesheet" href="recent-projects.css">
+  <link rel="stylesheet" href="simulations.css">
 </head>
 
-<div class="mobile-warning">
-  Sorry, this website is only viewable on a computer.
-</div>
-
-<body>
+<body class="simulation-home">
+  <div class="mobile-warning">
+    Sorry, this website is only viewable on a computer.
+  </div>
   
   <!-- Navigation Icon (Hamburger) -->
   <div id="menu-icon">
@@ -38,22 +38,50 @@
   </div>
 
 
-  <!-- Navigation -->
-  <header>
-    <nav>
-      <h1>Wes Scarpa</h1>
-      <p>Electrical Engineering Student @ Columbia University and Physics Student @ Occidental College</p>
-
-      <ul>
-        Scroll Down to Explore My Portfolio
-      </ul>
-    </nav>
-  </header>
-
-  <div id="solar-system"></div> <!-- This is the 3D solar system container -->
-  <div id="info-text">Click and drag to rotate. Scroll to zoom in and out.</div>
-
-
+  <section id="portfolio-hero" aria-label="Portfolio introduction and interactive solar system">
+    <div id="solar-system">
+      <div id="solar-labels" aria-hidden="true"></div>
+      <p id="solar-status" role="status">Loading the solar system. You can scroll to the portfolio at any time.</p>
+    </div>
+    <header>
+      <nav aria-label="Portfolio introduction">
+        <h1>Wes Scarpa</h1>
+        <p>Electrical Engineering Student @ Columbia University<br>Physics Student @ Occidental College</p>
+      </nav>
+    </header>
+    <div class="solar-bottom">
+      <div id="solar-controls" class="solar-controls" hidden>
+        <div class="solar-controls-main">
+          <div class="solar-focus-wrap">
+            <label for="solar-focus">Explore</label>
+            <select id="solar-focus">
+              <option value="-1">Solar system</option><option value="0">Sun</option>
+              <option value="1">Mercury</option><option value="2">Venus</option>
+              <option value="3">Earth</option><option value="4">Mars</option>
+              <option value="5">Jupiter</option><option value="6">Saturn</option>
+              <option value="7">Uranus</option><option value="8">Neptune</option>
+            </select>
+          </div>
+          <div class="solar-rate-wrap">
+            <label for="solar-rate">Simulation speed <output for="solar-rate" id="solar-rate-value">2 days/s</output></label>
+            <input type="range" id="solar-rate" min="0.25" max="8" step="0.25" value="2">
+          </div>
+          <div class="solar-buttons">
+            <button type="button" id="solar-play" aria-pressed="false">Pause</button>
+            <button type="button" id="solar-zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" id="solar-zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" id="solar-reset">Reset</button>
+          </div>
+          <label class="solar-label-toggle"><input id="solar-show-labels" type="checkbox" checked> Labels</label>
+        </div>
+        <div class="solar-controls-notes">
+          <span id="solar-focus-detail">All eight planets · sizes and distances not to scale</span>
+          <span>Drag to orbit · Shift + scroll to zoom</span>
+        </div>
+      </div>
+      <a class="solar-explore" href="#crawl">Explore my portfolio <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
 
   <section id="crawl">
     <div id="stage">
@@ -154,7 +182,7 @@
 
 
         <div class="project-card" onclick="window.location.href='project5.html'">
-          <img src="project_files\gerber.png" alt="Electronic Measurement Systems for Muon Tomography">
+          <img loading="lazy" decoding="async" src="project_files\gerber.png" alt="Electronic Measurement Systems for Muon Tomography">
           <h3>Electronic Measurement Systems for Muon Tomography</h3>
           <div class="skills">
             <span class="skill-pill language">Micro Python</span>
@@ -167,7 +195,7 @@
         </div>
 
         <div class="project-card" onclick="window.location.href='project4.html'">
-          <img src="project_files/Facility Charge_page-0001.jpg" alt="Smart Battery Algorithms Research">
+          <img loading="lazy" decoding="async" src="project_files/Facility Charge_page-0001.jpg" alt="Smart Battery Algorithms Research">
           <h3>Smart Battery Algorithms Research</h3>
           <div class="skills">
             <span class="skill-pill language">R</span>
@@ -178,7 +206,7 @@
 
 
         <div class="project-card" onclick="window.location.href='project2.html'">
-          <img src="project_files\proj2.jpg" alt="Project 2">
+          <img loading="lazy" decoding="async" src="project_files\proj2.jpg" alt="Project 2">
           <h3>Star Compass</h3>
           <div class="skills">
             <span class="skill-pill language">Embedded C / Arduino</span>
@@ -202,7 +230,7 @@
           </div>
         </div>
         <div class="project-card" onclick="window.location.href='project1.html'">
-          <img src="project_files/windtunnelproject_photo.png" alt="Wind Tunnel Vector Field">
+          <img loading="lazy" decoding="async" src="project_files/windtunnelproject_photo.png" alt="Wind Tunnel Vector Field">
           <h3>Wind Tunnel Simulation</h3>
           <div class="skills">
             <span class="skill-pill language">Python</span>
@@ -350,8 +378,27 @@
     <!-- Skills Section -->
     <section id="skills">
       <h2>My Skills</h2>
-      <div id="skills-container">
-        <canvas id="skills-canvas"></canvas>
+      <div class="skills-simulation">
+        <div class="skills-simulation-top">
+          <div class="skills-legend" aria-label="Skill categories">
+            <span><i class="legend-software"></i>Software</span><span><i class="legend-hardware"></i>Hardware</span>
+            <span><i class="legend-physics"></i>Physics &amp; systems</span><span><i class="legend-tools"></i>Tools &amp; analysis</span>
+          </div>
+          <div id="skills-controls" class="skills-controls" hidden>
+            <span>Drag a skill to move it</span>
+            <button type="button" id="skills-pause" aria-pressed="false">Pause</button>
+            <button type="button" id="skills-reset">Reset</button>
+          </div>
+        </div>
+        <div id="skills-container">
+          <canvas id="skills-canvas" aria-label="Skill marbles moving and colliding" aria-describedby="skills-list"></canvas>
+        </div>
+        <ul id="skills-list" class="skills-list" aria-label="Skills">
+          <li>JavaScript</li><li>Python</li><li>HTML</li><li>CSS</li><li>C++</li><li>Java</li><li>Git</li><li>Linux</li>
+          <li>PCB Design</li><li>Arduino</li><li>Electronics</li><li>Embedded Systems</li><li>Microprocessors</li><li>Robotics</li>
+          <li>Physics</li><li>Fluid Dynamics</li><li>Thermodynamics</li><li>Control Systems</li><li>Signal Processing</li><li>Computer Simulations</li><li>CFD</li>
+          <li>MATLAB</li><li>Mathematica</li><li>SolidWorks</li><li>GD&amp;T</li><li>Machining</li><li>3D Printing</li><li>Data Analysis</li><li>R</li><li>Machine Learning</li>
+        </ul>
       </div>
     </section>
 
@@ -390,13 +437,10 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"
     crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.124.0/build/three.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-  <script type="module" src="app.js"></script>
+  <script type="module" src="solar-system.mjs"></script>
   <script src="modal.js"></script>
   <script src="scripts.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
-  <script src="skills.js"></script>
+  <script type="module" src="skills-motion.mjs"></script>
 
 </body>
 

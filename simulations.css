@@ -1,0 +1,55 @@
+/* Scoped to the portfolio's simulation surfaces. Native document scrolling. */
+.simulation-home:not(.locked):not(.modal-open) { overflow-x: hidden; overflow-y: auto; }
+[hidden] { display: none !important; }
+#portfolio-hero { position: relative; isolation: isolate; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; background: #050912; font-family: system-ui, sans-serif; }
+#solar-system { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 42%, #14213a, #060a13 56%, #02050a); }
+#solar-system > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+#solar-system > canvas.dragging { cursor: grabbing; }
+#solar-system > canvas:focus-visible { outline: 2px solid #9fc9ef; outline-offset: -3px; }
+#solar-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.solar-planet-label { position: absolute; left: 0; top: 0; white-space: nowrap; line-height: 1.15; font: 500 12px/1.2 system-ui, sans-serif; letter-spacing: .02em; color: #cddbec; text-shadow: 0 1px 5px #000, 0 1px 2px #000; }
+#solar-status { position: absolute; inset: 45% 12% auto; text-align: center; line-height: 1.5; color: #cfdbed; }
+#portfolio-hero header { position: absolute; top: clamp(20px, 4vh, 42px); width: 100%; z-index: 2; left: 0; transform: none; color: #f7f9fd; text-align: center; font-family: system-ui, sans-serif; padding: 0 65px; }
+#portfolio-hero header nav { margin: 0; }
+#portfolio-hero header h1 { font-size: clamp(32px, 4.2vw, 62px); font-weight: 650; line-height: 1.12; letter-spacing: -.045em; text-shadow: 0 3px 30px #050810; }
+#portfolio-hero header p { margin-top: 9px; font-size: clamp(13px, 1.2vw, 18px); font-weight: 400; line-height: 1.45; color: #b4c4d9; text-shadow: 0 2px 8px #02050b; }
+.solar-bottom { position: absolute; z-index: 3; inset: auto 0 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 42px clamp(20px, 3.8vw, 60px) 24px; background: linear-gradient(transparent, rgba(3,7,15,.86)); pointer-events: none; }
+.solar-controls { pointer-events: auto; padding: 14px 16px 12px; background: rgba(10,18,32,.94); border: 1px solid #304358; border-radius: 14px; color: #eaf0f8; box-shadow: 0 12px 32px #0005; min-width: 0; }
+.solar-controls-main { display: flex; gap: 16px; align-items: end; flex-wrap: wrap; }
+.solar-focus-wrap, .solar-rate-wrap { display: grid; gap: 5px; }
+.solar-controls label, .solar-controls output { font-size: 12px; font-weight: 550; color: #b9c9df; line-height: 1.4; }
+.solar-controls output { font-variant-numeric: tabular-nums; color: #eaf0f8; margin-left: 5px; }
+.solar-controls select, .solar-controls button, .skills-controls button { font: 600 13px/1.2 system-ui, sans-serif; color: #eaedf6; background: #1d2b40; border: 1px solid #405775; border-radius: 8px; padding: 9px 11px; min-height: 36px; cursor: pointer; }
+.solar-controls select { color-scheme: dark; min-width: 124px; }
+.solar-controls button:hover, .skills-controls button:hover { background: #30445e; border-color: #7299be; }
+.solar-controls button:focus-visible, .solar-controls select:focus-visible, .solar-controls input:focus-visible, .skills-controls button:focus-visible, .solar-explore:focus-visible { outline: 2px solid #9fd5fb; outline-offset: 3px; }
+.solar-controls input[type=range] { display: block; width: 100%; min-width: 142px; height: 36px; accent-color: #9ac9f0; cursor: pointer; }
+.solar-buttons { display: flex; align-items: center; gap: 5px; }
+.solar-buttons button { min-width: 36px; }
+.solar-label-toggle { display: flex; align-items: center; gap: 6px; padding: 9px 0; white-space: nowrap; cursor: pointer; }
+.solar-label-toggle input { accent-color: #9ac9f0; }
+.solar-controls-notes { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 15px; padding-top: 10px; margin-top: 10px; border-top: 1px solid #31445a; color: #bdc9d9; font-size: 11px; line-height: 1.5; }
+.solar-explore { pointer-events: auto; color: #e7edf5; text-decoration: none; font-weight: 600; font-size: 14px; white-space: nowrap; padding: 11px 15px; border: 1px solid #526986; border-radius: 999px; background: #101b2c; }
+.solar-explore:hover { background: #243751; border-color: #91aec8; }
+.solar-explore span { font-size: 18px; margin-left: 9px; }
+
+/* Physics-driven skill marbles: crisp 2D drawing without an extra physics runtime. */
+.skills-simulation { position: relative; max-width: 1200px; margin: 0 auto; overflow: hidden; background: #0b1421; border: 1px solid #33485e; border-radius: 18px; font-family: system-ui, sans-serif; box-shadow: 0 12px 36px #0003; }
+.skills-simulation-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; background: #111f2e; border-bottom: 1px solid #30445b; }
+.skills-legend, .skills-controls { display: flex; gap: 13px; align-items: center; flex-wrap: wrap; }
+.skills-legend span, .skills-controls span { display: inline-flex; gap: 6px; align-items: center; color: #c5d2e0; font-size: 12px; line-height: 1.4; }
+.skills-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.legend-software { background: #7dd3fc; }.legend-hardware { background: #fbbf78; }.legend-physics { background: #a6e3b7; }.legend-tools { background: #d4bbfa; }
+.skills-simulation #skills-container { height: clamp(480px, 59vh, 660px); background: radial-gradient(ellipse at 50% 50%,#172c40 0%,#0b1421 72%); width: 100%; }
+.skills-simulation #skills-canvas { display: block; width: 100%; height: 100%; margin: 0; touch-action: pan-y; }
+.skills-simulation .skills-list { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 16px; color: #eaf0f8; }
+.skills-simulation .skills-list li { font-size: 14px; line-height: 1.3; padding: 6px 9px; margin: 0; border: 1px solid #52677f; border-radius: 999px; }
+.skills-simulation .skills-list-accessible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); clip-path: inset(50%); padding: 0; margin: -1px; white-space: nowrap; }
+@media (max-width: 1080px) {
+  .solar-bottom { flex-direction: column; align-items: stretch; }
+  .solar-explore { align-self: center; }
+  .solar-controls-main { justify-content: space-between; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #portfolio-hero *, .skills-simulation * { scroll-behavior: auto; }
+}

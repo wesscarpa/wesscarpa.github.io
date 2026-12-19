@@ -1,6 +1,7 @@
 import {clamp,createFrameLoop,observeVisibility} from './simulation-core.mjs';
 const globe=document.getElementById('gumball-globe'), ctx=globe?.getContext('2d');
 const handle=document.getElementById('vending-handle'), dispense=document.getElementById('dispense-skill'), shake=document.getElementById('shake-machine'), pause=document.getElementById('pause-machine');
+const picker=[...document.querySelectorAll?.('#skills-list [data-skill]')||[]];
 const ticket=document.getElementById('vended-skill'), detail=document.getElementById('skill-detail'), counter=document.getElementById('vending-counter'), example=document.getElementById('skill-example'), tray=document.getElementById('dispensed-ball');
 const items=[
  ['JavaScript','Interactive portfolio and dashboard interfaces.','project3.html'],
@@ -34,7 +35,7 @@ const items=[
  ['R','Statistical analysis and battery dispatch optimization.','project4.html'],
  ['Machine Learning','On-device event detection and environmental classification.','project-blockscope.html']
 ];
-let balls=[],bag=[],w=0,h=0,radius=0,paused=false,dropping=false,anim=0,t=0,shakeEnergy=0,chosen=null,accumulator=0;
+let balls=[],bag=[],w=0,h=0,radius=0,paused=false,dropping=false,anim=0,t=0,shakeEnergy=0,chosen=null,accumulator=0,movingBall=null,pressedBall=null,hovered=null;
 const palette=['#ff5363','#f7b632','#59cb68','#58c5f1','#ab75ed','#fa87b5','#f88d39','#7ddfd1'];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function reload(){bag=items.map((_,i)=>i);for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];}}
@@ -46,7 +47,7 @@ function reset(){
     if(Math.hypot(x-w/2,y-h/2)<Math.min(w,h)*.46-radius)spots.push({x,y});
   }
   spots.sort((a,b)=>b.y-a.y);
-  const ids=bag.concat(dropping&&chosen!==null?[chosen]:[]);
+  const ids=bag;
   for(let i=0;i<ids.length;i++){
     const id=ids[i];
     const pos=spots[i]||{x:w/2+Math.cos(i)*radius*3,y:h/2+Math.sin(i)*radius*3};
@@ -62,6 +63,7 @@ function drawBall(b){
   const r=radius,g=ctx.createRadialGradient(b.x-r*.32,b.y-r*.45,r*.04,b.x,b.y,r);
   g.addColorStop(0,'#fff');g.addColorStop(.24,b.color);g.addColorStop(.78,b.color);g.addColorStop(1,'#30313b');
   ctx.beginPath();ctx.arc(b.x,b.y,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
+  if(b.id===hovered){ctx.strokeStyle='#fff9e8';ctx.lineWidth=3;ctx.stroke?.();}
   ctx.font='700 '+Math.max(7,r*.34)+'px system-ui,sans-serif';ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillStyle='#161c21';
   const words=items[b.id][0].split(' '); if(words.length===1&&ctx.measureText(words[0]).width>r*1.8)ctx.font='700 '+Math.max(6,r*.24)+'px system-ui,sans-serif';
   words.forEach((word,i)=>ctx.fillText(word,b.x,b.y+(i-(words.length-1)/2)*r*.36,r*1.82));
@@ -97,21 +99,52 @@ function kick(power=1){
   for(const b of balls){b.vx+=(Math.random()-.5)*w*.7*power;b.vy-=Math.random()*h*.7*power;}
   loop.invalidate();
 }
+function updatePicker(){
+  for(const button of picker){
+    const id=items.findIndex(item=>item[0]===button.dataset.skill);
+    button.disabled=dropping;
+    button.classList.toggle('discovered',!bag.includes(id));
+    if(id===chosen&&!dropping)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current');
+    button.title=bag.includes(id)?'Dispense '+items[id][0]:'Review '+items[id][0]+' (already discovered)';
+  }
+}
 function showSkill(){
-  const [label,description,url]=items[chosen];const ball=balls.find(b=>b.id===chosen);
+  const [label,description,url]=items[chosen];
   ticket.textContent=label;detail.textContent=description;counter.textContent=(items.length-bag.length)+' of '+items.length+' discovered';
   example.hidden=!url;if(url)example.href=url;
-  tray.textContent=label;tray.style.setProperty('--ball-color',ball?.color||palette[chosen%palette.length]);tray.classList.add('released');
-  balls=balls.filter(b=>b.id!==chosen);handle.disabled=dispense.disabled=false;dropping=false;anim=0;
+  tray.textContent=label;tray.style.setProperty('--ball-color',movingBall?.color||palette[chosen%palette.length]);tray.classList.add('released');
+  balls=balls.filter(b=>b.id!==chosen);handle.disabled=dispense.disabled=false;dropping=false;anim=0;movingBall=null;
   if(!bag.length)counter.textContent='All 30 discovered - turn again for a fresh round';
+  updatePicker();
 }
-function begin(){
-  if(dropping)return;if(!bag.length){reload();reset();}chosen=bag.pop();dropping=true;anim=0;
+function begin(id=null){
+  if(dropping)return;
+  if(id!==null&&(!Number.isInteger(id)||id<0||id>=items.length))return;
+  if(id===null&&!bag.length){reload();reset();}
+  // The handle selects randomly; a glass or list selection removes exactly
+  // that skill from the bag. A previously dispensed skill can be reviewed.
+  if(id===null){chosen=bag.pop();}
+  else {
+    chosen=id;const index=bag.indexOf(id);
+    if(index===-1){tray.classList.remove('released');showSkill();loop.invalidate();return;}
+    bag.splice(index,1);
+  }
+  const ball=balls.find(b=>b.id===chosen);
+  movingBall={id:chosen,color:ball?.color||palette[chosen%palette.length],startX:ball?ball.x/w:.5,startY:ball?ball.y/h:.5};
+  balls=balls.filter(b=>b.id!==chosen);hovered=null;dropping=true;anim=0;
   tray.textContent='';tray.classList.remove('released');handle.disabled=dispense.disabled=true;
   handle.classList.remove('turn');void handle.offsetWidth;handle.classList.add('turn');
-  kick(.65);ticket.textContent='Dispensing...';detail.textContent='';example.hidden=true;
+  kick(.65);ticket.textContent='Dispensing...';detail.textContent='';example.hidden=true;updatePicker();
   if(reduced.matches&&!document.body?.classList.contains('flight-animation-enabled')){showSkill();return;}loop.invalidate();
 }
+function hitBall(event){
+  const rect=globe.getBoundingClientRect();
+  if(!rect.width||!rect.height)return null;
+  const x=(event.clientX-rect.left)*w/rect.width,y=(event.clientY-rect.top)*h/rect.height;
+  for(let i=balls.length-1;i>=0;i--){const ball=balls[i];if(Math.hypot(x-ball.x,y-ball.y)<=radius)return ball;}
+  return null;
+}
+function clearHover(){hovered=null;globe.title='Tap a gumball to dispense its skill';globe.style.cursor='pointer';loop.invalidate();}
 function frame(dt){
   if(!w||!h)return false;
   if(!paused||dropping){
@@ -120,11 +153,22 @@ function frame(dt){
   if(dropping){anim+=dt;if(anim>=.85)showSkill();}
   ctx.clearRect(0,0,w,h);
   for(const b of balls)drawBall(b);
+  if(dropping&&movingBall){
+    // Visibly guide the selected ball toward the dispenser instead of
+    // silently removing it; other balls continue to collide.
+    const f=clamp(anim/.85,0,1),ease=f*f*(3-2*f);
+    drawBall({...movingBall,x:(movingBall.startX+(.5-movingBall.startX)*ease)*w,y:movingBall.startY*h+(h+radius-movingBall.startY*h)*ease});
+  }
   return dropping||!paused;
 }
 if(ctx&&handle&&dispense){
   reload();const loopInner=createFrameLoop(frame);var loop=loopInner;
   observeVisibility(globe,loop);new ResizeObserver(resize).observe(globe);resize();
-  handle.addEventListener('click',begin);dispense.addEventListener('click',begin);shake.addEventListener('click',()=>{if(paused){paused=false;pause.textContent='Pause';pause.setAttribute('aria-pressed','false');}kick(1.7);});globe.addEventListener('pointerdown',()=>{if(!paused)kick(.8);});
+  handle.addEventListener('click',()=>begin());dispense.addEventListener('click',()=>begin());shake.addEventListener('click',()=>{if(paused){paused=false;pause.textContent='Pause';pause.setAttribute('aria-pressed','false');}kick(1.7);});for(const button of picker)button.addEventListener('click',()=>{const id=items.findIndex(item=>item[0]===button.dataset.skill);if(id!==-1)begin(id);});updatePicker();
+  globe.addEventListener('pointerdown',event=>{if(dropping)return;const ball=hitBall(event);pressedBall=ball?{id:ball.id,pointer:event.pointerId,x:event.clientX,y:event.clientY}:null;});
+  globe.addEventListener('pointerup',event=>{if(pressedBall&&pressedBall.pointer===event.pointerId&&Math.hypot(pressedBall.x-event.clientX,pressedBall.y-event.clientY)<13)begin(pressedBall.id);pressedBall=null;});
+  globe.addEventListener('pointercancel',()=>{pressedBall=null;clearHover();});
+  globe.addEventListener('pointermove',event=>{const b=hitBall(event);hovered=b?.id??null;globe.title=b?'Dispense '+items[b.id][0]:'Tap a gumball to dispense its skill';globe.style.cursor=b?'pointer':'default';loop.invalidate();});
+  globe.addEventListener('pointerleave',()=>{pressedBall=null;clearHover();});
   pause.addEventListener('click',()=>{paused=!paused;pause.textContent=paused?'Play':'Pause';pause.setAttribute('aria-pressed',String(paused));loop.invalidate();});
 }

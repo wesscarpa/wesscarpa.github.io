@@ -172,3 +172,12 @@
  .portfolio-next.flight-animation-enabled #vending-handle.turn{animation-duration:.72s!important}
  .portfolio-next.flight-animation-enabled #dispensed-ball.released{animation-duration:.36s!important}
 }
+
+/* Pick individual skills with either the moving glass or a keyboard-friendly list. */
+.portfolio-next #gumball-globe{cursor:pointer;touch-action:pan-y}
+.portfolio-next #skills .skills-list{display:flex;align-items:flex-start;flex-wrap:wrap;gap:7px}
+.portfolio-next #skills .skills-list li{margin:0}
+.portfolio-next #skills .skills-list button{font:600 12px/1.2 system-ui,sans-serif;background:transparent;color:var(--ink);border:1px solid #a09e90;border-radius:3px;padding:7px 9px;cursor:pointer}
+.portfolio-next #skills .skills-list button:hover,.portfolio-next #skills .skills-list button[aria-current="true"]{background:#e8e5db;border-color:#505847}
+.portfolio-next #skills .skills-list button.discovered:not([aria-current="true"]){color:#636b60;border-style:dashed}
+.portfolio-next #skills .skills-list button:disabled{opacity:.55;cursor:wait}

@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="simulations.css">
   <link href="https://fonts.googleapis.com/css2?family=News+Cycle:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="cinematic-crawl.css">
-  <link rel="stylesheet" href="portfolio-next.css?v=flight-deck-4">
+  <link rel="stylesheet" href="portfolio-next.css?v=flight-deck-5">
 </head>
 
 <body class="simulation-home portfolio-next">
@@ -117,11 +117,11 @@
   <div class="experience-row"><img loading="lazy" src="timeline/La-Kretz4360ppl_p.jpg" alt="LA Cleantech Incubator"><div><p class="field-kicker">May &ndash; Aug 2025</p><h3>Unlocking Innovation Intern</h3><p>LACI. Supported cleantech startup pilots through research, data analysis and program evaluation.</p></div></div>
   <div class="experience-row"><img loading="lazy" src="timeline/oxy_its_1440x800.jpg" alt="Occidental campus technology"><div><p class="field-kicker">Aug 2025 &ndash; present</p><h3>ITS Technician</h3><p>Occidental College. Technical troubleshooting, campus technology and classroom support.</p></div></div>
 </section><section id="skills" class="field-section">
-  <div class="field-heading"><div><p class="field-kicker">SATURN / SKILLS</p><h2>Skill vending machine.</h2></div><p>Give the handle a turn. Each gumball reveals one of the tools or subjects I have worked with.</p></div>
+  <div class="field-heading"><div><p class="field-kicker">SATURN / SKILLS</p><h2>Skill vending machine.</h2></div><p>Tap a gumball to pick a skill, or turn the handle for a random one.</p></div>
   <div class="vending-layout">
     <div class="gumball-machine" aria-label="Interactive skill gumball machine">
       <div class="machine-cap"></div>
-      <div class="glass-globe"><canvas id="gumball-globe" aria-label="Colorful skill gumballs moving inside the glass"></canvas><span class="glass-shine"></span></div>
+      <div class="glass-globe"><canvas id="gumball-globe" aria-label="Tap a gumball to dispense its skill. An accessible skill picker is beside the machine."></canvas><span class="glass-shine"></span></div>
       <div class="machine-collar"></div>
       <div class="machine-base">
         <div class="machine-badge">WES &middot; SKILLS</div>
@@ -130,20 +130,20 @@
       </div><div class="machine-foot"></div>
     </div>
     <div class="vending-info">
-      <div class="skill-ticket" aria-live="polite"><p class="field-kicker" id="vending-counter">30 skills to discover</p><h3 id="vended-skill">Turn the handle.</h3><p id="skill-detail">A little piece of my engineering toolkit will drop into the tray.</p><a id="skill-example" class="case-link" hidden>See an example &rarr;</a></div>
-      <div class="vending-buttons"><button id="dispense-skill" type="button">Dispense a gumball</button><button id="shake-machine" type="button">Shake</button><button id="pause-machine" type="button" aria-pressed="false">Pause</button></div>
-      <details class="all-skills"><summary>See all 30 skills</summary>      <ul id="skills-list" class="skills-list" aria-label="Skills">
-        <li>JavaScript</li><li>Python</li><li>HTML</li><li>CSS</li><li>C++</li><li>Java</li><li>Git</li><li>Linux</li>
-        <li>PCB Design</li><li>Arduino</li><li>Electronics</li><li>Embedded Systems</li><li>Microprocessors</li><li>Robotics</li>
-        <li>Physics</li><li>Fluid Dynamics</li><li>Thermodynamics</li><li>Control Systems</li><li>Signal Processing</li><li>Computer Simulations</li><li>CFD</li>
-        <li>MATLAB</li><li>Mathematica</li><li>SolidWorks</li><li>GD&amp;T</li><li>Machining</li><li>3D Printing</li><li>Data Analysis</li><li>R</li><li>Machine Learning</li>
+      <div class="skill-ticket" aria-live="polite"><p class="field-kicker" id="vending-counter">30 skills to discover</p><h3 id="vended-skill">Pick a gumball.</h3><p id="skill-detail">Tap one in the glass, choose from the full list, or try your luck with the handle.</p><a id="skill-example" class="case-link" hidden>See an example &rarr;</a></div>
+      <div class="vending-buttons"><button id="dispense-skill" type="button">Random gumball</button><button id="shake-machine" type="button">Shake</button><button id="pause-machine" type="button" aria-pressed="false">Pause</button></div>
+      <details class="all-skills"><summary>Choose a specific skill</summary>      <ul id="skills-list" class="skills-list" aria-label="Skills">
+        <li><button type="button" data-skill="JavaScript">JavaScript</button></li><li><button type="button" data-skill="Python">Python</button></li><li><button type="button" data-skill="HTML">HTML</button></li><li><button type="button" data-skill="CSS">CSS</button></li><li><button type="button" data-skill="C++">C++</button></li><li><button type="button" data-skill="Java">Java</button></li><li><button type="button" data-skill="Git">Git</button></li><li><button type="button" data-skill="Linux">Linux</button></li>
+        <li><button type="button" data-skill="PCB Design">PCB Design</button></li><li><button type="button" data-skill="Arduino">Arduino</button></li><li><button type="button" data-skill="Electronics">Electronics</button></li><li><button type="button" data-skill="Embedded Systems">Embedded Systems</button></li><li><button type="button" data-skill="Microprocessors">Microprocessors</button></li><li><button type="button" data-skill="Robotics">Robotics</button></li>
+        <li><button type="button" data-skill="Physics">Physics</button></li><li><button type="button" data-skill="Fluid Dynamics">Fluid Dynamics</button></li><li><button type="button" data-skill="Thermodynamics">Thermodynamics</button></li><li><button type="button" data-skill="Control Systems">Control Systems</button></li><li><button type="button" data-skill="Signal Processing">Signal Processing</button></li><li><button type="button" data-skill="Computer Simulations">Computer Simulations</button></li><li><button type="button" data-skill="CFD">CFD</button></li>
+        <li><button type="button" data-skill="MATLAB">MATLAB</button></li><li><button type="button" data-skill="Mathematica">Mathematica</button></li><li><button type="button" data-skill="SolidWorks">SolidWorks</button></li><li><button type="button" data-skill="GD&amp;T">GD&amp;T</button></li><li><button type="button" data-skill="Machining">Machining</button></li><li><button type="button" data-skill="3D Printing">3D Printing</button></li><li><button type="button" data-skill="Data Analysis">Data Analysis</button></li><li><button type="button" data-skill="R">R</button></li><li><button type="button" data-skill="Machine Learning">Machine Learning</button></li>
       </ul></details>
     </div>
   </div>
 </section><section id="contact" class="field-section contact-next"><p class="field-kicker">NEPTUNE / CONTACT</p><h2>Let's build something.</h2><p>I'm interested in embedded systems, physics and engineering research.</p><div class="contact-links"><a href="mailto:scarpa@oxy.edu">Email &rarr;</a><a href="https://www.linkedin.com/in/wes-scarpa">LinkedIn &rarr;</a><a href="https://github.com/wesscarpa">GitHub &rarr;</a></div></section>
 <footer>Wes Scarpa &middot; Independent portfolio</footer>
 </main>
-<script type="module" src="solar-flight.mjs?v=flight-deck-4"></script>
-<script type="module" src="gumball-machine.mjs?v=flight-deck-4"></script>
-<script type="module" src="portfolio-next.mjs?v=flight-deck-4"></script>
+<script type="module" src="solar-flight.mjs?v=flight-deck-5"></script>
+<script type="module" src="gumball-machine.mjs?v=flight-deck-5"></script>
+<script type="module" src="portfolio-next.mjs?v=flight-deck-5"></script>
 </body></html>

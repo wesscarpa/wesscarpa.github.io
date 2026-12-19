@@ -120,10 +120,13 @@ function init() {
   const flightStatus = document.getElementById('flight-status');
   const cancel = document.getElementById('abort-flight');
   const flash = document.getElementById('landing-flash');
+  const hero=document.getElementById('portfolio-hero'),progress=document.getElementById('flight-progress');
+  const arrivalPlanet=document.getElementById('arrival-planet'),arrivalSection=document.getElementById('arrival-section');
   const controls = [...document.querySelectorAll('[data-planet]')];
   const labels = new Map();
   const world = new THREE.Vector3(), projected = new THREE.Vector3(), aim = new THREE.Vector3();
-  const forward = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3(0,1,0);
+  const forward = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3(0,1,0), screenUp=new THREE.Vector3();
+  const approach=new THREE.Vector3(),destination=new THREE.Vector3(),arc=new THREE.Vector3(),chord=new THREE.Vector3();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const motionButton=document.getElementById('flight-motion');
   let animateFlight=!reduced.matches;
@@ -133,21 +136,23 @@ function init() {
   syncFlightPreference();
   let flight = null, arrivalTimer = null;
   const ship=new THREE.Group();
-  const alloy = new THREE.MeshStandardMaterial({color:0xe4e7ed,metalness:.5,roughness:.3});
+  const alloy = new THREE.MeshStandardMaterial({color:0xe4e7ed,metalness:.16,roughness:.35,emissive:0x6a7491,emissiveIntensity:.36});
   const stripe = new THREE.MeshBasicMaterial({color:0xb64a32});
-  const canopy = new THREE.MeshStandardMaterial({color:0x4e9acd,metalness:.65,roughness:.12});
+  const canopy = new THREE.MeshStandardMaterial({color:0x4e9acd,metalness:.15,roughness:.2,emissive:0x245c8a,emissiveIntensity:.6});
   function shipPart(geo,material,x,y,z,rx=0){const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.rotation.x=rx;ship.add(m);return m;}
   shipPart(new THREE.CylinderGeometry(.28,.42,1.3,12),alloy,0,0,0,Math.PI/2);
   shipPart(new THREE.ConeGeometry(.28,.65,12),alloy,0,0,.97,Math.PI/2);
   shipPart(new THREE.SphereGeometry(.24,12,10),canopy,0,.22,.35).scale.set(1,.6,1.6);
+  const exhaust=[];
   for(const side of [-1,1]){
     const fin=shipPart(new THREE.BoxGeometry(.95,.09,.52),alloy,side*.49,-.06,-.35);fin.rotation.y=side*.28;
     shipPart(new THREE.CylinderGeometry(.15,.2,.7,12),stripe,side*.7,-.06,-.5,Math.PI/2);
-    shipPart(new THREE.ConeGeometry(.14,.55,12),new THREE.MeshBasicMaterial({color:0x80dfff}),side*.7,-.06,-1.1,-Math.PI/2);
+    exhaust.push(shipPart(new THREE.ConeGeometry(.14,.55,12),new THREE.MeshBasicMaterial({color:0x9fe7ff}),side*.7,-.06,-1.1,-Math.PI/2));
+    shipPart(new THREE.CylinderGeometry(.16,.16,.065,12),new THREE.MeshBasicMaterial({color:0xe9fdff}),side*.7,-.06,-.87,Math.PI/2);
   }
   ship.visible=false;scene.add(ship);
   function finish(id){
-    flight=null;ship.visible=false;cancel.hidden=true;controls.forEach(a=>a.removeAttribute('aria-current'));
+    flight=null;ship.visible=false;cancel.hidden=true;progress.hidden=true;hero.classList.remove('flight-active');controls.forEach(a=>a.removeAttribute('aria-current'));
     flash.classList.remove('landing');flightStatus.textContent='Select a destination';
     const destination=document.getElementById(id);if(!destination)return;
     history.replaceState(null,'','#'+id);
@@ -157,15 +162,15 @@ function init() {
   }
   function abort(){
     if(arrivalTimer){clearTimeout(arrivalTimer);arrivalTimer=null;}
-    flight=null;ship.visible=false;cancel.hidden=true;flash.classList.remove('landing');flightStatus.textContent='Select a destination';
+    flight=null;ship.visible=false;cancel.hidden=true;progress.hidden=true;hero.classList.remove('flight-active');flash.classList.remove('landing');flightStatus.textContent='Select a destination';
     controls.forEach(a=>a.removeAttribute('aria-current'));loop.invalidate();
   }
   function launch(name){
     const b=bodies.find(body=>body.name===name);if(!b||!targets[name])return;
     abort();hideHint();
     if(!animateFlight){finish(targets[name][0]);return;}
-    flight={b,t:0,start:camera.position.clone(),duration:4.1,initialAim:new THREE.Vector3(),arrived:false};
-    flightStatus.textContent='Launching for '+name+'...';cancel.hidden=false;ship.visible=true;
+    flight={b,t:0,start:camera.position.clone(),duration:4.35,initialAim:new THREE.Vector3(),arrived:false,phase:''};
+    flightStatus.textContent='Launching for '+name+'...';cancel.hidden=false;ship.visible=true;progress.hidden=false;progress.value=0;hero.classList.add('flight-active');
     controls.forEach(a=>{if(a.dataset.planet===name)a.setAttribute('aria-current','true');});
     loop.invalidate();
   }
@@ -183,20 +188,35 @@ function init() {
     f.b.position.getWorldPosition(world);
     f.t=Math.min(f.duration,f.t+dt);
     const t=f.t/f.duration,e=t*t*(3-2*t);
-    const approach=f.start.clone().sub(world).normalize();
+    approach.copy(f.start).sub(world).normalize();
     if(approach.lengthSq()<.01)approach.set(0,.5,1).normalize();
-    const destination=world.clone().addScaledVector(approach,Math.max(4.5,f.b.radius*2.6)).add(new THREE.Vector3(0,f.b.radius*.46,0));
-    camera.position.copy(f.start).lerp(destination,e);
-    camera.position.y+=Math.sin(Math.PI*e)*Math.min(26,Math.max(6,f.start.distanceTo(world)*.14));
+    // Leave enough clearance for the model even at the small rocky planets.
+    destination.copy(world).addScaledVector(approach,Math.max(f.b.radius+6.7,f.b.radius*2.6));
+    destination.y+=f.b.radius*.46;
+    chord.copy(destination).sub(f.start);
+    const closest=clamp(-f.start.dot(chord)/Math.max(1e-6,chord.lengthSq()),0,1);
+    arc.copy(f.start).addScaledVector(chord,closest);
+    // Arc on the side of the route away from the Sun, rather than through it.
+    if(arc.lengthSq()<.25){arc.crossVectors(chord,up);if(arc.lengthSq()<.01)arc.set(1,0,0);}
+    arc.normalize();
+    const altitude=Math.min(38,Math.max(9,f.start.distanceTo(world)*.16));
+    camera.position.copy(f.start).lerp(destination,e).addScaledVector(arc,Math.sin(Math.PI*e)*altitude);
+    if(camera.position.length()<10.5)camera.position.setLength(10.5);
     aim.copy(f.initialAim).lerp(world,Math.min(1,e*2.5));camera.lookAt(aim);
     forward.copy(aim).sub(camera.position).normalize();right.crossVectors(forward,up).normalize();
     if(right.lengthSq()<.01)right.set(1,0,0);
-    ship.position.copy(camera.position).addScaledVector(forward,4.6).addScaledVector(right,.95);ship.position.y-=.9;
-    ship.lookAt(world);ship.rotateZ(Math.sin(t*Math.PI*2)*.19);
-    flightStatus.textContent=(t<.3?'Departing':t<.78?'En route to':'Approaching')+' '+f.b.name+' - '+Math.round(t*100)+'%';
+    screenUp.crossVectors(right,forward).normalize();
+    const shipDistance=Math.min(4.4,Math.max(2.2,camera.position.distanceTo(world)-f.b.radius-1.8));
+    ship.position.copy(camera.position).addScaledVector(forward,shipDistance).addScaledVector(right,.8).addScaledVector(screenUp,-.78);
+    ship.lookAt(world);ship.rotateZ(Math.sin(t*Math.PI*2)*.18);
+    exhaust.forEach((jet,i)=>{jet.scale.y=.78+.28*Math.sin(f.t*38+i*1.6)+.28*Math.sin(Math.PI*t);});
+    const phase=t<.3?'Departing':t<.78?'En route to':'Approaching';
+    if(phase!==f.phase){f.phase=phase;flightStatus.textContent=phase+' '+f.b.name;}
+    progress.value=Math.round(t*100);
     if(t>=1&&!f.arrived){
-      f.arrived=true;flightStatus.textContent='Arrived at '+f.b.name;flash.classList.add('landing');
-      arrivalTimer=setTimeout(()=>{arrivalTimer=null;if(flight===f)finish(targets[f.b.name][0]);},420);
+      f.arrived=true;flightStatus.textContent='Arrived at '+f.b.name;
+      arrivalPlanet.textContent=f.b.name;arrivalSection.textContent=targets[f.b.name][1];flash.classList.add('landing');
+      arrivalTimer=setTimeout(()=>{arrivalTimer=null;if(flight===f)finish(targets[f.b.name][0]);},650);
     }
   }
   function updateLabels(){

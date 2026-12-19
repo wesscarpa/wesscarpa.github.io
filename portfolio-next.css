@@ -148,3 +148,20 @@
 @media(prefers-reduced-motion:reduce){
  .portfolio-next.flight-animation-enabled #landing-flash{transition-duration:.38s!important}
 }
+
+/* Intentional flight mode: remove the static heading while travelling, keep
+   the destination controls reachable, then fade into the destination. */
+.portfolio-next #portfolio-hero header{transition:opacity .25s ease}
+.portfolio-next #portfolio-hero.flight-active header{opacity:0;pointer-events:none}
+.portfolio-next #flight-progress{display:block;width:100%;height:4px;appearance:none;border:0;background:#222b30;margin:6px 0 10px;border-radius:3px;overflow:hidden;accent-color:#e9d183}
+.portfolio-next #flight-progress::-webkit-progress-bar{background:#28343a;border-radius:3px}
+.portfolio-next #flight-progress::-webkit-progress-value{background:#e9d183;border-radius:3px}
+.portfolio-next #flight-progress::-moz-progress-bar{background:#e9d183;border-radius:3px}
+#landing-flash{display:grid;align-content:center;justify-items:center;gap:10px;background:#090e11;color:#e9e7d9;opacity:0;text-align:center;z-index:12}
+#landing-flash.landing{opacity:.98}
+#arrival-planet{font:500 clamp(44px,9vw,110px)/1 Georgia,serif;margin:0;letter-spacing:-.055em}
+#arrival-section{font:600 12px/1.4 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;margin:0;color:#d1c094}
+@media (max-width:768px){
+ .flight-heading{flex-wrap:wrap;gap:6px}
+ .portfolio-next #flight-status{order:3;flex:1 1 110px;min-width:0;text-align:right}
+}

@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="simulations.css">
   <link href="https://fonts.googleapis.com/css2?family=News+Cycle:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="cinematic-crawl.css">
-  <link rel="stylesheet" href="portfolio-next.css">
+  <link rel="stylesheet" href="portfolio-next.css?v=flight-deck-3">
 </head>
 
 <body class="simulation-home portfolio-next">
@@ -56,6 +56,7 @@
 <div id="planet-labels" aria-label="Planet destinations"></div>
   <div id="flight-console" aria-label="Flight controls">
     <div class="flight-heading"><button type="button" id="star-map">Star map</button><button type="button" id="flight-motion" aria-pressed="false" title="Toggle animated flight or instant travel">Animate flights</button><span id="flight-status" role="status">Select a destination</span><button type="button" id="abort-flight" hidden>Cancel flight</button></div>
+    <progress id="flight-progress" max="100" value="0" aria-label="Flight progress" hidden></progress>
     <div class="destination-links">
       <a href="#crawl" data-planet="Earth"><span class="planet-swatch earth"></span><span>Earth<small>About me</small></span></a>
       <a href="#projects" data-planet="Mars"><span class="planet-swatch mars"></span><span>Mars<small>Projects</small></span></a>
@@ -64,7 +65,7 @@
       <a href="#contact" data-planet="Neptune"><span class="planet-swatch neptune"></span><span>Neptune<small>Contact</small></span></a>
     </div>
   </div>
-  <div id="landing-flash" aria-hidden="true"></div>
+  <div id="landing-flash" aria-hidden="true"><p id="arrival-planet"></p><p id="arrival-section"></p></div>
   <a id="return-flight" href="#portfolio-hero" hidden>&#8593; Back to space</a>
   </section>
 
@@ -142,7 +143,7 @@
 </section><section id="contact" class="field-section contact-next"><p class="field-kicker">NEPTUNE / CONTACT</p><h2>Let's build something.</h2><p>I'm interested in embedded systems, physics and engineering research.</p><div class="contact-links"><a href="mailto:scarpa@oxy.edu">Email &rarr;</a><a href="https://www.linkedin.com/in/wes-scarpa">LinkedIn &rarr;</a><a href="https://github.com/wesscarpa">GitHub &rarr;</a></div></section>
 <footer>Wes Scarpa &middot; Independent portfolio</footer>
 </main>
-<script type="module" src="solar-flight.mjs"></script>
-<script type="module" src="gumball-machine.mjs"></script>
-<script type="module" src="portfolio-next.mjs"></script>
+<script type="module" src="solar-flight.mjs?v=flight-deck-3"></script>
+<script type="module" src="gumball-machine.mjs?v=flight-deck-3"></script>
+<script type="module" src="portfolio-next.mjs?v=flight-deck-3"></script>
 </body></html>

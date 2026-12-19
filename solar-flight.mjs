@@ -125,6 +125,12 @@ function init() {
   const world = new THREE.Vector3(), projected = new THREE.Vector3(), aim = new THREE.Vector3();
   const forward = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3(0,1,0);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const motionButton=document.getElementById('flight-motion');
+  let animateFlight=!reduced.matches;
+  try{if(sessionStorage.getItem('portfolio-flight-motion')!==null)animateFlight=sessionStorage.getItem('portfolio-flight-motion')==='1';}catch{}
+  function syncFlightPreference(){motionButton.textContent=animateFlight?'Flight animation: ON':'Flight animation: OFF';motionButton.setAttribute('aria-pressed',String(animateFlight));document.body.classList.toggle('flight-animation-enabled',animateFlight);}
+  motionButton.addEventListener('click',()=>{animateFlight=!animateFlight;try{sessionStorage.setItem('portfolio-flight-motion',animateFlight?'1':'0');}catch{}syncFlightPreference();});
+  syncFlightPreference();
   let flight = null, arrivalTimer = null;
   const ship=new THREE.Group();
   const alloy = new THREE.MeshStandardMaterial({color:0xe4e7ed,metalness:.5,roughness:.3});
@@ -157,8 +163,8 @@ function init() {
   function launch(name){
     const b=bodies.find(body=>body.name===name);if(!b||!targets[name])return;
     abort();hideHint();
-    if(reduced.matches){finish(targets[name][0]);return;}
-    flight={b,t:0,start:camera.position.clone(),duration:3.6,initialAim:new THREE.Vector3(),arrived:false};
+    if(!animateFlight){finish(targets[name][0]);return;}
+    flight={b,t:0,start:camera.position.clone(),duration:4.1,initialAim:new THREE.Vector3(),arrived:false};
     flightStatus.textContent='Launching for '+name+'...';cancel.hidden=false;ship.visible=true;
     controls.forEach(a=>{if(a.dataset.planet===name)a.setAttribute('aria-current','true');});
     loop.invalidate();
@@ -181,12 +187,12 @@ function init() {
     if(approach.lengthSq()<.01)approach.set(0,.5,1).normalize();
     const destination=world.clone().addScaledVector(approach,Math.max(4.5,f.b.radius*2.6)).add(new THREE.Vector3(0,f.b.radius*.46,0));
     camera.position.copy(f.start).lerp(destination,e);
-    camera.position.y+=Math.sin(Math.PI*e)*Math.min(10,f.start.distanceTo(world)*.08);
+    camera.position.y+=Math.sin(Math.PI*e)*Math.min(26,Math.max(6,f.start.distanceTo(world)*.14));
     aim.copy(f.initialAim).lerp(world,Math.min(1,e*2.5));camera.lookAt(aim);
     forward.copy(aim).sub(camera.position).normalize();right.crossVectors(forward,up).normalize();
     if(right.lengthSq()<.01)right.set(1,0,0);
-    ship.position.copy(camera.position).addScaledVector(forward,3.9).addScaledVector(right,.8);ship.position.y-=.45;
-    ship.lookAt(world);ship.rotateZ(Math.sin(t*Math.PI*2)*.15);
+    ship.position.copy(camera.position).addScaledVector(forward,4.6).addScaledVector(right,.95);ship.position.y-=.9;
+    ship.lookAt(world);ship.rotateZ(Math.sin(t*Math.PI*2)*.19);
     flightStatus.textContent=(t<.3?'Departing':t<.78?'En route to':'Approaching')+' '+f.b.name+' - '+Math.round(t*100)+'%';
     if(t>=1&&!f.arrived){
       f.arrived=true;flightStatus.textContent='Arrived at '+f.b.name;flash.classList.add('landing');

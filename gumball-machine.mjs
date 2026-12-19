@@ -114,13 +114,13 @@ function begin(){
 }
 function frame(dt){
   if(!w||!h)return false;
-  if(!paused&&!reduced.matches||dropping){
+  if(!paused||dropping){
     accumulator+=dt;let n=0;while(accumulator>=1/90&&n<5){step(1/90);accumulator-=1/90;n++;}if(n===5)accumulator=0;
   }
   if(dropping){anim+=dt;if(anim>=.85)showSkill();}
   ctx.clearRect(0,0,w,h);
   for(const b of balls)drawBall(b);
-  return dropping||(!paused&&!reduced.matches);
+  return dropping||!paused;
 }
 if(ctx&&handle&&dispense){
   reload();const loopInner=createFrameLoop(frame);var loop=loopInner;

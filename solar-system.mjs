@@ -11,14 +11,14 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const data = [
   // name, display radius, semi-major axis, Earth years, eccentricity, orbit tilt, axial tilt, rotation days, phase, color
   ['Sun',      7.5, 0,   0,      0,     0,    7.25,  25.4,  0,    0xffa430],
-  ['Mercury',  1.0, 15,  .241,   .2056, 7.00, .03,   58.6,  .35,  0xaaa49f],
+  ['Mercury',  1.2, 15,  .241,   .2056, 7.00, .03,   58.6,  2.8,  0xaaa49f],
   ['Venus',    1.7, 23,  .615,   .0068, 3.39, 177.4, 243,   1.65, 0xe8c486],
-  ['Earth',    1.9, 32,  1,      .0167, 0,    23.44, .997,  3.30, 0x589eda],
-  ['Mars',     1.25,42,  1.881,  .0934, 1.85, 25.19, 1.026, 4.55, 0xcf7955],
-  ['Jupiter',  5.3, 61,  11.86,  .0489, 1.31, 3.13,  .414,  5.35, 0xc7a88b],
-  ['Saturn',   4.5, 83,  29.46,  .0565, 2.49, 26.73, .444,  .85,  0xe7d2a0],
-  ['Uranus',   3.0, 108, 84.01,  .0457, .77,  97.77, .718,  2.35, 0xa1dfe3],
-  ['Neptune',  3.0, 132, 164.8,  .0113, 1.77, 28.32, .671,  3.90, 0x5c83ce],
+  ['Earth',    2.0, 32,  1,      .0167, 0,    23.44, .997,  3.30, 0x589eda],
+  ['Mars',     1.4, 42,  1.881,  .0934, 1.85, 25.19, 1.026, 4.55, 0xcf7955],
+  ['Jupiter',  5.3, 56,  11.86,  .0489, 1.31, 3.13,  .414,  5.35, 0xc7a88b],
+  ['Saturn',   4.5, 73,  29.46,  .0565, 2.49, 26.73, .444,  1.8,  0xe7d2a0],
+  ['Uranus',   3.0, 90, 84.01,  .0457, .77,  97.77, .718,  2.8, 0xa1dfe3],
+  ['Neptune',  3.0, 108, 164.8,  .0113, 1.77, 28.32, .671,  3.90, 0x5c83ce],
 ];
 
 if (container && controls && status) {
@@ -133,6 +133,7 @@ function init() {
   let radius = home.radius, theta = home.theta, phi = home.phi;
   let targetRadius = radius, targetTheta = theta, targetPhi = phi;
   let selected = -1, width = 0, height = 0, quality = 1, poorFrames = 0, contextLost = false;
+  let safeTop = 110, safeBottom = 0, autoHome = true, homeOffset = 0, focusOffset = 0;
   let lastPointer = null;
   const center = new THREE.Vector3(), destination = new THREE.Vector3(), temp = new THREE.Vector3();
   const world = new THREE.Vector3(), cameraSpace = new THREE.Vector3();
@@ -143,7 +144,35 @@ function init() {
     // Bound physical pixels on high-DPI or ultrawide displays.
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(2200000 / (width * height))) * quality;
     renderer.setPixelRatio(dpr); renderer.setSize(width, height, false);
-    camera.aspect = width / height; camera.updateProjectionMatrix();
+    // Fit the initial orbit view between the real heading and control panel,
+    // instead of letting the foreground planets disappear behind the controls.
+    const bounds = container.getBoundingClientRect();
+    const top = document.querySelector('#portfolio-hero header').getBoundingClientRect();
+    const bottom = document.querySelector('.solar-bottom').getBoundingClientRect();
+    safeTop = Math.max(12, top.bottom - bounds.top + 10);
+    safeBottom = Math.min(height - 22, Math.max(safeTop + 220, bottom.top - bounds.top + 24));
+    focusOffset = height / 2 - (safeTop + safeBottom) / 2;
+    camera.setViewOffset(width, height, 0, 0, width, height);
+    const fit = new THREE.Vector3();
+    for (let candidate = 215; candidate <= 700; candidate *= 1.07) {
+      camera.position.set(candidate * Math.sin(home.theta) * Math.cos(home.phi),
+        candidate * Math.cos(home.theta), candidate * Math.sin(home.theta) * Math.sin(home.phi));
+      camera.lookAt(0,0,0); camera.updateMatrixWorld();
+      let minY = Infinity, maxY = -Infinity, fitsWidth = true;
+      for (let i = 0; i < 48; i++) {
+        const angle = i * TAU / 48;
+        // Conservative envelope includes Neptune's orbit and planetary radii.
+        fit.set(116 * Math.cos(angle), 0, 116 * Math.sin(angle)).project(camera);
+        const x = (fit.x+1)*width/2, y = (1-fit.y)*height/2;
+        minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+        if (x < 22 || x > width-22) fitsWidth = false;
+      }
+      home.radius = candidate;
+      homeOffset = (minY + maxY) / 2 - (safeTop + safeBottom - 15) / 2;
+      if (fitsWidth && maxY - minY <= safeBottom - safeTop - 20) break;
+    }
+    camera.setViewOffset(width, height, 0, selected < 0 ? homeOffset : focusOffset, width, height);
+    if (selected < 0 && autoHome) targetRadius = home.radius;
     loop?.invalidate();
   }
   function updateBodies() {
@@ -167,7 +196,7 @@ function init() {
       const projectedRadius = body.radius * height / (2 * Math.tan(camera.fov * Math.PI / 360) * Math.max(1,-cameraSpace.z));
       const labelY = y + projectedRadius + 9;
       const blocked = positioned.some(([px,py]) => Math.abs(px - x) < 65 && Math.abs(py - labelY) < 19);
-      body.label.hidden = cameraSpace.z >= 0 || temp.z > 1 || x < 35 || x > width - 35 || labelY < 110 || labelY > height - 130 || blocked;
+      body.label.hidden = cameraSpace.z >= 0 || temp.z > 1 || x < 35 || x > width - 35 || labelY < safeTop || labelY > safeBottom - 10 || blocked;
       if (!body.label.hidden) {
         body.label.style.transform = `translate(${Math.round(x)}px,${Math.round(labelY)}px) translateX(-50%)`;
         positioned.push([x,labelY]);
@@ -201,14 +230,15 @@ function init() {
   function setFocus(index) {
     selected = index;
     focus.value = String(index);
-    if (index < 0) { targetRadius = home.radius; targetTheta = home.theta; targetPhi = home.phi; caption.textContent = 'All eight planets · sizes and distances not to scale'; }
+    if (index < 0) { autoHome = true; targetRadius = home.radius; targetTheta = home.theta; targetPhi = home.phi; caption.textContent = 'All eight planets · sizes and distances not to scale'; }
     else {
       const b = bodies[index]; targetRadius = Math.max(8, b.radius * (b.name === 'Saturn' ? 7.8 : 5.8));
       caption.textContent = b.period ? `${b.name} · orbital period ${b.period} Earth years` : 'Sun · center of the solar system';
     }
+    if (width && height) camera.setViewOffset(width, height, 0, index < 0 ? homeOffset : focusOffset, width, height);
     loop.invalidate();
   }
-  function zoom(multiplier) { targetRadius = clamp(targetRadius * multiplier, selected < 0 ? 12 : bodies[selected].radius * 2.8, 430); loop.invalidate(); }
+  function zoom(multiplier) { autoHome = false; targetRadius = clamp(targetRadius * multiplier, selected < 0 ? 12 : bodies[selected].radius * 2.8, Math.max(430, home.radius * 1.35)); loop.invalidate(); }
   focus.addEventListener('change', () => setFocus(Number(focus.value)));
   play.addEventListener('click', () => { playing = !playing; updatePlay(); });
   rate.addEventListener('input', () => { speed = Number(rate.value); rateValue.value = `${speed} days/s`; loop.invalidate(); });
@@ -222,6 +252,7 @@ function init() {
   });
   canvas.addEventListener('pointermove', e => {
     if (!lastPointer || lastPointer.id !== e.pointerId) return;
+    autoHome = false;
     targetPhi -= (e.clientX-lastPointer.x)*.006;
     targetTheta = clamp(targetTheta + (e.clientY-lastPointer.y)*.006,.12,Math.PI-.12);
     lastPointer.x=e.clientX; lastPointer.y=e.clientY; loop.invalidate();
@@ -238,10 +269,10 @@ function init() {
     else if (key === '+' || key === '=') zoom(.85);
     else if (key === '-') zoom(1.18);
     else return;
-    e.preventDefault(); loop.invalidate();
+    autoHome = false; e.preventDefault(); loop.invalidate();
   });
   reducedMotion.addEventListener('change', e => { if (e.matches) { playing = false; updatePlay(); } });
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); contextLost = true; status.hidden = false; status.textContent = 'Graphics context interrupted. Waiting for recovery…'; });
   canvas.addEventListener('webglcontextrestored', () => { contextLost = false; status.hidden = true; loop.invalidate(); });
-  updatePlay(); controls.hidden=false; status.hidden=true; setFocus(-1);
+  updatePlay(); controls.hidden=false; status.hidden=true; resize(); setFocus(-1);
 }

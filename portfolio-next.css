@@ -2,7 +2,7 @@
 .portfolio-next { --ink:#202522; --paper:#e9e8df; --muted:#62665d; --line:#b2b4aa; font-family: Georgia, 'Times New Roman', serif; }
 .portfolio-next .mobile-warning{display:none!important}
 .portfolio-next #menu-icon{background:#111b;border:1px solid #ffffff47;border-radius:5px;line-height:1;width:42px;height:42px;font:25px/1 system-ui,sans-serif;color:white}
-.portfolio-next #side-nav { padding-top:76px; }
+.portfolio-next #side-nav { padding-top:76px; overflow-y:auto; overscroll-behavior:contain; }
 #planet-labels{position:absolute;inset:0;z-index:5;pointer-events:none}
 .world-label{position:absolute;top:0;left:0;pointer-events:auto;white-space:nowrap;background:#111d;color:#e9e5d6;border:1px solid #ffffff6a;padding:5px 9px;border-radius:3px;font:600 11px/1.25 system-ui,sans-serif;text-shadow:0 1px 2px black;cursor:pointer}
 .world-label:hover,.world-label:focus-visible{background:#ece4ce;color:#141714;text-shadow:none}

@@ -20,7 +20,7 @@ for (const path of pages) {
     assert.deepEqual([...panel[1].matchAll(/href="#([^"]+)"/g)].map(m => m[1]), sections);
     for (const id of sections) assert.equal(html.split('id="' + id + '"').length, 2);
     assert.match(html, /portfolio-next\.mjs\?v=nav-a11y-2/);
-    assert.match(html, /portfolio-next\.css\?v=nav-a11y-1/);
+    assert.match(html, /portfolio-next\.css\?v=project-a11y-1/);
   });
 }
 

@@ -8,9 +8,11 @@ function close({restoreFocus=false}={}){
   menu.setAttribute('aria-label','Open navigation');
   if(restoreFocus)menu.focus({preventScroll:true});
   nav.inert=true;
+  nav.setAttribute('aria-hidden','true');
 }
 function open(){
   nav.inert=false;
+  nav.removeAttribute('aria-hidden');
   nav.classList.add('open');
   menu.setAttribute('aria-expanded','true');
   menu.setAttribute('aria-label','Close navigation');

@@ -13,12 +13,13 @@ for (const path of pages) {
     const panel = html.match(/<div\b[^>]*id="side-nav"[^>]*>([\s\S]*?)<\/div>/);
     assert.ok(panel);
     assert.match(panel[0], /\binert\b/);
+    assert.match(panel[0], /aria-hidden="true"/);
     assert.match(panel[0], /role="navigation"/);
     assert.match(panel[0], /aria-label="Section navigation"/);
     assert.match(html, /id="menu-icon"[^>]*aria-controls="side-nav"[^>]*aria-expanded="false"/);
     assert.deepEqual([...panel[1].matchAll(/href="#([^"]+)"/g)].map(m => m[1]), sections);
     for (const id of sections) assert.equal(html.split('id="' + id + '"').length, 2);
-    assert.match(html, /portfolio-next\.mjs\?v=nav-a11y-1/);
+    assert.match(html, /portfolio-next\.mjs\?v=nav-a11y-2/);
     assert.match(html, /portfolio-next\.css\?v=nav-a11y-1/);
   });
 }
@@ -43,6 +44,7 @@ function fixture(){
       focus(){ document.activeElement=this; documentEvents.focusin?.({target:this}); },
       setAttribute: (key,value) => attributes.set(key,value),
       getAttribute: key => attributes.get(key),
+      removeAttribute: key => attributes.delete(key),
       hasAttribute: key => attributes.has(key),
       addEventListener: (type,listener) => { events[type]=listener; }
     };
@@ -50,19 +52,19 @@ function fixture(){
     return element;
   }
   const menu = node('menu-icon', {'aria-expanded':'false','aria-label':'Open navigation'});
-  const nav = node('side-nav'); nav.inert=true;
+  const nav = node('side-nav', {'aria-hidden':'true'}); nav.inert=true;
   node('return-flight');
   for(const id of sections)node(id);
   const links = sections.map(id => {const a=node('link-'+id,{href:'#'+id});a.parent=nav;return a;});
   const outside = node('outside');
   vm.runInNewContext(script,{document, IntersectionObserver:class{observe(){}}},{filename:'portfolio-next.mjs'});
   const assertClosed=()=>{
-    assert.equal(nav.classList.contains('open'),false);assert.equal(nav.inert,true);
+    assert.equal(nav.classList.contains('open'),false);assert.equal(nav.inert,true);assert.equal(nav.getAttribute('aria-hidden'),'true');
     assert.equal(menu.getAttribute('aria-expanded'),'false');
     assert.equal(menu.getAttribute('aria-label'),'Open navigation');
   };
   const assertOpen=()=>{
-    assert.equal(nav.classList.contains('open'),true);assert.equal(nav.inert,false);
+    assert.equal(nav.classList.contains('open'),true);assert.equal(nav.inert,false);assert.equal(nav.hasAttribute('aria-hidden'),false);
     assert.equal(menu.getAttribute('aria-expanded'),'true');
     assert.equal(menu.getAttribute('aria-label'),'Close navigation');
   };

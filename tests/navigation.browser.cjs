@@ -14,6 +14,8 @@ const server=http.createServer((req,res)=>{
  const check=(condition,label)=>{assert.ok(condition,label);count++};
  try{
  const page=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'reduce'});
+ const session=await page.context().newCDPSession(page);
+ const nativeNav=async()=>{const {nodes}=await session.send('Accessibility.getFullAXTree');return nodes.some(n=>!n.ignored&&n.role?.value==='navigation'&&n.name?.value==='Section navigation')};
  // Isolate the navigation from unrelated 3D/assets; the actual HTML, styles and
  // navigation module are used. Other app modules and missing images are blocked.
  await page.route('**/*',route=>{
@@ -29,15 +31,18 @@ const server=http.createServer((req,res)=>{
    await page.goto(url);
    const trigger=page.locator('#menu-icon'),nav=page.locator('#side-nav');
    const active=()=>page.evaluate(()=>({id:document.activeElement.id,txt:document.activeElement.innerText,href:document.activeElement.getAttribute('href')}));
-   const closed=async()=>await nav.evaluate(n=>n.inert&&!n.classList.contains('open')) && await trigger.getAttribute('aria-expanded')==='false' && await trigger.getAttribute('aria-label')==='Open navigation';
+   const closed=async()=>await nav.evaluate(n=>n.inert&&n.getAttribute('aria-hidden')==='true'&&!n.classList.contains('open')) && await trigger.getAttribute('aria-expanded')==='false' && await trigger.getAttribute('aria-label')==='Open navigation';
    check(await closed(),'initial closed state');
-   check(!(await page.locator('body').ariaSnapshot()).includes('Section navigation'),'closed menu excluded from accessibility tree');
+   check(await nav.getAttribute('aria-hidden')==='true','closed panel explicitly hidden from AT');
+   check(!(await page.locator('body').ariaSnapshot()).includes('Section navigation'),'closed menu excluded from semantic snapshot');
+   check(!await nativeNav(),'closed menu excluded from native Chrome AX tree');
    await trigger.focus();await page.keyboard.press('Tab');
    check(!(await nav.evaluate(n=>n.contains(document.activeElement))),'closed links skipped');
    await trigger.focus();await page.keyboard.press('Enter');
-   check(await nav.evaluate(n=>!n.inert&&n.classList.contains('open')),'keyboard opens');
+   check(await nav.evaluate(n=>!n.inert&&!n.hasAttribute('aria-hidden')&&n.classList.contains('open')),'keyboard opens');
    check(await trigger.getAttribute('aria-expanded')==='true'&&await trigger.getAttribute('aria-label')==='Close navigation','expanded state');
-   check((await page.locator('body').ariaSnapshot()).includes('Section navigation'),'open menu exposed to accessibility tree');
+   check((await page.locator('body').ariaSnapshot()).includes('Section navigation'),'open menu exposed to semantic snapshot');
+   check(await nativeNav(),'open menu exposed to native Chrome AX tree');
    await page.keyboard.press('Tab');check((await active()).href==='#portfolio-hero','first link');
    await page.keyboard.press('Shift+Tab');check((await active()).id==='menu-icon','Shift+Tab returns to trigger without closing');
    check(await nav.evaluate(n=>!n.inert),'still open on trigger');

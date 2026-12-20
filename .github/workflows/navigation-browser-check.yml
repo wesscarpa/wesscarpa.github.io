@@ -30,10 +30,10 @@ jobs:
         run: npm install --prefix "$RUNNER_TEMP/nav-browser" --no-save --no-audit --no-fund --ignore-scripts playwright@1.62.1
       - name: Verify exact staged source and run browser tests
         run: |
-          test "$(git hash-object index.html)" = 75a0c4807b1da4616f06706ced563521e7e2ca8d
-          test "$(git hash-object portfolio-next.html)" = 4272ebb39e40049707c9b11d5b7c3bb6686832fb
+          test "$(git hash-object index.html)" = aadfde2047b388c7562ecaa87d3030ee51805fb4
+          test "$(git hash-object portfolio-next.html)" = 7fe20ae55bc771f2613867e4e84612fd6c7e4570
           test "$(git hash-object portfolio-next.css)" = 5999e62a2247d20cc8d106a0aec4d1165a59f141
-          test "$(git hash-object portfolio-next.mjs)" = 9a36976dd4f14cecb60131166572157bb8972c2d
+          test "$(git hash-object portfolio-next.mjs)" = 3c32c9840ab705059292b08a34ee1d91afca6a4e
           node --test tests/navigation.test.mjs
           export NODE_PATH="$RUNNER_TEMP/nav-browser/node_modules"
           export CHROME_BIN="$(command -v google-chrome)"

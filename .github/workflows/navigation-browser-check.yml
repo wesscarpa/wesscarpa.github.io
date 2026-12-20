@@ -1,0 +1,41 @@
+name: Staged navigation browser verification
+on:
+  push:
+    branches:
+      - scarpa-nav-browser-check-20261220
+permissions:
+  contents: read
+jobs:
+  keyboard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Check out isolated test branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /index.html
+            /portfolio-next.html
+            /portfolio-next.mjs
+            /portfolio-next.css
+            /styles.css
+            /simulations.css
+            /cinematic-crawl.css
+            /recent-projects.css
+            /tests/navigation.browser.cjs
+            /tests/navigation.test.mjs
+      - name: Install test-only browser driver
+        run: npm install --prefix "$RUNNER_TEMP/nav-browser" --no-save --no-audit --no-fund --ignore-scripts playwright@1.62.1
+      - name: Verify exact staged source and run browser tests
+        run: |
+          test "$(git hash-object index.html)" = 75a0c4807b1da4616f06706ced563521e7e2ca8d
+          test "$(git hash-object portfolio-next.html)" = 4272ebb39e40049707c9b11d5b7c3bb6686832fb
+          test "$(git hash-object portfolio-next.css)" = 5999e62a2247d20cc8d106a0aec4d1165a59f141
+          test "$(git hash-object portfolio-next.mjs)" = 9a36976dd4f14cecb60131166572157bb8972c2d
+          node --test tests/navigation.test.mjs
+          export NODE_PATH="$RUNNER_TEMP/nav-browser/node_modules"
+          export CHROME_BIN="$(command -v google-chrome)"
+          "$CHROME_BIN" --version
+          node tests/navigation.browser.cjs

@@ -18,12 +18,18 @@ for(const page of ['index.html','portfolio-next.html'])test(page+' clean navigat
  assert.match(html,/preview-assets\/portfolio-solar-view\.jpg/);
  for(const m of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(m[1]),'missing destination '+m[1]);
 });
-test('solar GUI turns off large-scale animation when reduced motion is requested',()=>{
+test('flight and orbital motion are enabled by default without the removed toggle',()=>{
  const js=read('solar-flight.mjs');
- assert.match(js,/let animateFlight=!reduced\.matches/);
- assert.match(js,/reduced\.addEventListener/);
- assert.match(js,/if\(!animateFlight\)\{finish/);
- assert.doesNotMatch(js,/flight-motion|\[data-planet\]/);
+ assert.match(js,/playing=true/);
+ assert.match(js,/classList\.add\('flight-animation-enabled'\)/);
+ assert.doesNotMatch(js,/animateFlight|portfolio-flight-motion|prefers-reduced-motion|flight-motion|\[data-planet\]/);
+ assert.match(js,/ORBIT_DAYS_PER_SECOND = 8/);
+ assert.match(js,/SPIN_DAYS_PER_SECOND = 0\.1/);
+ assert.match(js,/if\(playing\)\{days\+=visibleDt\*ORBIT_DAYS_PER_SECOND;spinDays\+=visibleDt\*SPIN_DAYS_PER_SECOND;/);
+ assert.match(js,/b\.mesh\.rotation\.y=\(spinDays\/b\.rotation%1\)\*TAU/);
+ assert.match(js,/hero\.querySelector\('\.hero-project-link'\)\?\.addEventListener\('click'/);
+ assert.match(js,/event\.preventDefault\(\);launch\('Mars'\)/);
+ assert.match(js,/cancel\.addEventListener\('click',abort\)/);
  assert.match(js,/star-map'\)\.hidden=false/);
 });
 test('responsive cards and separate active-only flight controls',()=>{

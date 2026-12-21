@@ -6,6 +6,11 @@ const status = document.getElementById('solar-status');
 const hint = document.getElementById('info-text');
 const play = document.getElementById('solar-pause');
 
+// Keep the orbit display gently moving: Earth completes a year in about 46s.
+// Axial spin is independently slowed for readable planet textures.
+const ORBIT_DAYS_PER_SECOND = 8;
+const SPIN_DAYS_PER_SECOND = 0.1;
+
 // Keep the original artistic scaling and orbital layout. Physical periods are
 // used relative to Earth; sizes and spacing are intentionally not to scale.
 const data = [
@@ -114,7 +119,7 @@ function init() {
   const minRadius=25;
   let maxRadius=275, radius=275, targetRadius=275;
   let theta=.78, targetTheta=theta, phi=1.1, targetPhi=phi;
-  let days=0, playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, width=0,height=0,quality=1,slowFrames=0,lost=false,drag=null,lastRenderTime=null;
+  let days=0, spinDays=0, playing=true, width=0,height=0,quality=1,slowFrames=0,lost=false,drag=null,lastRenderTime=null;
   const targets = {Earth:['crawl','About me'],Mars:['projects','Projects'],Jupiter:['timeline','My journey'],Saturn:['skills','Skills'],Neptune:['contact','Contact']};
   const labelLayer = document.getElementById('planet-labels');
   const flightStatus = document.getElementById('flight-status');
@@ -126,14 +131,10 @@ function init() {
   const world = new THREE.Vector3(), projected = new THREE.Vector3(), aim = new THREE.Vector3();
   const forward = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3(0,1,0), screenUp=new THREE.Vector3();
   const approach=new THREE.Vector3(),destination=new THREE.Vector3(),arc=new THREE.Vector3(),chord=new THREE.Vector3();
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let animateFlight=!reduced.matches;
-  document.body.classList.toggle('flight-animation-enabled',animateFlight);
-  reduced.addEventListener?.('change',e=>{
-    animateFlight=!e.matches;
-    document.body.classList.toggle('flight-animation-enabled',animateFlight);
-    if(e.matches){if(flight)abort();if(playing)toggle();}
-  });
+  // Selecting a planet is an explicit request to fly. Do not silently skip
+  // the animation because of a removed toggle or system motion preference.
+  // The side navigation and manual pause/cancel controls remain alternatives.
+  document.body.classList.add('flight-animation-enabled');
   let flight = null, arrivalTimer = null;
   const ship=new THREE.Group();
   const alloy = new THREE.MeshStandardMaterial({color:0xe4e7ed,metalness:.16,roughness:.35,emissive:0x6a7491,emissiveIntensity:.36});
@@ -182,7 +183,6 @@ function init() {
   function launch(name){
     const b=bodies.find(body=>body.name===name);if(!b||!targets[name])return;
     abort();hideHint();
-    if(!animateFlight){finish(targets[name][0]);return;}
     // Re-align the flight deck if a visitor clicked a partially visible control.
     hero.scrollIntoView({behavior:'instant',block:'start'});
     flight={b,t:0,start:camera.position.clone(),duration:4.35,lastTime:performance.now(),initialAim:new THREE.Vector3(),arrived:false,phase:''};
@@ -193,6 +193,12 @@ function init() {
     const button=document.createElement('button');button.type='button';button.className='world-label';button.textContent=title;button.setAttribute('aria-label',name+' — '+title);button.title=name+' — '+title;button.hidden=true;
     button.addEventListener('click',()=>launch(name));labelLayer.append(button);labels.set(name,button);
   }
+  // The hero's shortcut follows the same animated route as the Mars label.
+  // Keep native navigation for modified clicks or unavailable WebGL.
+  hero.querySelector('.hero-project-link')?.addEventListener('click',event=>{
+    if(lost||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();launch('Mars');
+  });
   cancel.addEventListener('click',abort);
   document.getElementById('star-map').addEventListener('click',()=>{abort();targetRadius=maxRadius;targetTheta=.78;targetPhi=1.1;hideHint();loop.invalidate();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&flight)abort();});
@@ -264,13 +270,14 @@ function init() {
   function frame(dt,now){
     if(lost||!width||!height)return false;
     const rawDt=lastRenderTime===null?dt:(now-lastRenderTime)/1000;lastRenderTime=now;
-    const visibleDt=clamp(rawDt,0,.25);if(playing)days+=visibleDt*3.6525;
+    const visibleDt=clamp(rawDt,0,.25);
+    if(playing){days+=visibleDt*ORBIT_DAYS_PER_SECOND;spinDays+=visibleDt*SPIN_DAYS_PER_SECOND;}
     for(const b of bodies){
       if(b.a){
         const [x,z]=orbitalPosition(b.a,b.eccentricity,b.phase+TAU*days/(365.25*b.period));
         b.position.position.set(x,0,z);
       }
-      b.mesh.rotation.y=(days/b.rotation%1)*TAU;
+      b.mesh.rotation.y=(spinDays/b.rotation%1)*TAU;
     }
     const ease=1-Math.exp(-13*visibleDt);
     radius+=(targetRadius-radius)*ease;

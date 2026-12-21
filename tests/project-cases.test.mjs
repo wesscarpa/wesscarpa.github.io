@@ -27,9 +27,13 @@ test('STEP derived GLB contains actual valid CAD geometry',()=>{
  assert.equal(t,8514);assert.equal(v,9316);assert.equal(j.materials.length,9);
  assert.ok(b.length<350000);
 });
-test('PCB viewer uses local model, accessible fallback and controls',()=>{
- const s=read('project6.html'),m=read('pcb-viewer.mjs');
- assert.doesNotMatch(s,/viewer\.altium\.com|altium-ecad-viewer/);
- for(const a of ['electronics','connector','edge','rotate','plus','minus','reset'])assert.match(s,new RegExp('data-pcb-action="'+a+'"'));
- assert.match(s,/strain-gauge-preview\.webp/);assert.match(m,/strain-gauge\.glb/);assert.match(m,/IntersectionObserver/);assert.match(m,/webglcontextlost/);assert.match(m,/prefers-reduced-motion/);
+test('PCB project opens the official Altium design in 3D and keeps a useful fallback',()=>{
+ const html=read('project6.html');
+ assert.match(html,/personal-viewer\.365\.altium\.com\/client\/index\.html\?feature=embed&amp;source=CAFF3C71-D312-49E6-9FB1-9D3846581099&amp;activeView=3D/);
+ assert.match(html,/title="Interactive Altium 365 strain gauge PCB design"/);
+ assert.match(html,/\ballowfullscreen\b/);
+ assert.match(html,/preview-assets\/strain-gauge-altium\.jpg/);
+ assert.match(html,/Strain%20Gauge\.step/);
+ assert.doesNotMatch(html,/window\.top\.scrollTo|data-pcb-action|pcb-viewer\.mjs/);
+ assert.ok(fs.statSync(path.join(root,'preview-assets','strain-gauge-altium.jpg')).size>10000);
 });

@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="simulations.css">
   <link href="https://fonts.googleapis.com/css2?family=News+Cycle:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="cinematic-crawl.css">
-  <link rel="stylesheet" href="portfolio-next.css?v=nav-a11y-1">
+  <link rel="stylesheet" href="portfolio-next.css?v=nav-a11y-1-elegant-1">
 </head>
 
 <body class="simulation-home portfolio-next">
@@ -38,32 +38,24 @@
 
 
   <section id="portfolio-hero" aria-label="Interactive solar system">
-  <!-- Navigation -->
   <header>
     <nav>
       <h1>Wes Scarpa</h1>
-      <p>Electrical Engineering Student @ Columbia University and Physics Student @ Occidental College</p>
-
-      <ul>
-        <li><a href="#crawl">Choose a planet or scroll to explore</a></li>
-      </ul>
+      <p>Electrical Engineering · Columbia University<span class="hero-divider" aria-hidden="true"> / </span><br class="hero-break">Physics · Occidental College</p>
+      <a class="hero-project-link" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
     </nav>
   </header>
-
   <div id="solar-system"><p id="solar-status" role="status">Loading the solar system…</p></div>
-  <div id="info-text">Drag to rotate, scroll to zoom.<br>Choose a destination to fly there.</div>
-  <button type="button" id="solar-pause" class="simulation-pause" title="Pause the solar system" aria-label="Pause solar system" hidden>Ⅱ</button>
-<div id="planet-labels" aria-label="Planet destinations"></div>
-  <div id="flight-console" aria-label="Flight controls">
-    <div class="flight-heading"><button type="button" id="star-map">Star map</button><button type="button" id="flight-motion" aria-pressed="false" title="Toggle animated flight or instant travel">Animate flights</button><span id="flight-status" role="status">Select a destination</span><button type="button" id="abort-flight" hidden>Cancel flight</button></div>
+  <div id="planet-labels" aria-label="Planet destinations"></div>
+  <div id="solar-tools" aria-label="Solar system controls">
+    <button id="star-map" type="button" aria-label="Reset to solar system overview" title="Reset to solar system overview" hidden>Overview</button>
+    <button type="button" id="solar-pause" class="simulation-pause" title="Pause the solar system" aria-label="Pause solar system" hidden>Ⅱ</button>
+  </div>
+  <p id="info-text">Drag to rotate · scroll to zoom · choose a planet to explore</p>
+  <div id="flight-console" aria-label="Flight in progress">
+    <span id="flight-status" role="status" aria-live="polite"></span>
+    <button type="button" id="abort-flight" hidden>Cancel</button>
     <progress id="flight-progress" max="100" value="0" aria-label="Flight progress" hidden></progress>
-    <div class="destination-links">
-      <a href="#crawl" data-planet="Earth"><span class="planet-swatch earth"></span><span>Earth<small>About me</small></span></a>
-      <a href="#projects" data-planet="Mars"><span class="planet-swatch mars"></span><span>Mars<small>Projects</small></span></a>
-      <a href="#timeline" data-planet="Jupiter"><span class="planet-swatch jupiter"></span><span>Jupiter<small>Journey</small></span></a>
-      <a href="#skills" data-planet="Saturn"><span class="planet-swatch saturn"></span><span>Saturn<small>Skills</small></span></a>
-      <a href="#contact" data-planet="Neptune"><span class="planet-swatch neptune"></span><span>Neptune<small>Contact</small></span></a>
-    </div>
   </div>
   <div id="landing-flash" aria-hidden="true"><p id="arrival-planet"></p><p id="arrival-section"></p></div>
   <a id="return-flight" href="#portfolio-hero" hidden>&#8593; Back to space</a>
@@ -97,27 +89,45 @@
   <script type="module" src="cinematic-crawl.mjs"></script>
 
 <main id="content">
-    <section id="projects" class="field-section">
-      <div class="field-heading"><div><p class="field-kicker">MARS / PROJECTS</p><h2>Selected engineering work.</h2></div><p>From the physics to the hardware, software and test results.</p></div>
-      <article class="featured-project">
-        <a class="artifact architecture" href="project-blockscope.html"><img loading="lazy" src="preview-assets/blockscope-architecture.webp" alt="BlockScope team system architecture diagram"></a>
-        <div><p class="field-kicker">Embedded sensing &middot; Fall 2026</p><h3><a href="project-blockscope.html">BlockScope</a></h3><p>Raspberry Pi 5 multimodal monitoring, local inference and a dashboard for reviewing events. Built with a three-person team; I led hardware development.</p><a class="case-link" href="project-blockscope.html">Explore the completed prototype &rarr;</a><br><a class="case-link" href="project-blockscope.html#blockscope-demo">Watch the demonstration &rarr;</a></div>
+    <section id="projects" class="field-section projects-next">
+      <div class="field-heading project-heading"><div><h2>Selected projects</h2></div><p>Embedded systems, electronics, physics and research.</p></div>
+      <article class="work-feature">
+        <a class="work-media blockscope-media" href="project-blockscope.html" aria-label="Open BlockScope project"><img loading="lazy" src="preview-assets/blockscope-demo-cover.jpg" alt="BlockScope team operating Raspberry Pi sensor nodes at the workbench during the project demonstration"></a>
+        <div class="work-feature-copy">
+          <p class="work-meta">Embedded systems · Fall 2026</p>
+          <h3><a href="project-blockscope.html">BlockScope</a></h3>
+          <p>A Raspberry Pi 5 monitoring node that combines environmental and acoustic sensing, local machine learning, and an event-review dashboard. I led hardware development on our three-person team.</p>
+          <div class="work-actions"><a class="work-primary" href="project-blockscope.html">View project <span aria-hidden="true">↗</span></a><a href="project-blockscope.html#blockscope-demo">Watch demo <span aria-hidden="true">↗</span></a></div>
+        </div>
       </article>
-      <div class="field-grid">
-        <article><a class="artifact" href="project5.html"><img loading="lazy" src="project_files/gerber.png" alt="Muon measurement system PCB artwork"></a><p class="field-kicker">Instrumentation</p><h3><a href="project5.html">Muon tomography</a></h3><p>Electronic measurement systems for locating muon hits.</p><a class="case-link" href="project5.html">Research &amp; design &rarr;</a></article>
-        <article><a class="artifact paper" href="project4.html"><img loading="lazy" src="project_files/Facility%20Charge_page-0001.jpg" alt="Facility demand data and charge analysis"></a><p class="field-kicker">Energy systems</p><h3><a href="project4.html">Smart battery algorithms</a></h3><p>Simulated dispatch and optimization of campus battery peak shaving.</p><a class="case-link" href="project4.html">Data &amp; results &rarr;</a></article>
-        <article><a class="artifact" href="project2.html"><img loading="lazy" src="project_files/proj2.jpg" alt="Physical star compass prototype on a breadboard"></a><p class="field-kicker">Embedded controls</p><h3><a href="project2.html">Star compass</a></h3><p>Tilt-compensated compass using calibrated sensors.</p><a class="case-link" href="project2.html">Hardware &amp; code &rarr;</a></article>
-        <article><a class="artifact" href="project1.html"><img loading="lazy" src="project_files/windtunnelproject_photo.png" alt="Wind tunnel simulation vector flow plot"></a><p class="field-kicker">Computational physics</p><h3><a href="project1.html">Wind tunnel simulation</a></h3><p>Visualizing fluid behavior and numerical modeling.</p><a class="case-link" href="project1.html">Simulation &rarr;</a></article>
+      <div class="work-grid">
+        <article><a class="work-card" href="project6.html">
+          <div class="work-media pcb-art"><img loading="lazy" src="preview-assets/strain-gauge-altium.jpg" alt="Actual Altium 3D rendering of the strain gauge PCB, showing components, traces, and silkscreen"></div>
+          <div class="work-copy"><p class="work-meta">PCB design · Formula Racing</p><h3>Strain gauge PCB <span aria-hidden="true">↗</span></h3><p>24-bit bridge acquisition for measuring suspension strain. Design validation pending.</p></div></a></article>
+        <article><a class="work-card" href="project5.html">
+          <div class="work-media pcb-gerber"><img loading="lazy" src="project_files/gerber.png" alt="Original muon measurement circuit PCB layout"></div>
+          <div class="work-copy"><p class="work-meta">Experimental physics</p><h3>Muon tomography <span aria-hidden="true">↗</span></h3><p>Precision timing electronics for locating cosmic-ray muon hits in mineral exploration.</p></div></a></article>
+        <article><a class="work-card" href="project4.html">
+          <div class="work-media chart-art"><img loading="lazy" src="project_files/Facility%20Charge_page-0001.jpg" alt="Original campus battery demand and peak-shaving data plot"></div>
+          <div class="work-copy"><p class="work-meta">Energy systems</p><h3>Smart battery algorithms <span aria-hidden="true">↗</span></h3><p>Optimization and simulated peak-shaving dispatch for a campus battery.</p></div></a></article>
+        <article><a class="work-card" href="project2.html">
+          <div class="work-media compass-art"><img loading="lazy" src="project_files/proj2.jpg" alt="Working star compass prototype with LCD display and breadboard sensors"></div>
+          <div class="work-copy"><p class="work-meta">Embedded controls</p><h3>Star compass <span aria-hidden="true">↗</span></h3><p>A tilt-compensated celestial compass built with calibrated sensors and a microcontroller.</p></div></a></article>
+        <article><a class="work-card" href="project1.html">
+          <div class="work-media flow-art"><img loading="lazy" src="project_files/windtunnelproject_photo.png" alt="Computed flow field and recirculation around a circular obstruction"></div>
+          <div class="work-copy"><p class="work-meta">Computational physics</p><h3>Wind tunnel simulation <span aria-hidden="true">↗</span></h3><p>Numerical modeling and visualization of fluid flow around an obstacle.</p></div></a></article>
+        <article><a class="work-card" href="project3.html">
+          <div class="work-media solar-art"><img loading="lazy" src="preview-assets/portfolio-solar-view.jpg" alt="Interactive textured planetary orbital simulation from this portfolio"></div>
+          <div class="work-copy"><p class="work-meta">Interactive simulation</p><h3>This portfolio <span aria-hidden="true">↗</span></h3><p>A space-themed web interface with orbital mechanics and interactive physics.</p></div></a></article>
       </div>
-      <div class="field-more"><a href="project6.html"><strong>Strain Gauge PCB</strong><span>Analog electronics &amp; PCB design; validation pending &rarr;</span></a><a href="project3.html"><strong>This portfolio</strong><span>Interactive physics &amp; web development &rarr;</span></a></div>
     </section>
 <section id="timeline" class="field-section journey">
-  <div class="field-heading"><div><p class="field-kicker">JUPITER / EXPERIENCE</p><h2>My journey.</h2></div><p>Physics at Occidental College. Electrical Engineering at Columbia University. Both degrees expected end of 2028.</p></div>
+  <div class="field-heading"><div><h2>Experience</h2></div><p>Physics at Occidental College. Electrical Engineering at Columbia University. Both degrees expected end of 2028.</p></div>
   <div class="experience-row"><img loading="lazy" src="timeline/physics_main_1440x800.jpg" alt="Occidental physics classroom"><div><p class="field-kicker">Aug 2025 &ndash; present</p><h3>Physics AMP Tutor</h3><p>Occidental College. Weekly problem-solving sessions, worksheets and exam preparation for introductory mechanics and modern physics.</p></div></div>
   <div class="experience-row"><img loading="lazy" src="timeline/La-Kretz4360ppl_p.jpg" alt="LA Cleantech Incubator"><div><p class="field-kicker">May &ndash; Aug 2025</p><h3>Unlocking Innovation Intern</h3><p>LACI. Supported cleantech startup pilots through research, data analysis and program evaluation.</p></div></div>
   <div class="experience-row"><img loading="lazy" src="timeline/oxy_its_1440x800.jpg" alt="Occidental campus technology"><div><p class="field-kicker">Aug 2025 &ndash; present</p><h3>ITS Technician</h3><p>Occidental College. Technical troubleshooting, campus technology and classroom support.</p></div></div>
 </section><section id="skills" class="field-section">
-  <div class="field-heading"><div><p class="field-kicker">SATURN / SKILLS</p><h2>Skill vending machine.</h2></div><p>Tap a gumball to pick a skill, or turn the handle for a random one.</p></div>
+  <div class="field-heading"><div><h2>Skills</h2></div><p>Tap a gumball to pick a skill, or turn the handle for a random one.</p></div>
   <div class="vending-layout">
     <div class="gumball-machine" aria-label="Interactive skill gumball machine">
       <div class="machine-cap"></div>
@@ -140,10 +150,10 @@
       </ul></details>
     </div>
   </div>
-</section><section id="contact" class="field-section contact-next"><p class="field-kicker">NEPTUNE / CONTACT</p><h2>Let's build something.</h2><p>I'm interested in embedded systems, physics and engineering research.</p><div class="contact-links"><a href="mailto:scarpa@oxy.edu">Email &rarr;</a><a href="https://www.linkedin.com/in/wes-scarpa">LinkedIn &rarr;</a><a href="https://github.com/wesscarpa">GitHub &rarr;</a></div></section>
+</section><section id="contact" class="field-section contact-next"><h2>Let's build something.</h2><p>I'm interested in embedded systems, physics and engineering research.</p><div class="contact-links"><a href="mailto:scarpa@oxy.edu">Email &rarr;</a><a href="https://www.linkedin.com/in/wes-scarpa">LinkedIn &rarr;</a><a href="https://github.com/wesscarpa">GitHub &rarr;</a></div></section>
 <footer>Wes Scarpa &middot; Independent portfolio</footer>
 </main>
-<script type="module" src="solar-flight.mjs?v=flight-deck-6"></script>
+<script type="module" src="solar-flight.mjs?v=elegant-1"></script>
 <script type="module" src="gumball-machine.mjs?v=flight-deck-6"></script>
 <script type="module" src="portfolio-next.mjs?v=nav-a11y-2"></script>
 </body></html>

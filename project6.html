@@ -6,14 +6,10 @@
 <title>Strain gauge PCB | Wes Scarpa</title>
 <meta name="description" content="A compact data-acquisition board designed to digitize the strain in an electric race car's suspension and ultimately estimate dynamic vertical tire force.">
 <link rel="stylesheet" href="project-cases.css?v=case-1">
-<script type="importmap">{"imports":{"three":"./libs/three/three.js-master/three.js-master/build/three.module.min.js"}}</script>
 <style>
 #pcb-viewer{scroll-margin-top:20px}
 .altium-frame{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
 .altium-frame iframe{display:block;width:100%;height:clamp(420px,62vw,720px);border:none}
-.pcb-fallback{margin-top:18px;border:1px solid var(--line);border-radius:8px;padding:0 14px;background:var(--panel)}
-.pcb-fallback summary{cursor:pointer;padding:12px 0;font-size:14px;font-weight:600;color:var(--ink)}
-.pcb-fallback[open]>.case-artifact{margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -25,14 +21,11 @@
 <section class="case-artifact" id="pcb-viewer" aria-label="Interactive PCB design">
 <figure class="case-artifact">
 <div class="altium-frame">
-<iframe src="https://personal-viewer.365.altium.com/client/index.html?feature=embed&amp;source=CAFF3C71-D312-49E6-9FB1-9D3846581099&amp;activeView=PCB" title="Interactive Altium 365 strain gauge PCB design" width="1280" height="720" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+<iframe src="https://personal-viewer.365.altium.com/client/index.html?feature=embed&amp;source=CAFF3C71-D312-49E6-9FB1-9D3846581099&amp;activeView=3D" title="Interactive Altium 365 strain gauge PCB design" width="1280" height="720" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
 </div>
-<figcaption>Explore the original design in Altium 365. Select <strong>3D</strong> to rotate the assembled board, or use PCB, SCH and BOM to inspect the layout, schematic and components. <a href="https://personal-viewer.365.altium.com/client/index.html?feature=embed&amp;source=CAFF3C71-D312-49E6-9FB1-9D3846581099&amp;activeView=PCB" target="_blank" rel="noopener noreferrer">Open viewer in a new tab ↗</a></figcaption>
+<figcaption>Rotate the actual board in Altium 365, including the components, traces and silkscreen. Use PCB, SCH or BOM to inspect the layout, schematic and parts. <a href="https://personal-viewer.365.altium.com/client/index.html?feature=embed&amp;source=CAFF3C71-D312-49E6-9FB1-9D3846581099&amp;activeView=3D" target="_blank" rel="noopener noreferrer">Open viewer in a new tab ↗</a></figcaption>
 </figure>
-<details class="pcb-fallback">
-<summary>Alternative 3D mechanical model (STEP)</summary>
-<figure class="case-artifact"><div id="pcb-stage" class="pcb-stage" data-state="waiting"><img src="project-assets/strain-gauge-preview.webp" alt="CAD-derived image of the original strain gauge PCB assembly"><p id="pcb-status" class="pcb-status" role="status">Open the mechanical model to load the original CAD assembly…</p></div><div class="pcb-controls" aria-label="3D PCB controls"><button data-pcb-action="electronics" disabled>Electronics side</button><button data-pcb-action="connector" disabled>Connector side</button><button data-pcb-action="edge" disabled>Edge view</button><button data-pcb-action="rotate" aria-pressed="false" disabled>Auto rotate</button><button data-pcb-action="plus" aria-label="Zoom in" disabled>+</button><button data-pcb-action="minus" aria-label="Zoom out" disabled>−</button><button data-pcb-action="reset" disabled>Reset view</button><span class="pcb-help">Drag to orbit · scroll to zoom · right-drag to pan</span></div><figcaption>The exported STEP assembly, converted to a web-ready mesh. Mechanical geometry and CAD colors are retained; copper traces and silkscreen not included in the STEP are not simulated. <a href="project_files/Strain%20Gauge.step" download>Original STEP ↗</a></figcaption><noscript><p>Enable JavaScript for the 3D viewer, or download the STEP file.</p></noscript></figure>
-</details>
+<p class="pcb-reference" style="font-size:13px;color:var(--muted);margin:10px 0 0">If the viewer is unavailable, <a href="preview-assets/strain-gauge-altium.jpg" target="_blank" rel="noopener noreferrer">view the detailed Altium board image</a> or download the original STEP assembly above.</p>
 </section>
 </header>
 <dl class="case-facts"><div><dt>Converter</dt><dd>ADS1220<small>24-bit ADC with integrated PGA</small></dd></div><div><dt>Bridge</dt><dd>4 × 350 Ω<small>Full Wheatstone bridge</small></dd></div><div><dt>Interface</dt><dd>SPI<small>Local digitization to STM32 sensor hub</small></dd></div></dl>
@@ -49,6 +42,5 @@
 </main>
 <footer class="case-footer">© 2026 Wes Scarpa</footer>
 <script type="module" src="project-cases.mjs?v=case-1"></script>
-<script type="module" src="pcb-viewer.mjs?v=case-1"></script>
 </body></html>
 

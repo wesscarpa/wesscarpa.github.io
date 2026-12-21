@@ -112,9 +112,9 @@ function init() {
   // Start close to the Sun and zoom through the orbital system, as in the
   // original portfolio. Normal page scrolling resumes at the outer boundary.
   const minRadius=25;
-  let maxRadius=275, radius=30, targetRadius=30;
-  let theta=Math.PI/2.15, targetTheta=theta, phi=0, targetPhi=0;
-  let days=0, playing=true, width=0,height=0,quality=1,slowFrames=0,lost=false,drag=null,lastRenderTime=null;
+  let maxRadius=275, radius=275, targetRadius=275;
+  let theta=.78, targetTheta=theta, phi=1.1, targetPhi=phi;
+  let days=0, playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, width=0,height=0,quality=1,slowFrames=0,lost=false,drag=null,lastRenderTime=null;
   const targets = {Earth:['crawl','About me'],Mars:['projects','Projects'],Jupiter:['timeline','My journey'],Saturn:['skills','Skills'],Neptune:['contact','Contact']};
   const labelLayer = document.getElementById('planet-labels');
   const flightStatus = document.getElementById('flight-status');
@@ -122,18 +122,18 @@ function init() {
   const flash = document.getElementById('landing-flash');
   const hero=document.getElementById('portfolio-hero'),progress=document.getElementById('flight-progress');
   const arrivalPlanet=document.getElementById('arrival-planet'),arrivalSection=document.getElementById('arrival-section');
-  const controls = [...document.querySelectorAll('[data-planet]')];
   const labels = new Map();
   const world = new THREE.Vector3(), projected = new THREE.Vector3(), aim = new THREE.Vector3();
   const forward = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3(0,1,0), screenUp=new THREE.Vector3();
   const approach=new THREE.Vector3(),destination=new THREE.Vector3(),arc=new THREE.Vector3(),chord=new THREE.Vector3();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const motionButton=document.getElementById('flight-motion');
   let animateFlight=!reduced.matches;
-  try{if(sessionStorage.getItem('portfolio-flight-motion')!==null)animateFlight=sessionStorage.getItem('portfolio-flight-motion')==='1';}catch{}
-  function syncFlightPreference(){motionButton.textContent=animateFlight?'Flight animation: ON':'Flight animation: OFF';motionButton.setAttribute('aria-pressed',String(animateFlight));document.body.classList.toggle('flight-animation-enabled',animateFlight);}
-  motionButton.addEventListener('click',()=>{animateFlight=!animateFlight;try{sessionStorage.setItem('portfolio-flight-motion',animateFlight?'1':'0');}catch{}syncFlightPreference();});
-  syncFlightPreference();
+  document.body.classList.toggle('flight-animation-enabled',animateFlight);
+  reduced.addEventListener?.('change',e=>{
+    animateFlight=!e.matches;
+    document.body.classList.toggle('flight-animation-enabled',animateFlight);
+    if(e.matches){if(flight)abort();if(playing)toggle();}
+  });
   let flight = null, arrivalTimer = null;
   const ship=new THREE.Group();
   const alloy = new THREE.MeshStandardMaterial({color:0xe4e7ed,metalness:.16,roughness:.35,emissive:0x6a7491,emissiveIntensity:.36});
@@ -166,8 +166,8 @@ function init() {
   }
   ship.scale.setScalar(.6);ship.visible=false;scene.add(ship);
   function finish(id){
-    flight=null;ship.visible=false;cancel.hidden=true;progress.hidden=true;hero.classList.remove('flight-active');controls.forEach(a=>a.removeAttribute('aria-current'));
-    flash.classList.remove('landing');flightStatus.textContent='Select a destination';
+    flight=null;ship.visible=false;cancel.hidden=true;progress.hidden=true;hero.classList.remove('flight-active');
+    flash.classList.remove('landing');flightStatus.textContent='';
     const destination=document.getElementById(id);if(!destination)return;
     history.replaceState(null,'','#'+id);
     destination.scrollIntoView({behavior:'instant',block:'start'});
@@ -176,8 +176,8 @@ function init() {
   }
   function abort(){
     if(arrivalTimer){clearTimeout(arrivalTimer);arrivalTimer=null;}
-    flight=null;ship.visible=false;cancel.hidden=true;progress.hidden=true;hero.classList.remove('flight-active');flash.classList.remove('landing');flightStatus.textContent='Select a destination';
-    controls.forEach(a=>a.removeAttribute('aria-current'));loop.invalidate();
+    flight=null;ship.visible=false;cancel.hidden=true;progress.hidden=true;hero.classList.remove('flight-active');flash.classList.remove('landing');flightStatus.textContent='';
+    loop.invalidate();
   }
   function launch(name){
     const b=bodies.find(body=>body.name===name);if(!b||!targets[name])return;
@@ -187,14 +187,12 @@ function init() {
     hero.scrollIntoView({behavior:'instant',block:'start'});
     flight={b,t:0,start:camera.position.clone(),duration:4.35,lastTime:performance.now(),initialAim:new THREE.Vector3(),arrived:false,phase:''};
     flightStatus.textContent='Launching for '+name+'...';cancel.hidden=false;ship.visible=true;progress.hidden=false;progress.value=0;hero.classList.add('flight-active');
-    controls.forEach(a=>{if(a.dataset.planet===name)a.setAttribute('aria-current','true');});
     loop.invalidate();
   }
   for(const [name,[id,title]] of Object.entries(targets)){
-    const button=document.createElement('button');button.type='button';button.className='world-label';button.textContent=name+' / '+title;button.hidden=true;
+    const button=document.createElement('button');button.type='button';button.className='world-label';button.textContent=title;button.setAttribute('aria-label',name+' — '+title);button.title=name+' — '+title;button.hidden=true;
     button.addEventListener('click',()=>launch(name));labelLayer.append(button);labels.set(name,button);
   }
-  for(const link of controls)link.addEventListener('click',e=>{e.preventDefault();launch(link.dataset.planet);});
   cancel.addEventListener('click',abort);
   document.getElementById('star-map').addEventListener('click',()=>{abort();targetRadius=maxRadius;targetTheta=.78;targetPhi=1.1;hideHint();loop.invalidate();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&flight)abort();});
@@ -247,7 +245,7 @@ function init() {
       b.position.getWorldPosition(world);projected.copy(world).project(camera);
       let x=(projected.x+1)*width/2,y=(1-projected.y)*height/2;
       const onScreen=projected.z>=-1&&projected.z<=1&&x>76&&x<width-76&&y>height*.23&&y<height*.76;
-      const collision=used.some(p=>Math.abs(p.x-x)<124&&Math.abs(p.y-y)<29);
+      const collision=used.some(p=>Math.abs(p.x-x)<100&&Math.abs(p.y-y)<29);
       label.hidden=!onScreen||collision;
       if(!label.hidden){label.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-135%)';used.push({x,y});}
     }
@@ -331,7 +329,7 @@ function init() {
       case 'ArrowDown':targetTheta=clamp(targetTheta+.12,.1,Math.PI-.1);break;
       case '+':case '=':zoom(-90);break;
       case '-':zoom(90);break;
-      case 'Home':targetRadius=30;targetTheta=Math.PI/2.15;targetPhi=0;break;
+      case 'Home':targetRadius=maxRadius;targetTheta=.78;targetPhi=1.1;break;
       case ' ':toggle();break;
       default:return;
     }
@@ -339,5 +337,6 @@ function init() {
   });
   canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();lost=true;status.hidden=false;status.textContent='Graphics temporarily interrupted…';});
   canvas.addEventListener('webglcontextrestored',()=>{lost=false;status.hidden=true;loop.invalidate();});
-  status.hidden=true;play.hidden=false;
+  status.hidden=true;play.hidden=false;document.getElementById('star-map').hidden=false;
+  play.textContent=playing?'Ⅱ':'▶';play.setAttribute('aria-label',playing?'Pause solar system':'Play solar system');play.title=playing?'Pause the solar system':'Play the solar system';
 }

@@ -243,7 +243,7 @@
 .work-card h3 span{flex:none;font-size:.94em;color:var(--accent);font-weight:400}
 .portfolio-next .work-card p:not(.work-meta){font:400 .95rem/1.55 system-ui,sans-serif;color:var(--muted);margin:0}
 .work-media.pcb-art{background:#c7c7c7}
-.work-media.pcb-art img{object-fit:contain;transform:scale(1.04)}
+.work-media.pcb-art img{object-fit:cover;object-position:50% 43%}
 .work-media.pcb-gerber{background:#07090a}
 .work-media.pcb-gerber img{object-fit:contain;padding:7px;box-sizing:border-box}
 .work-media.chart-art{background:#fbfbfa}

@@ -14,7 +14,7 @@ for(const page of ['index.html','portfolio-next.html'])test(page+' clean navigat
  for(const link of links)assert.match(html,new RegExp('href="'+link+'"'));
  assert.match(html,/project-blockscope\.html#blockscope-demo/);
  assert.match(html,/preview-assets\/blockscope-demo-cover\.jpg/);
- assert.match(html,/preview-assets\/strain-gauge-altium\.jpg/);
+ assert.match(html,/preview-assets\/strain-gauge-altium-angle\.jpg/);
  assert.match(html,/preview-assets\/portfolio-solar-view\.jpg/);
  for(const m of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(m[1]),'missing destination '+m[1]);
 });

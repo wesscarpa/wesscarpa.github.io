@@ -18,6 +18,11 @@ for(const page of ['index.html','portfolio-next.html'])test(page+' clean navigat
  assert.match(html,/preview-assets\/portfolio-solar-view\.jpg/);
  for(const m of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(m[1]),'missing destination '+m[1]);
 });
+for(const page of ['index.html','portfolio-next.html'])test(page+' avoids the unused Font Awesome dependency',()=>{
+ const html=read(page);
+ assert.doesNotMatch(html,/font-awesome|cdnjs\.cloudflare\.com\/ajax\/libs\/font-awesome/i);
+ assert.doesNotMatch(html,/class="[^"]*\bfa(?:s|r|b)?\b/);
+});
 test('flight and orbital motion are enabled by default without the removed toggle',()=>{
  const js=read('solar-flight.mjs');
  assert.match(js,/playing=true/);

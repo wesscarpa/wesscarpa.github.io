@@ -1,195 +1,731 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wes Scarpa | Engineering and Physics Portfolio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Link to the CSS file -->
+    <link rel="stylesheet" href="recent-projects.css" />
+    <link rel="stylesheet" href="simulations.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=News+Cycle:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="cinematic-crawl.css" />
+    <link rel="stylesheet" href="portfolio-next.css?v=nav-a11y-1-elegant-3" />
+  </head>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wes Scarpa | Engineering and Physics Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css"> <!-- Link to the CSS file -->
-  <link rel="stylesheet" href="recent-projects.css">
-  <link rel="stylesheet" href="simulations.css">
-  <link href="https://fonts.googleapis.com/css2?family=News+Cycle:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="cinematic-crawl.css">
-  <link rel="stylesheet" href="portfolio-next.css?v=nav-a11y-1-elegant-3">
-</head>
+  <body class="simulation-home portfolio-next">
+    <!-- Navigation Icon (Hamburger) -->
+    <button
+      id="menu-icon"
+      type="button"
+      aria-label="Open navigation"
+      aria-controls="side-nav"
+      aria-expanded="false"
+    >
+      &#9776;
+    </button>
 
-<body class="simulation-home portfolio-next">
+    <!-- Slide-Out Navigation Menu -->
+    <div
+      id="side-nav"
+      role="navigation"
+      aria-label="Section navigation"
+      aria-hidden="true"
+      inert
+    >
+      <ul>
+        <li><a href="#portfolio-hero">Home</a></li>
+        <li><a href="#crawl">About Me</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#timeline">My Journey</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
 
-  
-  <!-- Navigation Icon (Hamburger) -->
-  <button id="menu-icon" type="button" aria-label="Open navigation" aria-controls="side-nav" aria-expanded="false">&#9776;</button>
+    <section id="portfolio-hero" aria-label="Interactive solar system">
+      <header>
+        <nav>
+          <h1>Wes Scarpa</h1>
+          <p>
+            Electrical Engineering · Columbia University<span
+              class="hero-divider"
+              aria-hidden="true"
+            >
+              / </span
+            ><br class="hero-break" />Physics · Occidental College
+          </p>
+          <a class="hero-project-link" href="#projects"
+            >Explore projects <span aria-hidden="true">↓</span></a
+          >
+        </nav>
+      </header>
+      <div id="solar-system">
+        <p id="solar-status" role="status">Loading the solar system…</p>
+      </div>
+      <div id="planet-labels" aria-label="Planet destinations"></div>
+      <div id="solar-tools" aria-label="Solar system controls">
+        <button
+          id="star-map"
+          type="button"
+          aria-label="Reset to solar system overview"
+          title="Reset to solar system overview"
+          hidden
+        >
+          Overview
+        </button>
+        <button
+          type="button"
+          id="solar-pause"
+          class="simulation-pause"
+          title="Pause the solar system"
+          aria-label="Pause solar system"
+          hidden
+        >
+          Ⅱ
+        </button>
+      </div>
+      <p id="info-text">
+        Drag to rotate · scroll to zoom · choose a planet to fly there
+      </p>
+      <div id="flight-console" aria-label="Flight in progress">
+        <span id="flight-status" role="status" aria-live="polite"></span>
+        <button type="button" id="abort-flight" hidden>Cancel</button>
+        <progress
+          id="flight-progress"
+          max="100"
+          value="0"
+          aria-label="Flight progress"
+          hidden
+        ></progress>
+      </div>
+      <div id="landing-flash" aria-hidden="true">
+        <p id="arrival-planet"></p>
+        <p id="arrival-section"></p>
+      </div>
+      <a id="return-flight" href="#portfolio-hero" hidden
+        >&#8593; Back to space</a
+      >
+    </section>
 
-  
- 
-
-  <!-- Slide-Out Navigation Menu -->
-  <div id="side-nav" role="navigation" aria-label="Section navigation" aria-hidden="true" inert>
-    <ul>
-      <li><a href="#portfolio-hero">Home</a></li>
-      <li><a href="#crawl">About Me</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#timeline">My Journey</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-
-
-  <section id="portfolio-hero" aria-label="Interactive solar system">
-  <header>
-    <nav>
-      <h1>Wes Scarpa</h1>
-      <p>Electrical Engineering · Columbia University<span class="hero-divider" aria-hidden="true"> / </span><br class="hero-break">Physics · Occidental College</p>
-      <a class="hero-project-link" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
-    </nav>
-  </header>
-  <div id="solar-system"><p id="solar-status" role="status">Loading the solar system…</p></div>
-  <div id="planet-labels" aria-label="Planet destinations"></div>
-  <div id="solar-tools" aria-label="Solar system controls">
-    <button id="star-map" type="button" aria-label="Reset to solar system overview" title="Reset to solar system overview" hidden>Overview</button>
-    <button type="button" id="solar-pause" class="simulation-pause" title="Pause the solar system" aria-label="Pause solar system" hidden>Ⅱ</button>
-  </div>
-  <p id="info-text">Drag to rotate · scroll to zoom · choose a planet to fly there</p>
-  <div id="flight-console" aria-label="Flight in progress">
-    <span id="flight-status" role="status" aria-live="polite"></span>
-    <button type="button" id="abort-flight" hidden>Cancel</button>
-    <progress id="flight-progress" max="100" value="0" aria-label="Flight progress" hidden></progress>
-  </div>
-  <div id="landing-flash" aria-hidden="true"><p id="arrival-planet"></p><p id="arrival-section"></p></div>
-  <a id="return-flight" href="#portfolio-hero" hidden>&#8593; Back to space</a>
-  </section>
-
-
-
-  <section id="crawl" aria-label="About me — cinematic introduction" data-soundtrack="">
-    <div id="stage">
-      <p id="crawl-prelude" aria-hidden="true">About Me.</p>
-      <div id="crawl-name" aria-hidden="true">WES<br>SCARPA</div>
-      <div id="plane">
-        <div id="titlecontent">
-          <h1>ABOUT ME</h1>
-          <h2>WELCOME TO MY PORTFOLIO</h2>
-          <p>My name is Wes Scarpa and I am an Electrical Engineering Student at Columbia University and Physics Student at Occidental College.</p>
-          <p>I love design and use engineering as a creative tool to improve mine and other people's lives. Studying at both a Liberal Arts College and an Engineering University has influenced me to approach engineering from an impact-focused perspective.</p>
-          <p>I am specifically interested in embedded systems, controls, simulation, and robotics. My physics background means I think about things from first principles and build from the ground up.</p>
-          <p>This portfolio is mostly for fun and also to showcase my projects, skills, and experiences in the fields of engineering, physics, and computer science.</p>
+    <section
+      id="crawl"
+      aria-label="About me — cinematic introduction"
+      data-soundtrack=""
+    >
+      <div id="stage">
+        <p id="crawl-prelude" aria-hidden="true">About Me.</p>
+        <div id="crawl-name" aria-hidden="true">WES<br />SCARPA</div>
+        <div id="plane">
+          <div id="titlecontent">
+            <h1>ABOUT ME</h1>
+            <h2>WELCOME TO MY PORTFOLIO</h2>
+            <p>
+              My name is Wes Scarpa and I am an Electrical Engineering Student
+              at Columbia University and Physics Student at Occidental College.
+            </p>
+            <p>
+              I love design and use engineering as a creative tool to improve
+              mine and other people's lives. Studying at both a Liberal Arts
+              College and an Engineering University has influenced me to
+              approach engineering from an impact-focused perspective.
+            </p>
+            <p>
+              I am specifically interested in embedded systems, controls,
+              simulation, and robotics. My physics background means I think
+              about things from first principles and build from the ground up.
+            </p>
+            <p>
+              This portfolio is mostly for fun and also to showcase my projects,
+              skills, and experiences in the fields of engineering, physics, and
+              computer science.
+            </p>
+          </div>
         </div>
-      </div>
-      <div class="crawl-navigation">
-        <button id="crawl-sound-toggle" type="button" hidden>Enable soundtrack</button>
-        <button id="crawl-readable" type="button" aria-pressed="false">Read as text</button>
-        <a href="#projects">Skip to projects ↓</a>
-      </div>
-      <audio id="crawl-soundtrack" preload="none"></audio>
-    </div>
-  </section>
-
-  <script type="module" src="cinematic-crawl.mjs"></script>
-
-<main id="content">
-    <section id="projects" class="field-section projects-next">
-      <div class="field-heading project-heading"><div><h2>Selected projects</h2></div><p>Embedded systems, electronics, physics and research.</p></div>
-      <article class="work-feature">
-        <a class="work-media blockscope-media" href="project-blockscope.html" aria-label="Open BlockScope project"><img loading="lazy" src="preview-assets/blockscope-demo-cover.jpg" alt="BlockScope team operating Raspberry Pi sensor nodes at the workbench during the project demonstration"></a>
-        <div class="work-feature-copy">
-          <p class="work-meta">Embedded systems · Fall 2026</p>
-          <h3><a href="project-blockscope.html">BlockScope</a></h3>
-          <p>A Raspberry Pi 5 monitoring node that combines environmental and acoustic sensing, local machine learning, and an event-review dashboard. I led hardware development on our three-person team.</p>
-          <div class="work-actions"><a class="work-primary" href="project-blockscope.html">View project <span aria-hidden="true">↗</span></a><a href="project-blockscope.html#blockscope-demo">Watch demo <span aria-hidden="true">↗</span></a></div>
+        <div class="crawl-navigation">
+          <button id="crawl-sound-toggle" type="button" hidden>
+            Enable soundtrack
+          </button>
+          <button id="crawl-readable" type="button" aria-pressed="false">
+            Read as text
+          </button>
+          <a href="#projects">Skip to projects ↓</a>
         </div>
-      </article>
-      <div class="work-grid">
-        <article><a class="work-card" href="project6.html">
-          <div class="work-media pcb-art"><img loading="lazy" src="preview-assets/strain-gauge-altium-angle.jpg" alt="Angled Altium 3D rendering of the strain gauge PCB, showing components, traces, and connector pins"></div>
-          <div class="work-copy"><p class="work-meta">PCB design · Formula Racing</p><h3>Strain gauge PCB <span aria-hidden="true">↗</span></h3><p>24-bit bridge acquisition for measuring suspension strain. Design validation pending.</p></div></a></article>
-        <article><a class="work-card" href="project5.html">
-          <div class="work-media pcb-gerber"><img loading="lazy" src="project_files/gerber.png" alt="Original muon measurement circuit PCB layout"></div>
-          <div class="work-copy"><p class="work-meta">Experimental physics</p><h3>Muon tomography <span aria-hidden="true">↗</span></h3><p>Precision timing electronics for locating cosmic-ray muon hits in mineral exploration.</p></div></a></article>
-        <article><a class="work-card" href="project4.html">
-          <div class="work-media chart-art"><img loading="lazy" src="project_files/Facility%20Charge_page-0001.jpg" alt="Original campus battery demand and peak-shaving data plot"></div>
-          <div class="work-copy"><p class="work-meta">Energy systems</p><h3>Smart battery algorithms <span aria-hidden="true">↗</span></h3><p>Optimization and simulated peak-shaving dispatch for a campus battery.</p></div></a></article>
-        <article><a class="work-card" href="project2.html">
-          <div class="work-media compass-art"><img loading="lazy" src="project_files/proj2.jpg" alt="Working star compass prototype with LCD display and breadboard sensors"></div>
-          <div class="work-copy"><p class="work-meta">Embedded controls</p><h3>Star compass <span aria-hidden="true">↗</span></h3><p>A tilt-compensated celestial compass built with calibrated sensors and a microcontroller.</p></div></a></article>
-        <article><a class="work-card" href="project1.html">
-          <div class="work-media flow-art"><img loading="lazy" src="project_files/windtunnelproject_photo.png" alt="Computed flow field and recirculation around a circular obstruction"></div>
-          <div class="work-copy"><p class="work-meta">Computational physics</p><h3>Wind tunnel simulation <span aria-hidden="true">↗</span></h3><p>Numerical modeling and visualization of fluid flow around an obstacle.</p></div></a></article>
-        <article><a class="work-card" href="project3.html">
-          <div class="work-media solar-art"><img loading="lazy" src="preview-assets/portfolio-solar-view.jpg" alt="Interactive textured planetary orbital simulation from this portfolio"></div>
-          <div class="work-copy"><p class="work-meta">Interactive simulation</p><h3>This portfolio <span aria-hidden="true">↗</span></h3><p>A space-themed web interface with orbital mechanics and interactive physics.</p></div></a></article>
+        <audio id="crawl-soundtrack" preload="none"></audio>
       </div>
     </section>
-<section id="timeline" class="field-section journey" aria-labelledby="experience-title">
-  <div class="field-heading">
-    <div><h2 id="experience-title">Experience</h2></div>
-    <div class="experience-intro"><p>Research, engineering, education and community leadership.</p><a class="career-link" href="#cv-preview">View curriculum vitae <span aria-hidden="true">↓</span></a></div>
-  </div>
-  <div class="career-list">
-    <section class="career-group" aria-labelledby="education-title">
-      <h3 id="education-title">Education</h3>
-      <div class="career-entries">
-        <article class="career-entry"><div><h4>Columbia University</h4><p class="career-subtitle">B.S. Electrical Engineering · New York, NY</p><p>Currently pursuing the electrical engineering portion of the Occidental–Columbia Combined Plan. Coursework in solid-state devices, signals and systems, circuits, and AIoT.</p></div><p class="career-date">Expected Dec 2028</p></article>
-        <article class="career-entry"><div><h4>Occidental College</h4><p class="career-subtitle">B.A. Physics · Los Angeles, CA</p><p>Physics coursework completed through the Combined Plan; both degrees expected in December 2028.</p></div><p class="career-date">Expected Dec 2028</p></article>
-        <article class="career-entry"><div><h4>California Institute of Technology</h4><p class="career-subtitle">Exchange coursework · Pasadena, CA</p><p>Circuits and systems, electronic system prototyping, and mechanical prototyping.</p></div><p class="career-date">Jan – Dec 2024</p></article>
-      </div>
-    </section>
-    <section class="career-group" aria-labelledby="research-title">
-      <h3 id="research-title">Research</h3>
-      <div class="career-entries">
-        <article class="career-entry"><div><h4>Muon tomography instrumentation</h4><p class="career-subtitle">Undergraduate researcher · Occidental College · KoBold Metals-funded</p><p>Developed ESP32-based precision timing electronics and a custom PCB to improve scintillator hit localization. Fabrication and preliminary bench measurements are documented; high-speed system validation remains open.</p><a class="career-link" href="project5.html">View research <span aria-hidden="true">↗</span></a></div><p class="career-date">Spring 2026</p></article>
-        <article class="career-entry"><div><h4>Battery dispatch optimization</h4><p class="career-subtitle">Undergraduate researcher · Occidental College</p><p>Developed a predictive peak-shaving algorithm for a simulated 2 MWh / 1 MW campus battery. Backtesting on 2024 demand data produced $13,049 in simulated annual savings.</p><a class="career-link" href="project4.html">View research <span aria-hidden="true">↗</span></a></div><p class="career-date">Aug – Dec 2025</p></article>
-      </div>
-    </section>
-    <section class="career-group" aria-labelledby="professional-title">
-      <h3 id="professional-title">Professional experience</h3>
-      <div class="career-entries">
-        <article class="career-entry"><div><h4>Physics AMP Tutor</h4><p class="career-subtitle">Occidental College</p><p>Led weekly problem-solving workshops, developed practice exams and worksheets, and supported students in introductory mechanics and modern physics.</p></div><p class="career-date">Aug 2025 – May 2026</p></article>
-        <article class="career-entry"><div><h4>ITS Technician</h4><p class="career-subtitle">Occidental College</p><p>Technical troubleshooting, campus technology and classroom support.</p></div><p class="career-date">Started Aug 2025</p></article>
-        <article class="career-entry"><div><h4>Unlocking Innovation Intern</h4><p class="career-subtitle">Los Angeles Cleantech Incubator</p><p>Evaluated outcomes across 90+ cleantech pilots, consolidated startup records, and developed case studies and impact visualizations for program evaluation.</p></div><p class="career-date">Summer 2025</p></article>
-      </div>
-    </section>
-    <section class="career-group" aria-labelledby="activities-title">
-      <h3 id="activities-title">Engineering &amp; leadership</h3>
-      <div class="career-entries">
-        <article class="career-entry"><div><h4>Low Voltage Systems Engineer</h4><p class="career-subtitle">Columbia Formula Racing</p><p>Developing STM32G4 telemetry firmware and a compact mixed-signal strain-gauge PCB for suspension instrumentation. Hardware validation is ongoing.</p><a class="career-link" href="project6.html">View PCB design <span aria-hidden="true">↗</span></a></div><p class="career-date">Aug 2026 – present</p></article>
-        <article class="career-entry"><div><h4>Eagle Scout</h4><p class="career-subtitle">Soil Born Farms · American kestrel habitat project</p><p>Led 30+ volunteers and coordinated 130+ volunteer hours to improve habitat for American kestrels.</p></div><p class="career-date">Sep 2022</p></article>
-      </div>
-    </section>
-  </div>
-  <section id="cv-preview" class="cv-panel" aria-labelledby="cv-title">
-    <div class="cv-panel-head"><div><h3 id="cv-title">Curriculum vitae</h3><p>Full technical CV covering education, research, engineering, projects and leadership.</p></div><a class="cv-download" href="cv/Wes_Scarpa_CV.pdf?v=master-1" download>Download PDF <span aria-hidden="true">↓</span></a></div>
-    <details class="cv-preview"><summary>Read CV on this page</summary><p class="cv-note">If your browser does not display the preview, <a href="cv/Wes_Scarpa_CV.pdf?v=master-1" target="_blank" rel="noopener">open the PDF directly</a>.</p><iframe src="cv/Wes_Scarpa_CV.pdf?v=master-1#view=FitH" title="Wes Scarpa technical CV, three-page PDF" loading="lazy"></iframe></details>
-  </section>
-</section>
-<section id="skills" class="field-section">
-  <div class="field-heading"><div><h2>Skills</h2></div><p>Tap a gumball to pick a skill, or turn the handle for a random one.</p></div>
-  <div class="vending-layout">
-    <div class="gumball-machine" aria-label="Interactive skill gumball machine">
-      <div class="machine-cap"></div>
-      <div class="glass-globe"><canvas id="gumball-globe" aria-label="Tap a gumball to dispense its skill. An accessible skill picker is beside the machine."></canvas><span class="glass-shine"></span></div>
-      <div class="machine-collar"></div>
-      <div class="machine-base">
-        <div class="machine-badge">WES &middot; SKILLS</div>
-        <button id="vending-handle" type="button" aria-label="Turn handle to dispense a skill gumball"><span></span></button>
-        <div class="chute"><div id="dispensed-ball" aria-hidden="true"></div></div>
-      </div><div class="machine-foot"></div>
-    </div>
-    <div class="vending-info">
-      <div class="skill-ticket" aria-live="polite"><p class="field-kicker" id="vending-counter">30 skills to discover</p><h3 id="vended-skill">Pick a gumball.</h3><p id="skill-detail">Tap one in the glass, choose from the full list, or try your luck with the handle.</p><a id="skill-example" class="case-link" hidden>See an example &rarr;</a></div>
-      <div class="vending-buttons"><button id="dispense-skill" type="button">Random gumball</button><button id="shake-machine" type="button">Shake</button><button id="pause-machine" type="button" aria-pressed="false">Pause</button></div>
-      <details class="all-skills"><summary>Choose a specific skill</summary>      <ul id="skills-list" class="skills-list" aria-label="Skills">
-        <li><button type="button" data-skill="JavaScript">JavaScript</button></li><li><button type="button" data-skill="Python">Python</button></li><li><button type="button" data-skill="HTML">HTML</button></li><li><button type="button" data-skill="CSS">CSS</button></li><li><button type="button" data-skill="C++">C++</button></li><li><button type="button" data-skill="Java">Java</button></li><li><button type="button" data-skill="Git">Git</button></li><li><button type="button" data-skill="Linux">Linux</button></li>
-        <li><button type="button" data-skill="PCB Design">PCB Design</button></li><li><button type="button" data-skill="Arduino">Arduino</button></li><li><button type="button" data-skill="Electronics">Electronics</button></li><li><button type="button" data-skill="Embedded Systems">Embedded Systems</button></li><li><button type="button" data-skill="Microprocessors">Microprocessors</button></li><li><button type="button" data-skill="Robotics">Robotics</button></li>
-        <li><button type="button" data-skill="Physics">Physics</button></li><li><button type="button" data-skill="Fluid Dynamics">Fluid Dynamics</button></li><li><button type="button" data-skill="Thermodynamics">Thermodynamics</button></li><li><button type="button" data-skill="Control Systems">Control Systems</button></li><li><button type="button" data-skill="Signal Processing">Signal Processing</button></li><li><button type="button" data-skill="Computer Simulations">Computer Simulations</button></li><li><button type="button" data-skill="CFD">CFD</button></li>
-        <li><button type="button" data-skill="MATLAB">MATLAB</button></li><li><button type="button" data-skill="Mathematica">Mathematica</button></li><li><button type="button" data-skill="SolidWorks">SolidWorks</button></li><li><button type="button" data-skill="GD&amp;T">GD&amp;T</button></li><li><button type="button" data-skill="Machining">Machining</button></li><li><button type="button" data-skill="3D Printing">3D Printing</button></li><li><button type="button" data-skill="Data Analysis">Data Analysis</button></li><li><button type="button" data-skill="R">R</button></li><li><button type="button" data-skill="Machine Learning">Machine Learning</button></li>
-      </ul></details>
-    </div>
-  </div>
-</section><section id="contact" class="field-section contact-next"><h2>Let's build something.</h2><p>I'm interested in embedded systems, physics and engineering research.</p><div class="contact-links"><a href="mailto:scarpa@oxy.edu">Email &rarr;</a><a href="https://www.linkedin.com/in/wes-scarpa">LinkedIn &rarr;</a><a href="https://github.com/wesscarpa">GitHub &rarr;</a></div></section>
-<footer>Wes Scarpa &middot; Independent portfolio</footer>
-</main>
-<script type="module" src="solar-flight.mjs?v=elegant-2"></script>
-<script type="module" src="gumball-machine.mjs?v=flight-deck-6"></script>
-<script type="module" src="portfolio-next.mjs?v=nav-a11y-2"></script>
-</body></html>
+
+    <script type="module" src="cinematic-crawl.mjs"></script>
+
+    <main id="content">
+      <section id="projects" class="field-section projects-next">
+        <div class="field-heading project-heading">
+          <div><h2>Selected projects</h2></div>
+          <p>Embedded systems, electronics, physics and research.</p>
+        </div>
+        <article class="work-feature">
+          <a
+            class="work-media blockscope-media"
+            href="project-blockscope.html"
+            aria-label="Open BlockScope project"
+            ><img
+              loading="lazy"
+              src="preview-assets/blockscope-demo-cover.jpg"
+              alt="BlockScope team operating Raspberry Pi sensor nodes at the workbench during the project demonstration"
+          /></a>
+          <div class="work-feature-copy">
+            <p class="work-meta">Embedded systems · Fall 2026</p>
+            <h3><a href="project-blockscope.html">BlockScope</a></h3>
+            <p>
+              A Raspberry Pi 5 monitoring node that combines environmental and
+              acoustic sensing, local machine learning, and an event-review
+              dashboard. I led hardware development on our three-person team.
+            </p>
+            <div class="work-actions">
+              <a class="work-primary" href="project-blockscope.html"
+                >View project <span aria-hidden="true">↗</span></a
+              ><a href="project-blockscope.html#blockscope-demo"
+                >Watch demo <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+        </article>
+        <div class="work-grid">
+          <article>
+            <a class="work-card" href="project6.html">
+              <div class="work-media pcb-art">
+                <img
+                  loading="lazy"
+                  src="preview-assets/strain-gauge-altium-angle.jpg"
+                  alt="Angled Altium 3D rendering of the strain gauge PCB, showing components, traces, and connector pins"
+                />
+              </div>
+              <div class="work-copy">
+                <p class="work-meta">PCB design · Formula Racing</p>
+                <h3>Strain gauge PCB <span aria-hidden="true">↗</span></h3>
+                <p>
+                  24-bit bridge acquisition for measuring suspension strain.
+                  Design validation pending.
+                </p>
+              </div></a
+            >
+          </article>
+          <article>
+            <a class="work-card" href="project5.html">
+              <div class="work-media pcb-gerber">
+                <img
+                  loading="lazy"
+                  src="project_files/gerber.png"
+                  alt="Original muon measurement circuit PCB layout"
+                />
+              </div>
+              <div class="work-copy">
+                <p class="work-meta">Experimental physics</p>
+                <h3>Muon tomography <span aria-hidden="true">↗</span></h3>
+                <p>
+                  Precision timing electronics for locating cosmic-ray muon hits
+                  in mineral exploration.
+                </p>
+              </div></a
+            >
+          </article>
+          <article>
+            <a class="work-card" href="project4.html">
+              <div class="work-media chart-art">
+                <img
+                  loading="lazy"
+                  src="project_files/Facility%20Charge_page-0001.jpg"
+                  alt="Original campus battery demand and peak-shaving data plot"
+                />
+              </div>
+              <div class="work-copy">
+                <p class="work-meta">Energy systems</p>
+                <h3>
+                  Smart battery algorithms <span aria-hidden="true">↗</span>
+                </h3>
+                <p>
+                  Optimization and simulated peak-shaving dispatch for a campus
+                  battery.
+                </p>
+              </div></a
+            >
+          </article>
+          <article>
+            <a class="work-card" href="project2.html">
+              <div class="work-media compass-art">
+                <img
+                  loading="lazy"
+                  src="project_files/proj2.jpg"
+                  alt="Working star compass prototype with LCD display and breadboard sensors"
+                />
+              </div>
+              <div class="work-copy">
+                <p class="work-meta">Embedded controls</p>
+                <h3>Star compass <span aria-hidden="true">↗</span></h3>
+                <p>
+                  A tilt-compensated celestial compass built with calibrated
+                  sensors and a microcontroller.
+                </p>
+              </div></a
+            >
+          </article>
+          <article>
+            <a class="work-card" href="project1.html">
+              <div class="work-media flow-art">
+                <img
+                  loading="lazy"
+                  src="project_files/windtunnelproject_photo.png"
+                  alt="Computed flow field and recirculation around a circular obstruction"
+                />
+              </div>
+              <div class="work-copy">
+                <p class="work-meta">Computational physics</p>
+                <h3>
+                  Wind tunnel simulation <span aria-hidden="true">↗</span>
+                </h3>
+                <p>
+                  Numerical modeling and visualization of fluid flow around an
+                  obstacle.
+                </p>
+              </div></a
+            >
+          </article>
+          <article>
+            <a class="work-card" href="project3.html">
+              <div class="work-media solar-art">
+                <img
+                  loading="lazy"
+                  src="preview-assets/portfolio-solar-view.jpg"
+                  alt="Interactive textured planetary orbital simulation from this portfolio"
+                />
+              </div>
+              <div class="work-copy">
+                <p class="work-meta">Interactive simulation</p>
+                <h3>This portfolio <span aria-hidden="true">↗</span></h3>
+                <p>
+                  A space-themed web interface with orbital mechanics and
+                  interactive physics.
+                </p>
+              </div></a
+            >
+          </article>
+        </div>
+      </section>
+      <section
+        id="timeline"
+        class="field-section journey"
+        aria-labelledby="experience-title"
+      >
+        <div class="field-heading">
+          <div><h2 id="experience-title">Experience</h2></div>
+          <div class="experience-intro">
+            <p>Research, engineering, education and community leadership.</p>
+            <a class="career-link" href="#cv-preview"
+              >View curriculum vitae <span aria-hidden="true">↓</span></a
+            >
+          </div>
+        </div>
+        <div class="career-list">
+          <section class="career-group" aria-labelledby="education-title">
+            <h3 id="education-title">Education</h3>
+            <div class="career-entries">
+              <article class="career-entry">
+                <div>
+                  <h4>Columbia University</h4>
+                  <p class="career-subtitle">
+                    B.S. Electrical Engineering · New York, NY
+                  </p>
+                  <p>
+                    Currently pursuing the electrical engineering portion of the
+                    Occidental–Columbia Combined Plan. Coursework in solid-state
+                    devices, signals and systems, circuits, and AIoT.
+                  </p>
+                </div>
+                <p class="career-date">Expected Dec 2028</p>
+              </article>
+              <article class="career-entry">
+                <div>
+                  <h4>Occidental College</h4>
+                  <p class="career-subtitle">B.A. Physics · Los Angeles, CA</p>
+                  <p>
+                    Physics coursework completed through the Combined Plan; both
+                    degrees expected in December 2028.
+                  </p>
+                </div>
+                <p class="career-date">Expected Dec 2028</p>
+              </article>
+              <article class="career-entry">
+                <div>
+                  <h4>California Institute of Technology</h4>
+                  <p class="career-subtitle">
+                    Exchange coursework · Pasadena, CA
+                  </p>
+                  <p>
+                    Circuits and systems, electronic system prototyping, and
+                    mechanical prototyping.
+                  </p>
+                </div>
+                <p class="career-date">Jan – Dec 2024</p>
+              </article>
+            </div>
+          </section>
+          <section class="career-group" aria-labelledby="research-title">
+            <h3 id="research-title">Research</h3>
+            <div class="career-entries">
+              <article class="career-entry">
+                <div>
+                  <h4>Muon tomography instrumentation</h4>
+                  <p class="career-subtitle">
+                    Undergraduate researcher · Occidental College · KoBold
+                    Metals-funded
+                  </p>
+                  <p>
+                    Developed ESP32-based precision timing electronics and a
+                    custom PCB to improve scintillator hit localization.
+                    Fabrication and preliminary bench measurements are
+                    documented; high-speed system validation remains open.
+                  </p>
+                  <a class="career-link" href="project5.html"
+                    >View research <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+                <p class="career-date">Spring 2026</p>
+              </article>
+              <article class="career-entry">
+                <div>
+                  <h4>Battery dispatch optimization</h4>
+                  <p class="career-subtitle">
+                    Undergraduate researcher · Occidental College
+                  </p>
+                  <p>
+                    Developed a predictive peak-shaving algorithm for a
+                    simulated 2 MWh / 1 MW campus battery. Backtesting on 2024
+                    demand data produced $13,049 in simulated annual savings.
+                  </p>
+                  <a class="career-link" href="project4.html"
+                    >View research <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+                <p class="career-date">Aug – Dec 2025</p>
+              </article>
+              <article class="career-entry">
+                <div>
+                  <h4>Computational fluid dynamics</h4>
+                  <p class="career-subtitle">Undergraduate research training</p>
+                  <p>
+                    Configured and ran Rayleigh–Bénard convection simulations in
+                    Linux, visualized flow fields with VisIt, and analyzed plate
+                    heat flux in MATLAB to assess steady-state behavior.
+                    Reviewed literature on low-Prandtl-number liquid-metal
+                    convection.
+                  </p>
+                </div>
+                <p class="career-date">One semester</p>
+              </article>
+            </div>
+          </section>
+          <section class="career-group" aria-labelledby="professional-title">
+            <h3 id="professional-title">Professional experience</h3>
+            <div class="career-entries">
+              <article class="career-entry">
+                <div>
+                  <h4>Physics AMP Tutor</h4>
+                  <p class="career-subtitle">Occidental College</p>
+                  <p>
+                    Led weekly problem-solving workshops, developed practice
+                    exams and worksheets, and supported students in introductory
+                    mechanics and modern physics.
+                  </p>
+                </div>
+                <p class="career-date">Aug 2025 – May 2026</p>
+              </article>
+              <article class="career-entry">
+                <div>
+                  <h4>ITS Technician</h4>
+                  <p class="career-subtitle">Occidental College</p>
+                  <p>
+                    Technical troubleshooting, campus technology and classroom
+                    support.
+                  </p>
+                </div>
+                <p class="career-date">Started Aug 2025</p>
+              </article>
+              <article class="career-entry">
+                <div>
+                  <h4>Unlocking Innovation Intern</h4>
+                  <p class="career-subtitle">Los Angeles Cleantech Incubator</p>
+                  <p>
+                    Evaluated outcomes across 90+ cleantech pilots, consolidated
+                    startup records, and developed case studies and impact
+                    visualizations for program evaluation.
+                  </p>
+                </div>
+                <p class="career-date">Summer 2025</p>
+              </article>
+            </div>
+          </section>
+          <section class="career-group" aria-labelledby="activities-title">
+            <h3 id="activities-title">Engineering &amp; leadership</h3>
+            <div class="career-entries">
+              <article class="career-entry">
+                <div>
+                  <h4>Low Voltage Systems Engineer</h4>
+                  <p class="career-subtitle">Columbia Formula Racing</p>
+                  <p>
+                    Developing STM32G4 telemetry firmware and a compact
+                    mixed-signal strain-gauge PCB for suspension
+                    instrumentation. Hardware validation is ongoing.
+                  </p>
+                  <a class="career-link" href="project6.html"
+                    >View PCB design <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+                <p class="career-date">Aug 2026 – present</p>
+              </article>
+              <article class="career-entry">
+                <div>
+                  <h4>Eagle Scout</h4>
+                  <p class="career-subtitle">
+                    Soil Born Farms · American kestrel habitat project
+                  </p>
+                  <p>
+                    Led 30+ volunteers and coordinated 130+ volunteer hours to
+                    improve habitat for American kestrels.
+                  </p>
+                </div>
+                <p class="career-date">Sep 2022</p>
+              </article>
+            </div>
+          </section>
+        </div>
+        <section id="cv-preview" class="cv-panel" aria-labelledby="cv-title">
+          <div class="cv-panel-head">
+            <div>
+              <h3 id="cv-title">Curriculum vitae</h3>
+              <p>
+                Full technical CV covering education, research, engineering,
+                projects and leadership.
+              </p>
+            </div>
+            <a
+              class="cv-download"
+              href="cv/Wes_Scarpa_CV.pdf?v=master-1"
+              download
+              >Download PDF <span aria-hidden="true">↓</span></a
+            >
+          </div>
+          <details class="cv-preview">
+            <summary>Read CV on this page</summary>
+            <p class="cv-note">
+              If your browser does not display the preview,
+              <a
+                href="cv/Wes_Scarpa_CV.pdf?v=master-1"
+                target="_blank"
+                rel="noopener"
+                >open the PDF directly</a
+              >.
+            </p>
+            <iframe
+              src="cv/Wes_Scarpa_CV.pdf?v=master-1#view=FitH"
+              title="Wes Scarpa technical CV, three-page PDF"
+              loading="lazy"
+            ></iframe>
+          </details>
+        </section>
+      </section>
+      <section id="skills" class="field-section">
+        <div class="field-heading">
+          <div><h2>Skills</h2></div>
+          <p>
+            Tap a gumball to pick a skill, or turn the handle for a random one.
+          </p>
+        </div>
+        <div class="vending-layout">
+          <div
+            class="gumball-machine"
+            aria-label="Interactive skill gumball machine"
+          >
+            <div class="machine-cap"></div>
+            <div class="glass-globe">
+              <canvas
+                id="gumball-globe"
+                aria-label="Tap a gumball to dispense its skill. An accessible skill picker is beside the machine."
+              ></canvas
+              ><span class="glass-shine"></span>
+            </div>
+            <div class="machine-collar"></div>
+            <div class="machine-base">
+              <div class="machine-badge">WES &middot; SKILLS</div>
+              <button
+                id="vending-handle"
+                type="button"
+                aria-label="Turn handle to dispense a skill gumball"
+              >
+                <span></span>
+              </button>
+              <div class="chute">
+                <div id="dispensed-ball" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="machine-foot"></div>
+          </div>
+          <div class="vending-info">
+            <div class="skill-ticket" aria-live="polite">
+              <p class="field-kicker" id="vending-counter">
+                30 skills to discover
+              </p>
+              <h3 id="vended-skill">Pick a gumball.</h3>
+              <p id="skill-detail">
+                Tap one in the glass, choose from the full list, or try your
+                luck with the handle.
+              </p>
+              <a id="skill-example" class="case-link" hidden
+                >See an example &rarr;</a
+              >
+            </div>
+            <div class="vending-buttons">
+              <button id="dispense-skill" type="button">Random gumball</button
+              ><button id="shake-machine" type="button">Shake</button
+              ><button id="pause-machine" type="button" aria-pressed="false">
+                Pause
+              </button>
+            </div>
+            <details class="all-skills">
+              <summary>Choose a specific skill</summary>
+              <ul id="skills-list" class="skills-list" aria-label="Skills">
+                <li>
+                  <button type="button" data-skill="JavaScript">
+                    JavaScript
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-skill="Python">Python</button>
+                </li>
+                <li><button type="button" data-skill="HTML">HTML</button></li>
+                <li><button type="button" data-skill="CSS">CSS</button></li>
+                <li><button type="button" data-skill="C++">C++</button></li>
+                <li><button type="button" data-skill="Java">Java</button></li>
+                <li><button type="button" data-skill="Git">Git</button></li>
+                <li><button type="button" data-skill="Linux">Linux</button></li>
+                <li>
+                  <button type="button" data-skill="PCB Design">
+                    PCB Design
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-skill="Arduino">Arduino</button>
+                </li>
+                <li>
+                  <button type="button" data-skill="Electronics">
+                    Electronics
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-skill="Embedded Systems">
+                    Embedded Systems
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-skill="Microprocessors">
+                    Microprocessors
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-skill="Robotics">Robotics</button>
+                </li>
+                <li>
+                  <button type="button" data-skill="Physics">Physics</button>
+                </li>
+                <li>
+                  <button type="button" data-skill="Fluid Dynamics">
+                    Fluid Dynamics
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-skill="Thermodynamics">
+                    Thermodynamics
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-skill="Control Systems">
+                    Control Systems
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-skill="Signal Processing">
+                    Signal Processing
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-skill="Computer Simulations">
+                    Computer Simulations
+                  </button>
+                </li>
+                <li><button type="button" data-skill="CFD">CFD</button></li>
+                <li>
+                  <button type="button" data-skill="MATLAB">MATLAB</button>
+                </li>
+                <li>
+                  <button type="button" data-skill="Mathematica">
+                    Mathematica
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-skill="SolidWorks">
+                    SolidWorks
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-skill="GD&amp;T">GD&amp;T</button>
+                </li>
+                <li>
+                  <button type="button" data-skill="Machining">
+                    Machining
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-skill="3D Printing">
+                    3D Printing
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-skill="Data Analysis">
+                    Data Analysis
+                  </button>
+                </li>
+                <li><button type="button" data-skill="R">R</button></li>
+                <li>
+                  <button type="button" data-skill="Machine Learning">
+                    Machine Learning
+                  </button>
+                </li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="contact" class="field-section contact-next">
+        <h2>Let's build something.</h2>
+        <p>
+          I'm interested in embedded systems, physics and engineering research.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:scarpa@oxy.edu">Email &rarr;</a
+          ><a href="https://www.linkedin.com/in/wes-scarpa">LinkedIn &rarr;</a
+          ><a href="https://github.com/wesscarpa">GitHub &rarr;</a>
+        </div>
+      </section>
+      <footer>Wes Scarpa &middot; Independent portfolio</footer>
+    </main>
+    <script type="module" src="solar-flight.mjs?v=elegant-2"></script>
+    <script type="module" src="gumball-machine.mjs?v=flight-deck-6"></script>
+    <script type="module" src="portfolio-next.mjs?v=nav-a11y-2"></script>
+  </body>
+</html>

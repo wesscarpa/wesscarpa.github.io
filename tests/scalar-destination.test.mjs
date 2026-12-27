@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const read = relative => readFileSync(new URL('../'+relative,import.meta.url),'utf8');
 const source = read('solar-flight.mjs');
-test('Scalar has its own textured sphere, orbit and live flight target',()=>{
-  assert.match(source,/\['Scalar',\s+3\.0,\s+86,\s+53,/);
-  assert.match(source,/if\(name==='Scalar'\)\{[\s\S]+new THREE\.DataTexture/);
-  assert.match(source,/Scalar:\['scalar','Scalar'\]/);
-  assert.match(source,/Fly to Scalar — daily trivia game/);
+test('Scalar uses the existing Uranus body without introducing an additional planet',()=>{
+  const bodyTable=source.slice(source.indexOf('const data = ['),source.indexOf('if (container'));
+  const names=[...bodyTable.matchAll(/\['([^']+)',/g)].map(m=>m[1]);
+  assert.deepEqual(names,['Sun','Mercury','Venus','Earth','Mars','Jupiter','Saturn','Uranus','Neptune']);
+  assert.match(bodyTable,/\['Uranus',\s+4\.6,\s+100,\s+84\.01,/);
+  assert.match(source,/Uranus:\['scalar','Scalar'\]/);
+  assert.match(source,/Uranus — Scalar daily trivia game/);
   assert.match(source,/button\.addEventListener\('click',\(\)=>launch\(name\)\)/);
   assert.match(source,/if\(b&&targets\[b\.name\]\)launch\(b\.name\)/);
 });
@@ -16,7 +18,7 @@ test('both home entry points load the new flight module and offer a direct fallb
     const html=read(page);
     const panel=html.match(/<div\b[^>]*id="side-nav"[^>]*>([\s\S]*?)<\/div>/)[1];
     assert.match(panel,/<a href="\/scalar\/">Play Scalar<\/a>/);
-    assert.match(html,/solar-flight\.mjs\?v=elegant-2-scalar-1/);
+    assert.match(html,/solar-flight\.mjs\?v=elegant-2-scalar-2/);
   }
 });
 test('arrival routes Scalar to the game but keeps existing section navigation intact',()=>{

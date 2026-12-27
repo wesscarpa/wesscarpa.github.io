@@ -7,7 +7,7 @@ const section=source.slice(source.indexOf('    approach.copy(f.start)'),source.i
 assert.ok(section.includes('camera.position'));
 const sample=new Function('THREE','clamp','f','world','e','approach','destination','chord','arc','up','camera',section);
 let count=0,closestSun=Infinity,closestSurface=Infinity,maxStep=0;
-const planets=[['Earth',2.3,24,.0167,1],['Mars',1.27,30,.0934,1.881],['Jupiter',6.45,50,.0489,11.86],['Saturn',6.4,70,.0565,29.46],['Scalar',3.0,86,.024,53],['Neptune',4.1,120,.0113,164.8]];
+const planets=[['Earth',2.3,24,.0167,1],['Mars',1.27,30,.0934,1.881],['Jupiter',6.45,50,.0489,11.86],['Saturn',6.4,70,.0565,29.46],['Uranus',4.6,100,.0457,84.01],['Neptune',4.1,120,.0113,164.8]];
 const daysPerSecond=Number(source.match(/ORBIT_DAYS_PER_SECOND = (\d+(?:\.\d+)?)/)[1]);
 const flightSeconds=Number(source.match(/duration:(\d+(?:\.\d+)?)/)[1]);
 for(const moving of [false,true]) for(const [name,rad,a,ec,period] of planets) for(let p=0;p<8;p++) for(const distance of [25,65,275,520]) for(const pitch of [.11,1.2,1.57,2.5,3.03]) for(let direction=0;direction<8;direction++){

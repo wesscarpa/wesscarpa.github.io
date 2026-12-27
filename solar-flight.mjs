@@ -22,8 +22,6 @@ const data = [
   ['Mars',    1.27, 30,  1.881,  .0934, 1.85, 25.19, 1.026, 5.2,  0xcf7955],
   ['Jupiter', 6.45, 50,  11.86,  .0489, 1.31, 3.13,  .414,  3.8,  0xc7a88b],
   ['Saturn',  6.4,  70,  29.46,  .0565, 5.51, 26.73, .444,  1.9,  0xe7d2a0],
-  // Scalar is a fictional game world, not an additional real planet.
-  ['Scalar',  3.0,  86,  53,     .024,  3.5,  12,    1.1,   .3,   0xc29465],
   ['Uranus',  4.6, 100,  84.01,  .0457, 6.48, 97.77, .718,  2.8,  0xa1dfe3],
   ['Neptune', 4.1, 120, 164.8,  .0113, 6.43, 28.32, .671,  5.8,  0x5c83ce],
 ];
@@ -79,27 +77,7 @@ function init() {
     const axis=new THREE.Group();axis.rotation.z=THREE.MathUtils.degToRad(tilt);position.add(axis);
     const material=index===0?new THREE.MeshBasicMaterial({color}):new THREE.MeshLambertMaterial({color});
     const mesh=new THREE.Mesh(sphere,material);mesh.scale.setScalar(radius);axis.add(mesh);
-    if(name==='Scalar'){
-      // Original procedural slate-and-bronze texture; no new download required.
-      const tw=256,th=128,pixels=new Uint8Array(tw*th*4);
-      for(let y=0;y<th;y++)for(let x=0;x<tw;x++){
-        const u=x/tw*TAU,v=y/(th-1),i=(y*tw+x)*4;
-        const stone=Math.sin(5*u+11*v)*Math.sin(13*u-19*v)*.5
-          +Math.sin(21*u+33*v)*.18;
-        const veining=Math.exp(-Math.pow((v-.5+.018*Math.sin(3*u))/.025,2))
-          +.7*Math.exp(-Math.pow((v-.35+.012*Math.sin(6*u))/.009,2))
-          +.7*Math.exp(-Math.pow((v-.65+.012*Math.sin(6*u))/.009,2));
-        const gold=clamp(veining,0,1),n=stone*18;
-        pixels[i]=clamp(56+n+gold*152,0,255);
-        pixels[i+1]=clamp(45+n+gold*99,0,255);
-        pixels[i+2]=clamp(77+n+gold*22,0,255);
-        pixels[i+3]=255;
-      }
-      const texture=new THREE.DataTexture(pixels,tw,th);
-      texture.colorSpace=THREE.SRGBColorSpace;texture.magFilter=THREE.LinearFilter;
-      texture.minFilter=THREE.LinearMipmapLinearFilter;texture.generateMipmaps=true;texture.needsUpdate=true;
-      material.map=texture;material.color.set(0xffffff);material.needsUpdate=true;
-    }else loader.load('simulation-assets/'+name.toLowerCase()+'.webp',texture=>{
+    loader.load('simulation-assets/'+name.toLowerCase()+'.webp',texture=>{
       texture.colorSpace=THREE.SRGBColorSpace;
       texture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
       material.map=texture;material.color.set(0xffffff);material.needsUpdate=true;loop?.invalidate();
@@ -142,7 +120,7 @@ function init() {
   let maxRadius=275, radius=275, targetRadius=275;
   let theta=.78, targetTheta=theta, phi=1.1, targetPhi=phi;
   let days=0, spinDays=0, playing=true, width=0,height=0,quality=1,slowFrames=0,lost=false,drag=null,lastRenderTime=null;
-  const targets = {Earth:['crawl','About me'],Mars:['projects','Projects'],Jupiter:['timeline','My journey'],Saturn:['skills','Skills'],Scalar:['scalar','Scalar'],Neptune:['contact','Contact']};
+  const targets = {Earth:['crawl','About me'],Mars:['projects','Projects'],Jupiter:['timeline','My journey'],Saturn:['skills','Skills'],Uranus:['scalar','Scalar'],Neptune:['contact','Contact']};
   const labelLayer = document.getElementById('planet-labels');
   const flightStatus = document.getElementById('flight-status');
   const cancel = document.getElementById('abort-flight');
@@ -216,7 +194,7 @@ function init() {
     loop.invalidate();
   }
   for(const [name,[id,title]] of Object.entries(targets)){
-    const button=document.createElement('button');button.type='button';button.className='world-label';button.textContent=title;button.setAttribute('aria-label',name==='Scalar'?'Fly to Scalar — daily trivia game':name+' — '+title);button.title=name==='Scalar'?'Fly to Scalar — daily trivia game':name+' — '+title;button.hidden=true;
+    const button=document.createElement('button');button.type='button';button.className='world-label';button.textContent=title;button.setAttribute('aria-label',name==='Uranus'?'Uranus — Scalar daily trivia game':name+' — '+title);button.title=name==='Uranus'?'Uranus — Scalar daily trivia game':name+' — '+title;button.hidden=true;
     button.addEventListener('click',()=>launch(name));labelLayer.append(button);labels.set(name,button);
   }
   // The hero's shortcut follows the same animated route as the Mars label.

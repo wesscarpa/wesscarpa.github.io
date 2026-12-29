@@ -47,13 +47,16 @@ test('responsive cards and separate active-only flight controls',()=>{
 
 for(const page of ['index.html','portfolio-next.html'])test(page+' presents complete grouped experience and a public CV',()=>{
  const html=read(page);
- const section=html.slice(html.indexOf('<section id="timeline"'),html.indexOf('<section id="skills"'));
+ const start=html.search(/<section\s+id="timeline"/);
+ const end=html.search(/<section\s+id="skills"/);
+ assert.ok(start >= 0 && end > start, 'experience section boundaries');
+ const section=html.slice(start,end);
  for(const id of ['education-title','research-title','professional-title','activities-title','cv-title'])assert.ok(section.includes('id="'+id+'"'),id);
  for(const label of ['Columbia University','Occidental College','California Institute of Technology','Muon tomography instrumentation','Battery dispatch optimization','Physics AMP Tutor','ITS Technician','Unlocking Innovation Intern','Columbia Formula Racing','Eagle Scout'])assert.ok(section.includes(label),label);
  assert.match(section,/href="project5\.html"/);
  assert.match(section,/href="project4\.html"/);
- assert.match(section,/href="cv\/Wes_Scarpa_CV\.pdf\?v=master-1" download/);
- assert.match(section,/<iframe src="cv\/Wes_Scarpa_CV\.pdf\?v=master-1#view=FitH" title="[^"]+" loading="lazy"/);
+ assert.match(section,/href="cv\/Wes_Scarpa_CV\.pdf\?v=master-1"\s+download\b/);
+ assert.match(section,/<iframe\s+src="cv\/Wes_Scarpa_CV\.pdf\?v=master-1#view=FitH"\s+title="[^"]+"\s+loading="lazy"/);
  assert.doesNotMatch(section,/href="tel:|\(\d{3}\)\s*\d{3}-\d{4}/);
  assert.match(html,/portfolio-next\.css\?v=nav-a11y-1-elegant-3/);
 });

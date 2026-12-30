@@ -120,7 +120,7 @@ function init() {
   let maxRadius=275, radius=275, targetRadius=275;
   let theta=.78, targetTheta=theta, phi=1.1, targetPhi=phi;
   let days=0, spinDays=0, playing=true, width=0,height=0,quality=1,slowFrames=0,lost=false,drag=null,lastRenderTime=null;
-  const targets = {Earth:['crawl','About me'],Mars:['projects','Projects'],Jupiter:['timeline','My journey'],Saturn:['skills','Skills'],Uranus:['scalar','Scalar'],Neptune:['contact','Contact']};
+  const targets = {Venus:['agents','Agents'],Earth:['crawl','About me'],Mars:['projects','Projects'],Jupiter:['timeline','My journey'],Saturn:['skills','Skills'],Uranus:['scalar','Scalar'],Neptune:['contact','Contact']};
   const labelLayer = document.getElementById('planet-labels');
   const flightStatus = document.getElementById('flight-status');
   const cancel = document.getElementById('abort-flight');
@@ -169,9 +169,9 @@ function init() {
   function finish(id){
     flight=null;ship.visible=false;cancel.hidden=true;progress.hidden=true;hero.classList.remove('flight-active');
     flash.classList.remove('landing');flightStatus.textContent='';
-    if(id==='scalar'){
+    if(id==='scalar'||id==='agents'){
       targetRadius=maxRadius;targetTheta=.79;targetPhi=1.1;radius=maxRadius;theta=targetTheta;phi=targetPhi;loop.invalidate();
-      window.location.assign('/scalar/');return;
+      window.location.assign(id==='agents'?'/agents/':'/scalar/');return;
     }
     const destination=document.getElementById(id);if(!destination)return;
     history.replaceState(null,'','#'+id);
@@ -217,6 +217,10 @@ function init() {
     const t=f.t/f.duration,e=t*t*(3-2*t);
     approach.copy(f.start).sub(world).normalize();
     if(approach.lengthSq()<.01)approach.set(0,.5,1).normalize();
+    // At Venus the solar clearance limit can push an inward landing into the planet.
+    if(f.b.name==='Venus' && approach.dot(world)<0){
+      approach.addScaledVector(world,-2*approach.dot(world)/world.lengthSq()).normalize();
+    }
     // Leave enough clearance for the model even at the small rocky planets.
     destination.copy(world).addScaledVector(approach,Math.max(f.b.radius+6.7,f.b.radius*2.6));
     destination.y+=f.b.radius*.46;

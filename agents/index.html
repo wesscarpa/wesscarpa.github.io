@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A public view of the scheduled checks behind Wes Scarpa’s personal agent workspace.">
+<title>Agent observatory · Wes Scarpa</title>
+<link rel="stylesheet" href="./observatory.css">
+<script defer src="./observatory.js"></script>
+</head>
+<body>
+<header><a href="../" class="back">← &nbsp; Solar system</a><span>Wes Scarpa</span></header>
+<main>
+<section class="hero">
+<div class="sky" aria-hidden="true"><div class="orbit"></div><div class="planet"></div></div>
+<div class="intro"><div class="eyebrow"><i></i> Venus &nbsp; / &nbsp; 02</div>
+<h1>Agent observatory</h1>
+<p>Follow the automated checks that keep my personal agent workspace running.</p></div>
+</section>
+<section class="board">
+<div class="heading"><h2>On rotation</h2><span id="fresh" role="status">Loading latest snapshot…</span></div>
+<div class="cards">
+<article><div class="top"><svg viewBox="0 0 32 32"><path d="M5 21a12 12 0 1 1 22 0M16 16l7-7M4 16h3M25 16h3M16 4v3"/><circle cx="16" cy="16" r="2"/></svg>01</div>
+<h3>Access monitor</h3><p>Checks whether the workspace can reach the storage it needs.</p><div class="result">Waiting for snapshot</div></article>
+<article><div class="top"><svg viewBox="0 0 32 32"><path d="M4 7h24l-5 6H9zM4 16l5 6h14l5-6M4 23l5 6h14l5-6"/></svg>02</div>
+<h3>Task coordinator</h3><p>Sorts the work queue by status and flags tasks that need a decision.</p><div class="result">Waiting for snapshot</div></article>
+<article><div class="top"><svg viewBox="0 0 32 32"><path d="M6 3h14l6 6v20H6zM19 3v7h7M11 19l4 4 7-8"/></svg>03</div>
+<h3>Report reviewer</h3><p>Checks each round for missing reports, unusual delays and follow-up items.</p><div class="result">Waiting for snapshot</div></article>
+</div>
+<div class="heading"><h2>Recent checks</h2><span>All times UTC</span></div>
+<div id="history"></div>
+<details><summary>How this dashboard works</summary><p>Scripts run these three checks every six hours while the workspace is online. This page shows a snapshot after each round. A recorded check means the role returned a result. Private findings, task details and file names stay off the site.</p></details>
+</section>
+</main>
+<footer>Scarpa Labs &nbsp; / &nbsp; Public activity <a href="../">Return to portfolio ↗</a></footer>
+</body></html>

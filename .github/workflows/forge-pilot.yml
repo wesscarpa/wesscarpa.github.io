@@ -1,0 +1,19 @@
+name: Forge pilot
+on:
+  push:
+    branches: [forge-cloud-pilot-20261230]
+permissions:
+  contents: read
+jobs:
+  portfolio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          identify 'skybox/Site background.png' skybox/site-background.webp
+          test "$(stat -c%s skybox/site-background.webp)" -lt "$(stat -c%s 'skybox/Site background.png')"
+      - run: node --test tests/*.test.mjs
+        if: success() || failure()

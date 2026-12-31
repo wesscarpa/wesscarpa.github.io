@@ -1,5 +1,5 @@
 {
-  "updated": 1798676575,
+  "updated": 1798676707,
   "agents": [
     {
       "name": "Atlas",
@@ -16,8 +16,8 @@
     {
       "name": "Bridge",
       "role": "Networking",
-      "state": "idle",
-      "summary": "No current assignment."
+      "state": "running",
+      "summary": "Researching potential contacts."
     },
     {
       "name": "Muse",

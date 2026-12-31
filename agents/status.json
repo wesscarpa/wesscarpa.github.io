@@ -1,5 +1,5 @@
 {
-  "updated": 1798753010,
+  "updated": 1798753145,
   "agents": [
     {
       "name": "Atlas",
@@ -28,8 +28,8 @@
     {
       "name": "Forge",
       "role": "Builder",
-      "state": "waiting",
-      "summary": "Waiting for input."
+      "state": "running",
+      "summary": "Implementing a project change."
     },
     {
       "name": "Sentinel",

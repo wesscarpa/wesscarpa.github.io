@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-three-runtime",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verify": "node vendor.mjs",
+    "vendor": "node vendor.mjs --write"
+  },
+  "dependencies": {
+    "three": "0.175.0"
+  }
+}

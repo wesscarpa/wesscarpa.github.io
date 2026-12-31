@@ -1,11 +1,11 @@
 {
-  "updated": 1798677777,
+  "updated": 1798677912,
   "agents": [
     {
       "name": "Atlas",
       "role": "Project manager",
-      "state": "running",
-      "summary": "Coordinating project work."
+      "state": "idle",
+      "summary": "No current assignment."
     },
     {
       "name": "Nova",
@@ -40,8 +40,8 @@
     {
       "name": "Scout",
       "role": "Opportunity research",
-      "state": "idle",
-      "summary": "No current assignment."
+      "state": "running",
+      "summary": "Reviewing new opportunities."
     },
     {
       "name": "Gauge",

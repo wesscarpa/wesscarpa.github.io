@@ -10,9 +10,14 @@ test('Venus connects to the public observatory with a direct navigation alternat
     assert.match(read(file),/href="\/agents\/"/);
   }
 });
-test('public snapshot contains only numeric check times',()=>{
-  const stamps=JSON.parse(read('agents/checks.json'));
-  assert.ok(Array.isArray(stamps) && stamps.length>0 && stamps.length<=8);
-  assert.ok(stamps.every(t=>Number.isSafeInteger(t) && t>0 && t<1e11));
-  assert.deepEqual(stamps,[...new Set(stamps)].sort((a,b)=>b-a));
+test('public dashboard lists only the approved roster and summaries',()=>{
+  const data=JSON.parse(read('agents/status.json'));
+  assert.deepEqual(Object.keys(data).sort(),['agents','updated']);
+  assert.ok(Number.isSafeInteger(data.updated));
+  assert.deepEqual(data.agents.map(a=>a.name),['Atlas','Nova','Bridge','Muse','Forge','Sentinel','Scout','Gauge','Dot']);
+  for(const a of data.agents) {
+    assert.deepEqual(Object.keys(a).sort(),['name','role','state','summary']);
+    assert.match(a.summary,/^[A-Za-z .]{1,70}$/);
+    assert.ok(['idle','queued','running','attention','waiting','paused','offline','unconfirmed'].includes(a.state));
+  }
 });

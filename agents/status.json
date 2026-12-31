@@ -1,0 +1,59 @@
+{
+  "updated": 1798676482,
+  "agents": [
+    {
+      "name": "Atlas",
+      "role": "Project manager",
+      "state": "idle",
+      "summary": "No current assignment."
+    },
+    {
+      "name": "Nova",
+      "role": "Portfolio developer",
+      "state": "running",
+      "summary": "Updating the agent dashboard."
+    },
+    {
+      "name": "Bridge",
+      "role": "Networking",
+      "state": "idle",
+      "summary": "No current assignment."
+    },
+    {
+      "name": "Muse",
+      "role": "Design preferences",
+      "state": "idle",
+      "summary": "No current assignment."
+    },
+    {
+      "name": "Forge",
+      "role": "Builder",
+      "state": "idle",
+      "summary": "No current assignment."
+    },
+    {
+      "name": "Sentinel",
+      "role": "Reviewer",
+      "state": "idle",
+      "summary": "No current assignment."
+    },
+    {
+      "name": "Scout",
+      "role": "Opportunity research",
+      "state": "idle",
+      "summary": "No current assignment."
+    },
+    {
+      "name": "Gauge",
+      "role": "Usage controller",
+      "state": "paused",
+      "summary": "Usage checks are paused."
+    },
+    {
+      "name": "Dot",
+      "role": "Notifications",
+      "state": "offline",
+      "summary": "Notifications are not connected."
+    }
+  ]
+}

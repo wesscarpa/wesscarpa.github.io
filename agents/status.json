@@ -1,5 +1,5 @@
 {
-  "updated": 1798676482,
+  "updated": 1798676575,
   "agents": [
     {
       "name": "Atlas",
@@ -10,8 +10,8 @@
     {
       "name": "Nova",
       "role": "Portfolio developer",
-      "state": "running",
-      "summary": "Updating the agent dashboard."
+      "state": "idle",
+      "summary": "No current assignment."
     },
     {
       "name": "Bridge",

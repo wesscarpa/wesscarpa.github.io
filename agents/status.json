@@ -1,5 +1,5 @@
 {
-  "updated": 1798764385,
+  "updated": 1798764480,
   "agents": [
     {
       "name": "Atlas",
@@ -10,8 +10,8 @@
     {
       "name": "Nova",
       "role": "Portfolio developer",
-      "state": "running",
-      "summary": "Improving the portfolio website."
+      "state": "idle",
+      "summary": "No current assignment."
     },
     {
       "name": "Bridge",

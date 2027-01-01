@@ -1,17 +1,17 @@
 {
-  "updated": 1798764289,
+  "updated": 1798764385,
   "agents": [
     {
       "name": "Atlas",
       "role": "Project manager",
-      "state": "running",
-      "summary": "Coordinating project work."
+      "state": "idle",
+      "summary": "No current assignment."
     },
     {
       "name": "Nova",
       "role": "Portfolio developer",
-      "state": "idle",
-      "summary": "No current assignment."
+      "state": "running",
+      "summary": "Improving the portfolio website."
     },
     {
       "name": "Bridge",
@@ -28,8 +28,8 @@
     {
       "name": "Forge",
       "role": "Builder",
-      "state": "unconfirmed",
-      "summary": "No recent update."
+      "state": "idle",
+      "summary": "No current assignment."
     },
     {
       "name": "Sentinel",

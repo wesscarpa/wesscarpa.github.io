@@ -1,5 +1,5 @@
 {
-  "updated": 1798766843,
+  "updated": 1798766938,
   "agents": [
     {
       "name": "Atlas",
@@ -10,8 +10,8 @@
     {
       "name": "Nova",
       "role": "Portfolio developer",
-      "state": "idle",
-      "summary": "No current assignment."
+      "state": "running",
+      "summary": "Improving the portfolio website."
     },
     {
       "name": "Bridge",
@@ -22,8 +22,8 @@
     {
       "name": "Muse",
       "role": "Design preferences",
-      "state": "running",
-      "summary": "Reviewing design feedback."
+      "state": "idle",
+      "summary": "No current assignment."
     },
     {
       "name": "Forge",

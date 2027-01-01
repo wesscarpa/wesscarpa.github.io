@@ -1,5 +1,5 @@
 {
-  "updated": 1798767033,
+  "updated": 1798767129,
   "agents": [
     {
       "name": "Atlas",
@@ -34,8 +34,8 @@
     {
       "name": "Sentinel",
       "role": "Reviewer",
-      "state": "running",
-      "summary": "Checking changes and test results."
+      "state": "idle",
+      "summary": "No current assignment."
     },
     {
       "name": "Scout",

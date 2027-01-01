@@ -1,11 +1,11 @@
 {
-  "updated": 1798766706,
+  "updated": 1798766843,
   "agents": [
     {
       "name": "Atlas",
       "role": "Project manager",
-      "state": "running",
-      "summary": "Coordinating project work."
+      "state": "idle",
+      "summary": "No current assignment."
     },
     {
       "name": "Nova",
@@ -22,8 +22,8 @@
     {
       "name": "Muse",
       "role": "Design preferences",
-      "state": "idle",
-      "summary": "No current assignment."
+      "state": "running",
+      "summary": "Reviewing design feedback."
     },
     {
       "name": "Forge",
